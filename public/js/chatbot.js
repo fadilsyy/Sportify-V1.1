@@ -19,8 +19,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   let availableOptions = [
     {
       id: 'local',
-      label: 'Dasar',
-      shortLabel: 'Dasar',
+      label: 'Pilih Model',
+      shortLabel: 'Pilih Model',
       supportsReasoning: false
     }
   ];
@@ -45,9 +45,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   function formatBotMarkdownSafe(rawText) {
     let safe = escapeHtml(rawText);
     // Konversi **teks tebal** menjadi <strong>
-    safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-slate-900 dark:text-white">$1</strong>');
+    safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-sp-text">$1</strong>');
     // Konversi _teks miring_ menjadi <em>
-    safe = safe.replace(/_(.+?)_/g, '<em class="text-slate-600 dark:text-slate-400">$1</em>');
+    safe = safe.replace(/_(.+?)_/g, '<em class="text-sp-muted">$1</em>');
     // Konversi baris baru menjadi <br>
     safe = safe.replace(/\n/g, '<br>');
     return safe;
@@ -113,29 +113,29 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   root.innerHTML = `
     <!-- Panel Jendela Chat -->
-    <div id="chatbot-panel" role="dialog" aria-label="Asisten Sportify" class="hidden sp-chat-panel-open mb-3 w-[calc(100vw-2rem)] sm:w-96 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col" style="max-height: 540px;">
+    <div id="chatbot-panel" role="dialog" aria-label="Asisten Sportify" class="hidden sp-chat-panel-open mb-3 w-[calc(100vw-2rem)] sm:w-96 sp-float rounded-[22px] overflow-hidden flex flex-col" style="max-height: 540px;">
       <!-- Header -->
-      <div class="bg-brand-950 dark:bg-slate-800 text-white px-4 py-3.5 border-b border-brand-900 dark:border-slate-700 border-t-2 border-t-accent-500 flex items-center justify-between gap-2">
+      <div class="sp-shell px-4 py-3.5 border-b border-[var(--sp-shell-line)] border-t-2 border-t-[var(--sp-shell-bar)] flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-brand-600/30 border border-brand-400/30 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5 text-brand-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <div class="w-9 h-9 rounded-xl bg-white/10 border border-[var(--sp-shell-line)] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-sp-on-shell-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
               <path d="M8 9h8M8 13h5"></path>
             </svg>
           </div>
           <div class="min-w-0">
-            <h3 class="text-sm font-bold leading-tight truncate">Asisten Sportify</h3>
+            <h3 class="text-sm font-bold leading-tight truncate text-sp-on-shell">Asisten Sportify</h3>
             <div class="flex items-center gap-1.5 mt-0.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
-              <span id="chatbot-header-status" class="text-[11px] text-brand-200 truncate">Dasar &bull; Data Live</span>
+              <span class="w-2 h-2 rounded-full bg-sp-up shrink-0" aria-hidden="true"></span>
+              <span id="chatbot-header-status" class="text-[11px] text-sp-on-shell-muted truncate">Pilih Model &bull; Data Live</span>
             </div>
           </div>
         </div>
         <div class="flex items-center gap-1 shrink-0">
-          <button type="button" id="chatbot-clear-btn" title="Bersihkan Riwayat Chat" aria-label="Reset riwayat chat" class="px-2.5 py-1.5 min-h-[34px] rounded-lg text-xs font-medium text-brand-200 hover:bg-white/10 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+          <button type="button" id="chatbot-clear-btn" title="Bersihkan Riwayat Chat" aria-label="Reset riwayat chat" class="px-2.5 py-1.5 min-h-[34px] rounded-full text-xs font-medium text-sp-on-shell-muted hover:bg-[var(--sp-shell-hover)] hover:text-sp-on-shell transition-colors">
             Reset
           </button>
-          <button type="button" id="chatbot-close-btn" title="Tutup" aria-label="Tutup panel Asisten Sportify" class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-brand-200 hover:bg-white/10 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+          <button type="button" id="chatbot-close-btn" title="Tutup" aria-label="Tutup panel Asisten Sportify" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-sp-on-shell-muted hover:bg-[var(--sp-shell-hover)] hover:text-sp-on-shell transition-colors">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12"></path>
             </svg>
@@ -144,42 +144,44 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>
 
       <!-- Area Pesan -->
-      <div id="chatbot-messages" class="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm" style="min-height: 260px; max-height: 330px;">
+      <div id="chatbot-messages" class="flex-1 p-4 overflow-y-auto space-y-3 bg-sp-canvas text-xs sm:text-sm" style="min-height: 260px; max-height: 330px;">
       </div>
 
       <!-- Quick Suggestions -->
-      <div id="chatbot-suggestions" class="px-3 py-2 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto">
+      <div id="chatbot-suggestions" class="px-3 py-2 bg-sp-float border-t border-sp-line flex gap-1.5 overflow-x-auto">
       </div>
 
       <!-- Kontrol Pilihan Model & Penalaran -->
-      <div id="chatbot-model-controls" class="px-3 py-2 bg-slate-50 dark:bg-slate-900/90 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+      <div id="chatbot-model-controls" class="px-3 py-2 bg-sp-float border-t border-sp-line flex items-center gap-2">
         <select
           id="chatbot-model-select"
           aria-label="Pilihan Model"
-          class="flex-1 min-w-0 px-2.5 py-1.5 text-[11px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+          class="sp-field flex-1 min-w-0 min-h-[34px] px-2.5 py-1 text-[11px]"
         ></select>
         <select
           id="chatbot-reasoning-select"
           aria-label="Tingkat Penalaran"
-          class="w-28 shrink-0 px-2.5 py-1.5 text-[11px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+          class="sp-field w-28 shrink-0 min-h-[34px] px-2.5 py-1 text-[11px]"
         ></select>
       </div>
 
       <!-- Form Input -->
-      <form id="chatbot-form" class="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+      <form id="chatbot-form" class="p-3 bg-sp-float border-t border-sp-line flex items-center gap-2">
         <input
           type="text"
           id="chatbot-input"
           maxlength="500"
           autocomplete="off"
           aria-label="Pertanyaan untuk Asisten Sportify"
-          placeholder="Tanya stok, barang rusak, ringkasan..."
-          class="flex-1 min-w-0 px-3 py-2 min-h-[40px] text-xs sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+          placeholder="Pilih model terlebih dahulu..."
+          class="sp-field flex-1 min-w-0 min-h-[40px] px-3 py-2 text-xs sm:text-sm"
         >
         <button
           type="submit"
           id="chatbot-send-btn"
-          class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white text-xs font-semibold transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+          disabled
+          aria-disabled="true"
+          class="sp-btn sp-btn-cta min-h-[40px] px-3.5 text-xs shrink-0 opacity-50 cursor-not-allowed"
         >
           <span>Kirim</span>
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -196,14 +198,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       id="chatbot-toggle-btn"
       aria-expanded="false"
       aria-controls="chatbot-panel"
-      class="flex items-center gap-2.5 min-h-[44px] px-4 py-2.5 rounded-full bg-brand-950 hover:bg-brand-900 dark:bg-brand-600 dark:hover:bg-brand-500 text-white shadow-lg hover:shadow-xl ring-1 ring-white/15 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-600 dark:focus-visible:ring-offset-slate-950"
+      class="sp-shell hover:opacity-95 border border-[var(--sp-shell-line)] shadow-pop flex items-center gap-2.5 min-h-[44px] px-4 py-2.5 rounded-full transition-all duration-150"
     >
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
-      <svg class="w-4 h-4 text-brand-200 dark:text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <span class="w-2.5 h-2.5 rounded-full bg-sp-up shrink-0" aria-hidden="true"></span>
+      <svg class="w-4 h-4 text-sp-on-shell-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
       </svg>
-      <span class="text-xs sm:text-sm font-bold tracking-tight">Asisten Sportify</span>
-      <span id="chatbot-fab-badge" class="hidden px-2 py-0.5 rounded-md bg-brand-700 dark:bg-brand-800 text-[10px] font-semibold uppercase tracking-wide">Dasar</span>
+      <span class="text-xs sm:text-sm font-bold tracking-tight text-sp-on-shell">Asisten Sportify</span>
+      <span id="chatbot-fab-badge" class="hidden px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wide">Pilih Model</span>
     </button>
   `;
 
@@ -228,6 +230,34 @@ document.addEventListener('DOMContentLoaded', async () => {
       availableOptions.find((opt) => opt.id === selectedModelId) ||
       availableOptions[0]
     );
+  }
+
+  function hasValidModelSelection() {
+    return (
+      Boolean(selectedModelId) &&
+      selectedModelId !== 'local' &&
+      availableOptions.some((opt) => opt.id === selectedModelId)
+    );
+  }
+
+  function syncSendLockState() {
+    const modelLocked = !hasValidModelSelection();
+    const sendDisabled = isSending || modelLocked;
+
+    sendBtn.disabled = sendDisabled;
+    sendBtn.setAttribute('aria-disabled', String(sendDisabled));
+    sendBtn.classList.toggle('opacity-50', sendDisabled);
+    sendBtn.classList.toggle('cursor-not-allowed', sendDisabled);
+
+    input.placeholder = modelLocked
+      ? 'Pilih model terlebih dahulu...'
+      : 'Tanya stok, barang rusak, ringkasan...';
+
+    suggestionsBox.querySelectorAll('.chatbot-chip').forEach((chip) => {
+      chip.disabled = sendDisabled;
+      chip.classList.toggle('opacity-50', sendDisabled);
+      chip.classList.toggle('cursor-not-allowed', sendDisabled);
+    });
   }
 
   function syncModelAndReasoningControls() {
@@ -264,20 +294,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     reasoningSelect.disabled = reasoningDisabled;
     reasoningSelect.classList.toggle('opacity-50', reasoningDisabled);
     reasoningSelect.classList.toggle('cursor-not-allowed', reasoningDisabled);
+
+    syncSendLockState();
   }
 
   // Mengunci atau membuka input, tombol kirim, dropdown model/penalaran, chip saran, dan tombol Reset
   function setSendingState(status) {
     isSending = Boolean(status);
     input.disabled = isSending;
-    sendBtn.disabled = isSending;
     clearBtn.disabled = isSending;
     modelSelect.disabled = isSending;
 
     input.classList.toggle('opacity-60', isSending);
     input.classList.toggle('cursor-not-allowed', isSending);
-    sendBtn.classList.toggle('opacity-60', isSending);
-    sendBtn.classList.toggle('cursor-not-allowed', isSending);
     clearBtn.classList.toggle('opacity-50', isSending);
     clearBtn.classList.toggle('cursor-not-allowed', isSending);
     modelSelect.classList.toggle('opacity-50', isSending);
@@ -289,17 +318,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     reasoningSelect.classList.toggle('opacity-50', reasoningDisabled);
     reasoningSelect.classList.toggle('cursor-not-allowed', reasoningDisabled);
 
-    suggestionsBox.querySelectorAll('.chatbot-chip').forEach((chip) => {
-      chip.disabled = isSending;
-      chip.classList.toggle('opacity-50', isSending);
-      chip.classList.toggle('cursor-not-allowed', isSending);
-    });
+    syncSendLockState();
   }
 
   function renderSuggestions(chips) {
     const activeChips = Array.isArray(chips) && chips.length > 0 ? chips : DEFAULT_CHIPS;
-    const disabledAttr = isSending ? 'disabled' : '';
-    const stateClass = isSending ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer';
+    const locked = isSending || !hasValidModelSelection();
+    const disabledAttr = locked ? 'disabled' : '';
+    const stateClass = locked ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer';
 
     suggestionsBox.innerHTML = activeChips
       .map(
@@ -308,7 +334,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             type="button"
             data-chip="${escapeHtml(text)}"
             ${disabledAttr}
-            class="chatbot-chip shrink-0 px-2.5 py-1 rounded-full bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/70 dark:hover:bg-brand-900/70 text-brand-800 dark:text-brand-200 border border-brand-200 dark:border-brand-800/70 text-[11px] font-medium ${stateClass} transition-colors"
+            class="chatbot-chip sp-btn sp-btn-glass sp-btn-sm min-h-[28px] px-2.5 text-[11px] shrink-0 ${stateClass}"
           >
             ${escapeHtml(text)}
           </button>
@@ -323,7 +349,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (msg.sender === 'user') {
           return `
             <div class="flex justify-end">
-              <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-brand-600 text-white shadow-xs leading-relaxed">
+              <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-sp-cta text-sp-on-cta shadow-xs leading-relaxed">
                 ${escapeHtml(msg.text)}
               </div>
             </div>
@@ -332,7 +358,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         return `
           <div class="flex justify-start">
-            <div class="max-w-[88%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 shadow-xs leading-relaxed">
+            <div class="max-w-[88%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-sp-float border border-sp-line text-sp-text shadow-xs leading-relaxed">
               ${formatBotMarkdownSafe(msg.text)}
             </div>
           </div>
@@ -343,7 +369,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (isSending) {
       messagesBox.innerHTML += `
         <div class="flex justify-start">
-          <div class="px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 text-xs italic">
+          <div class="px-3.5 py-2 rounded-2xl bg-sp-float border border-sp-line text-sp-muted text-xs italic">
             Memeriksa data inventaris...
           </div>
         </div>
@@ -384,7 +410,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   async function sendMessage(text) {
-    if (isSending) return;
+    if (isSending || !hasValidModelSelection()) return;
 
     const cleanText = typeof text === 'string' ? text.trim() : '';
     if (!cleanText) return;
@@ -486,16 +512,22 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   suggestionsBox.addEventListener('click', (e) => {
-    if (isSending) return;
+    if (isSending || !hasValidModelSelection()) return;
     const chipBtn = e.target.closest('.chatbot-chip');
-    if (!chipBtn) return;
+    if (!chipBtn || chipBtn.disabled) return;
     const promptText = chipBtn.getAttribute('data-chip');
     if (promptText) sendMessage(promptText);
   });
 
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !hasValidModelSelection()) {
+      e.preventDefault();
+    }
+  });
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (isSending) return;
+    if (isSending || !hasValidModelSelection()) return;
     sendMessage(input.value);
   });
 
