@@ -287,40 +287,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showToast(message, type = "success") {
     toastAlert.textContent = message;
-    toastAlert.classList.remove(
-      "hidden",
-      "bg-emerald-50",
-      "border-emerald-200",
-      "text-emerald-800",
-      "dark:bg-emerald-950/60",
-      "dark:border-emerald-800/70",
-      "dark:text-emerald-300",
-      "bg-red-50",
-      "border-red-200",
-      "text-red-700",
-      "dark:bg-red-950/60",
-      "dark:border-red-800/70",
-      "dark:text-red-300",
-    );
+    toastAlert.classList.remove("hidden", "sp-toast-ok", "sp-toast-err");
+    toastAlert.classList.add("sp-toast");
 
     if (type === "error") {
-      toastAlert.classList.add(
-        "bg-red-50",
-        "border-red-200",
-        "text-red-700",
-        "dark:bg-red-950/60",
-        "dark:border-red-800/70",
-        "dark:text-red-300",
-      );
+      toastAlert.classList.add("sp-toast-err");
     } else {
-      toastAlert.classList.add(
-        "bg-emerald-50",
-        "border-emerald-200",
-        "text-emerald-800",
-        "dark:bg-emerald-950/60",
-        "dark:border-emerald-800/70",
-        "dark:text-emerald-300",
-      );
+      toastAlert.classList.add("sp-toast-ok");
     }
 
     setTimeout(() => {
@@ -413,18 +386,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (chip.type === "nama") {
       return `
-        <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(label)}</span>
+        <span class="text-xs font-semibold text-sp-text">${escapeHtml(label)}</span>
       `;
     }
 
     if (chip.type === "kategori") {
       return `
-        <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+        <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-sp-text">
           <span>${escapeHtml(label)}</span>
           <select
             data-chip-input="kategori"
             aria-label="Nilai filter Kategori"
-            class="min-h-[32px] px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+            class="sp-field w-auto min-h-[32px] px-2 py-1 text-xs font-medium"
           >
             <option value="" ${chip.value === "" ? "selected" : ""}>Semua</option>
             <option value="Sport" ${chip.value === "Sport" ? "selected" : ""}>Sport</option>
@@ -439,19 +412,19 @@ document.addEventListener("DOMContentLoaded", () => {
       const hasCukup = chip.values.includes("Cukup");
       const hasRusak = chip.values.includes("Rusak");
       return `
-        <fieldset class="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200">
+        <fieldset class="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-sp-text">
           <legend class="sr-only">Nilai filter Kondisi</legend>
           <span class="font-semibold">${escapeHtml(label)}:</span>
           <label class="inline-flex items-center gap-1 cursor-pointer min-h-[32px] px-1">
-            <input type="checkbox" data-chip-kondisi="Baik" ${hasBaik ? "checked" : ""} class="rounded border-slate-300 dark:border-slate-600 text-emerald-700 focus:ring-emerald-600">
+            <input type="checkbox" data-chip-kondisi="Baik" ${hasBaik ? "checked" : ""} class="accent-[var(--sp-primary)]">
             <span>Baik</span>
           </label>
           <label class="inline-flex items-center gap-1 cursor-pointer min-h-[32px] px-1">
-            <input type="checkbox" data-chip-kondisi="Cukup" ${hasCukup ? "checked" : ""} class="rounded border-slate-300 dark:border-slate-600 text-amber-600 focus:ring-amber-600">
+            <input type="checkbox" data-chip-kondisi="Cukup" ${hasCukup ? "checked" : ""} class="accent-[var(--sp-primary)]">
             <span>Cukup</span>
           </label>
           <label class="inline-flex items-center gap-1 cursor-pointer min-h-[32px] px-1">
-            <input type="checkbox" data-chip-kondisi="Rusak" ${hasRusak ? "checked" : ""} class="rounded border-slate-300 dark:border-slate-600 text-red-600 focus:ring-red-600">
+            <input type="checkbox" data-chip-kondisi="Rusak" ${hasRusak ? "checked" : ""} class="accent-[var(--sp-primary)]">
             <span>Rusak</span>
           </label>
         </fieldset>
@@ -460,12 +433,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (chip.type === "status") {
       return `
-        <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+        <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-sp-text">
           <span>${escapeHtml(label)}</span>
           <select
             data-chip-input="status"
             aria-label="Nilai filter Status"
-            class="min-h-[32px] px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+            class="sp-field w-auto min-h-[32px] px-2 py-1 text-xs font-medium"
           >
             <option value="" ${chip.value === "" ? "selected" : ""}>Semua</option>
             <option value="TERSEDIA" ${chip.value === "TERSEDIA" ? "selected" : ""}>Tersedia</option>
@@ -477,29 +450,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (chip.type === "tanggal_ditambahkan" || chip.type === "tanggal_diubah") {
       const errorHtml = chip.dateError
-        ? `<span role="alert" class="text-[11px] font-medium text-red-700 dark:text-red-300">${escapeHtml(chip.dateError)}</span>`
+        ? `<span role="alert" class="text-[11px] font-medium text-sp-down">${escapeHtml(chip.dateError)}</span>`
         : "";
       return `
-        <div class="inline-flex flex-wrap items-center gap-1.5 text-xs text-slate-700 dark:text-slate-200">
+        <div class="inline-flex flex-wrap items-center gap-1.5 text-xs text-sp-text">
           <span class="font-semibold">${escapeHtml(label)}:</span>
           <label class="inline-flex items-center gap-1">
-            <span class="text-[11px] text-slate-600 dark:text-slate-400">Dari</span>
+            <span class="text-[11px] text-sp-muted">Dari</span>
             <input
               type="date"
               data-chip-date="from"
               value="${escapeHtml(chip.from)}"
               aria-label="${escapeHtml(label)} dari tanggal"
-              class="min-h-[32px] px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+              class="sp-field w-auto min-h-[32px] px-2 py-1 text-xs"
             >
           </label>
           <label class="inline-flex items-center gap-1">
-            <span class="text-[11px] text-slate-600 dark:text-slate-400">Sampai</span>
+            <span class="text-[11px] text-sp-muted">Sampai</span>
             <input
               type="date"
               data-chip-date="to"
               value="${escapeHtml(chip.to)}"
               aria-label="${escapeHtml(label)} sampai tanggal"
-              class="min-h-[32px] px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+              class="sp-field w-auto min-h-[32px] px-2 py-1 text-xs"
             >
           </label>
           ${errorHtml}
@@ -531,20 +504,20 @@ document.addEventListener("DOMContentLoaded", () => {
           ? FILTER_TYPE_META[chip.type].label
           : chip.type;
         const borderClass = chip.dateError
-          ? "border-red-400 dark:border-red-700 bg-red-50/70 dark:bg-red-950/40"
-          : "border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70";
+          ? "border border-sp-down bg-sp-down-soft"
+          : "";
 
         return `
           <div
             data-chip-type="${escapeHtml(chip.type)}"
-            class="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-xl border ${borderClass}"
+            class="sp-chip flex-wrap py-1 ${borderClass}"
           >
             ${renderChipControlsHtml(chip)}
             <button
               type="button"
               data-remove-chip="${escapeHtml(chip.type)}"
               aria-label="Hapus filter ${escapeHtml(label)}"
-              class="inline-flex items-center justify-center min-h-[32px] min-w-[32px] rounded-lg text-slate-500 hover:text-red-700 hover:bg-red-50 dark:text-slate-400 dark:hover:text-red-300 dark:hover:bg-red-950/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+              class="sp-btn sp-btn-ghost sp-btn-sm min-h-[32px] min-w-[32px] px-1.5 text-sp-muted hover:text-sp-down"
             >
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M18 6 6 18M6 6l12 12"></path>
@@ -764,7 +737,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       tableBody.innerHTML = `
         <tr>
-          <td colspan="6" class="py-8 px-4 text-center text-red-700 dark:text-red-300 font-medium">${escapeHtml(err.message)}</td>
+          <td colspan="6" class="py-8 px-4 text-center text-sp-down font-medium">${escapeHtml(err.message)}</td>
         </tr>
       `;
     }
@@ -774,7 +747,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!items.length) {
       tableBody.innerHTML = `
         <tr>
-          <td colspan="6" class="py-10 px-4 text-center text-slate-600 dark:text-slate-400">
+          <td colspan="6" class="py-10 px-4 text-center text-sp-muted">
             Belum ada data barang yang sesuai kriteria pencarian atau filter saat ini. Coba hapus filter atau ubah kata pencarian.
           </td>
         </tr>
@@ -791,20 +764,20 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((item, rowIndex) => {
         const kategoriBadge =
           item.kategori === "Sport"
-            ? "bg-brand-100 text-brand-800 dark:bg-brand-950/80 dark:text-brand-300 border border-brand-200 dark:border-brand-800/70"
-            : "bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700";
+            ? "sp-badge-primary"
+            : "sp-badge-neutral";
 
         const tersediaBadgeClass =
           item.stok_tersedia === 0
-            ? "text-red-700 dark:text-red-400"
+            ? "text-sp-down"
             : item.stok_tersedia <= 2
-              ? "text-amber-700 dark:text-amber-400"
-              : "text-emerald-700 dark:text-emerald-400";
+              ? "text-sp-warn"
+              : "text-sp-up";
 
         const dipinjamTag =
           item.stok_dipinjam > 0
-            ? `<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">${item.stok_dipinjam} Dipinjam</span>`
-            : `<span class="text-[11px] text-slate-600 dark:text-slate-400">0 Dipinjam</span>`;
+            ? `<span class="sp-badge sp-badge-warn">${item.stok_dipinjam} Dipinjam</span>`
+            : `<span class="text-[11px] text-sp-faint">0 Dipinjam</span>`;
 
         const kondisiBadges = [];
         if (
@@ -812,7 +785,7 @@ document.addEventListener("DOMContentLoaded", () => {
           (!isKondisiFiltered || activeKondisiFilter.includes("Baik"))
         ) {
           kondisiBadges.push(
-            `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">${item.stok_baik} Baik</span>`,
+            `<span class="sp-dot sp-dot-up">${item.stok_baik} Baik</span>`,
           );
         }
         if (
@@ -820,7 +793,7 @@ document.addEventListener("DOMContentLoaded", () => {
           (!isKondisiFiltered || activeKondisiFilter.includes("Cukup"))
         ) {
           kondisiBadges.push(
-            `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">${item.stok_cukup} Cukup</span>`,
+            `<span class="sp-dot sp-dot-warn">${item.stok_cukup} Cukup</span>`,
           );
         }
         if (
@@ -828,12 +801,12 @@ document.addEventListener("DOMContentLoaded", () => {
           (!isKondisiFiltered || activeKondisiFilter.includes("Rusak"))
         ) {
           kondisiBadges.push(
-            `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-200 dark:border-red-800/70">${item.stok_rusak} Rusak</span>`,
+            `<span class="sp-dot sp-dot-down">${item.stok_rusak} Rusak</span>`,
           );
         }
         if (!kondisiBadges.length) {
           kondisiBadges.push(
-            `<span class="text-xs text-slate-500 dark:text-slate-400">0 unit</span>`,
+            `<span class="text-xs text-sp-faint">0 unit</span>`,
           );
         }
 
@@ -842,94 +815,69 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         return `
-          <tr class="sp-row-in hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors duration-150" style="animation-delay: ${Math.min(rowIndex, 12) * 25}ms;">
-            <td class="py-3.5 px-4 font-mono text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+          <tr class="sp-row-in sp-row" style="animation-delay: ${Math.min(rowIndex, 12) * 25}ms;">
+            <td class="font-mono text-xs font-bold text-sp-muted whitespace-nowrap">
               ${escapeHtml(item.kode_barang)}
             </td>
-            <td class="py-3.5 px-4">
-              <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(item.nama_barang)}</div>
+            <td>
+              <div class="font-semibold text-sp-text">${escapeHtml(item.nama_barang)}</div>
               ${
                 item.deskripsi
-                  ? `<div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 line-clamp-1">${escapeHtml(item.deskripsi)}</div>`
+                  ? `<div class="text-xs text-sp-muted mt-0.5 line-clamp-1">${escapeHtml(item.deskripsi)}</div>`
                   : ""
               }
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Ditambahkan: ${formattedAddedDate}</div>
+              <div class="text-[11px] text-sp-faint mt-0.5">Ditambahkan: ${formattedAddedDate}</div>
             </td>
-            <td class="py-3.5 px-4 whitespace-nowrap">
-              <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${kategoriBadge}">
+            <td class="max-lg:hidden whitespace-nowrap">
+              <span class="sp-badge ${kategoriBadge}">
                 ${escapeHtml(item.kategori)}
               </span>
             </td>
-            <td class="py-3.5 px-4 whitespace-nowrap kpi-num">
+            <td class="whitespace-nowrap kpi-num">
               <div class="font-bold ${tersediaBadgeClass}">
                 ${item.stok_tersedia} <span class="text-xs font-medium">${escapeHtml(item.satuan)} Tersedia</span>
               </div>
               <div class="flex items-center gap-1.5 mt-0.5">
                 ${dipinjamTag}
-                <span class="text-[11px] text-slate-600 dark:text-slate-400">&bull; Total: ${item.stok_sistem}</span>
+                <span class="text-[11px] text-sp-faint">&bull; Total: ${item.stok_sistem}</span>
               </div>
             </td>
-            <td class="py-3.5 px-4 kpi-num">
-              <div class="flex flex-wrap items-center gap-1">
+            <td class="kpi-num">
+              <div class="flex flex-wrap items-center gap-3">
                 ${kondisiBadges.join("")}
               </div>
             </td>
-            <td class="py-3.5 px-4 text-right whitespace-nowrap">
-              <div class="inline-flex flex-wrap justify-end items-center gap-1.5">
-                <button
-                  type="button"
-                  data-action="masuk"
-                  data-id="${item.id}"
-                  class="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
-                >
-                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14"></path>
-                  </svg>
-                  <span>Masuk</span>
-                </button>
-                <button
-                  type="button"
-                  data-action="keluar"
-                  data-id="${item.id}"
-                  class="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-lg bg-red-50 hover:bg-red-100 dark:bg-red-950/60 dark:hover:bg-red-900/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800/70 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
-                >
-                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14"></path>
-                  </svg>
-                  <span>Keluar</span>
-                </button>
+            <td class="text-right whitespace-nowrap">
+              <div class="inline-flex flex-nowrap justify-end items-center gap-1.5">
                 <button
                   type="button"
                   data-action="pinjam"
                   data-id="${item.id}"
-                  class="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+                  class="sp-btn sp-btn-cta sp-btn-sm"
                 >
-                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M16 3h5v5M4 20 21 3"></path>
-                  </svg>
-                  <span>Status</span>
+                  <span>Pinjam / Kembali</span>
                 </button>
                 <button
                   type="button"
-                  data-action="kondisi"
+                  data-action="masuk"
                   data-id="${item.id}"
-                  class="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-lg bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/70 dark:hover:bg-brand-900/70 text-brand-800 dark:text-brand-300 border border-brand-200 dark:border-brand-800/70 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+                  class="sp-btn sp-btn-glass sp-btn-sm"
                 >
-                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
-                  </svg>
-                  <span>Kondisi</span>
+                  <span>Masuk</span>
                 </button>
                 <button
                   type="button"
-                  data-action="edit"
-                  data-id="${item.id}"
-                  class="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"
+                  aria-label="Aksi lainnya"
+                  aria-haspopup="menu"
+                  aria-expanded="false"
+                  data-row-more="${item.id}"
+                  class="btn-row-more sp-btn sp-btn-ghost sp-btn-sm w-9 px-0 shrink-0"
                 >
-                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.75"></circle>
+                    <circle cx="12" cy="12" r="1.75"></circle>
+                    <circle cx="12" cy="19" r="1.75"></circle>
                   </svg>
-                  <span>Edit</span>
                 </button>
               </div>
             </td>
@@ -1125,8 +1073,8 @@ document.addEventListener("DOMContentLoaded", () => {
     keluarTotalPill.textContent = `Total Keluar: ${total} / Maks ${activeKeluarItem.stok_tersedia} ${activeKeluarItem.satuan}`;
     keluarTotalPill.className =
       total > activeKeluarItem.stok_tersedia
-        ? "px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-200 dark:border-red-800/70 kpi-num"
-        : "px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200 kpi-num";
+        ? "sp-badge sp-badge-down kpi-num"
+        : "sp-badge sp-badge-neutral kpi-num";
   }
 
   document.querySelectorAll(".chk-keluar-kondisi").forEach((chk) => {
@@ -1138,14 +1086,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (e.target.checked) {
         targetInput.disabled = false;
-        targetInput.classList.remove("bg-slate-100", "dark:bg-slate-800");
-        targetInput.classList.add("bg-white", "dark:bg-slate-950");
         targetInput.value = 1;
         targetInput.focus();
       } else {
         targetInput.disabled = true;
-        targetInput.classList.add("bg-slate-100", "dark:bg-slate-800");
-        targetInput.classList.remove("bg-white", "dark:bg-slate-950");
         targetInput.value = 0;
       }
       recalcKeluarTotal();
@@ -1202,8 +1146,6 @@ document.addEventListener("DOMContentLoaded", () => {
       qty.disabled = true;
       qty.value = 0;
       qty.max = count;
-      qty.classList.add("bg-slate-100", "dark:bg-slate-800");
-      qty.classList.remove("bg-white", "dark:bg-slate-950");
     });
 
     recalcKeluarTotal();
@@ -1280,7 +1222,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
   async function loadActiveTicketsForBarang(barangId, satuan) {
     activePinjamList.innerHTML =
-      '<p class="text-xs text-slate-600 dark:text-slate-400 py-4 text-center">Memuat daftar peminjaman aktif...</p>';
+      '<p class="text-xs text-sp-muted py-4 text-center">Memuat daftar peminjaman aktif...</p>';
 
     try {
       const res = await ApiClient.request(
@@ -1290,7 +1232,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!tickets.length) {
         activePinjamList.innerHTML =
-          '<p class="text-xs text-slate-600 dark:text-slate-400 py-4 text-center">Tidak ada unit yang sedang dipinjam saat ini.</p>';
+          '<p class="text-xs text-sp-muted py-4 text-center">Tidak ada unit yang sedang dipinjam saat ini.</p>';
         return;
       }
 
@@ -1300,12 +1242,12 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
               <div class="space-y-0.5">
                 <div class="flex items-center gap-2">
-                  <span class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">${escapeHtml(t.peminjam)}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 kpi-num">
+                  <span class="font-bold text-sp-text text-xs sm:text-sm">${escapeHtml(t.peminjam)}</span>
+                  <span class="sp-badge sp-badge-warn kpi-num">
                     ${t.jumlah} ${escapeHtml(satuan)}
                   </span>
                 </div>
-                <p class="text-[11px] text-slate-600 dark:text-slate-400">
+                <p class="text-[11px] text-sp-faint">
                   Dipinjam: ${formatWaktuWIB(t.borrowed_at)} ${t.keterangan ? `&bull; ${escapeHtml(t.keterangan)}` : ""}
                 </p>
               </div>
@@ -1314,7 +1256,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 data-return-ticket-id="${t.id}"
                 data-barang-id="${barangId}"
                 data-satuan="${escapeHtml(satuan)}"
-                class="btn-kembalikan-ticket self-start sm:self-center px-3 py-1.5 min-h-[36px] rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-xs font-semibold transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                class="btn-kembalikan-ticket sp-btn sp-btn-glass sp-btn-sm self-start sm:self-center shrink-0"
               >
                 Kembalikan
               </button>
@@ -1323,7 +1265,7 @@ document.addEventListener("DOMContentLoaded", () => {
         )
         .join("");
     } catch (err) {
-      activePinjamList.innerHTML = `<p class="text-xs text-red-700 dark:text-red-300 py-3 text-center">${escapeHtml(err.message)}</p>`;
+      activePinjamList.innerHTML = `<p class="text-xs text-sp-down py-3 text-center">${escapeHtml(err.message)}</p>`;
     }
   }
 
@@ -1338,8 +1280,8 @@ document.addEventListener("DOMContentLoaded", () => {
     badge.textContent = `${item.stok_tersedia} ${item.satuan} Tersedia`;
     badge.className =
       item.stok_tersedia > 0
-        ? "self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 kpi-num"
-        : "self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-200 dark:border-red-800/70 kpi-num";
+        ? "self-start sm:self-center sp-badge sp-badge-up kpi-num"
+        : "self-start sm:self-center sp-badge sp-badge-down kpi-num";
 
     const qtyInput = document.getElementById("pinjam-jumlah");
     qtyInput.max = item.stok_tersedia;
@@ -1479,9 +1421,9 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("kondisi-barang-nama").textContent =
       `[${item.kode_barang}] ${item.nama_barang}`;
     document.getElementById("kondisi-barang-badges").innerHTML = `
-      <span class="px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 kpi-num">${item.stok_baik} Baik</span>
-      <span class="px-2 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 kpi-num">${item.stok_cukup} Cukup</span>
-      <span class="px-2 py-0.5 rounded-full font-semibold bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-200 dark:border-red-800/70 kpi-num">${item.stok_rusak} Rusak</span>
+      <span class="sp-badge sp-badge-up kpi-num">${item.stok_baik} Baik</span>
+      <span class="sp-badge sp-badge-warn kpi-num">${item.stok_cukup} Cukup</span>
+      <span class="sp-badge sp-badge-down kpi-num">${item.stok_rusak} Rusak</span>
     `;
 
     // Pilih default kondisi asal yang stoknya > 0
@@ -1712,10 +1654,60 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  tableBody.addEventListener("click", (e) => {
-    const actionBtn = e.target.closest("button[data-action]");
-    if (!actionBtn) return;
+  const rowActionMenu = document.createElement("div");
+  rowActionMenu.id = "row-action-menu";
+  rowActionMenu.setAttribute("role", "menu");
+  rowActionMenu.setAttribute("aria-label", "Aksi lainnya");
+  rowActionMenu.className = "hidden fixed z-40 sp-menu w-44 text-sm";
+  rowActionMenu.innerHTML = `
+    <button type="button" role="menuitem" data-action="keluar" data-id="" class="sp-menu-item">Keluar</button>
+    <button type="button" role="menuitem" data-action="kondisi" data-id="" class="sp-menu-item">Ubah Kondisi</button>
+    <button type="button" role="menuitem" data-action="edit" data-id="" class="sp-menu-item">Edit Barang</button>
+  `;
+  document.body.appendChild(rowActionMenu);
 
+  let activeMoreBtn = null;
+
+  function closeRowActionMenu() {
+    if (!rowActionMenu.classList.contains("hidden")) {
+      rowActionMenu.classList.add("hidden");
+    }
+    if (activeMoreBtn) {
+      activeMoreBtn.setAttribute("aria-expanded", "false");
+      activeMoreBtn = null;
+    }
+  }
+
+  function openRowActionMenu(btn, itemId) {
+    const isSameBtn = activeMoreBtn === btn && !rowActionMenu.classList.contains("hidden");
+    closeRowActionMenu();
+    if (isSameBtn) return;
+
+    rowActionMenu.querySelectorAll("button[data-action]").forEach((menuBtn) => {
+      menuBtn.setAttribute("data-id", itemId);
+    });
+
+    rowActionMenu.classList.remove("hidden");
+    btn.setAttribute("aria-expanded", "true");
+    activeMoreBtn = btn;
+
+    const rect = btn.getBoundingClientRect();
+    const menuRect = rowActionMenu.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const top =
+      spaceBelow >= menuRect.height + 8
+        ? rect.bottom + 6
+        : Math.max(8, rect.top - menuRect.height - 6);
+    const left = Math.max(
+      8,
+      Math.min(rect.right - menuRect.width, window.innerWidth - menuRect.width - 8),
+    );
+
+    rowActionMenu.style.top = `${top}px`;
+    rowActionMenu.style.left = `${left}px`;
+  }
+
+  function handleRowAction(actionBtn) {
     const action = actionBtn.getAttribute("data-action");
     const id = actionBtn.getAttribute("data-id");
     const item = cachedItems.find((b) => b.id === id);
@@ -1726,7 +1718,46 @@ document.addEventListener("DOMContentLoaded", () => {
     if (action === "pinjam") openPinjamModal(item);
     if (action === "kondisi") openKondisiModal(item);
     if (action === "edit") openEditModal(item);
+  }
+
+  tableBody.addEventListener("click", (e) => {
+    const moreBtn = e.target.closest("button[data-row-more]");
+    if (moreBtn) {
+      e.stopPropagation();
+      openRowActionMenu(moreBtn, moreBtn.getAttribute("data-row-more"));
+      return;
+    }
+
+    const actionBtn = e.target.closest("button[data-action]");
+    if (!actionBtn) return;
+    closeRowActionMenu();
+    handleRowAction(actionBtn);
   });
+
+  rowActionMenu.addEventListener("click", (e) => {
+    const actionBtn = e.target.closest("button[data-action]");
+    if (!actionBtn) return;
+    closeRowActionMenu();
+    handleRowAction(actionBtn);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (
+      !rowActionMenu.classList.contains("hidden") &&
+      !rowActionMenu.contains(e.target) &&
+      (!activeMoreBtn || !activeMoreBtn.contains(e.target))
+    ) {
+      closeRowActionMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeRowActionMenu();
+    }
+  });
+
+  window.addEventListener("scroll", closeRowActionMenu, true);
 
   updateSortButtonUI();
   renderActiveChips();

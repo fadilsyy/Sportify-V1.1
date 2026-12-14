@@ -7,45 +7,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const TIPE_STYLES = {
     IN: {
-      label: 'IN',
-      badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70',
-      qtyClass: 'text-emerald-700 dark:text-emerald-400',
+      label: 'Barang Masuk',
+      badge: 'sp-badge-up',
+      qtyClass: 'text-sp-up',
       prefix: '+'
     },
     OUT: {
-      label: 'OUT',
-      badge: 'bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-200 dark:border-red-800/70',
-      qtyClass: 'text-red-700 dark:text-red-400',
+      label: 'Barang Keluar',
+      badge: 'sp-badge-down',
+      qtyClass: 'text-sp-down',
       prefix: '-'
     },
     PINJAM: {
-      label: 'PINJAM',
-      badge: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70',
-      qtyClass: 'text-amber-700 dark:text-amber-400',
+      label: 'Dipinjam',
+      badge: 'sp-badge-warn',
+      qtyClass: 'text-sp-warn',
       prefix: ''
     },
     KEMBALI: {
-      label: 'KEMBALI',
-      badge: 'bg-teal-100 text-teal-800 dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200 dark:border-teal-800/70',
-      qtyClass: 'text-teal-700 dark:text-teal-400',
+      label: 'Dikembalikan',
+      badge: 'sp-badge-sea',
+      qtyClass: 'text-sp-sea',
       prefix: '+'
     },
     CREATE: {
-      label: 'CREATE',
-      badge: 'bg-brand-100 text-brand-800 dark:bg-brand-950/80 dark:text-brand-300 border border-brand-200 dark:border-brand-800/70',
-      qtyClass: 'text-brand-700 dark:text-brand-400',
+      label: 'Barang Baru',
+      badge: 'sp-badge-primary',
+      qtyClass: 'text-sp-primary-ink',
       prefix: ''
     },
     UPDATE: {
-      label: 'UPDATE',
-      badge: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70',
-      qtyClass: 'text-indigo-700 dark:text-indigo-400',
+      label: 'Data Diubah',
+      badge: 'sp-badge-neutral',
+      qtyClass: 'text-sp-muted',
       prefix: 'Δ '
     },
     STATUS: {
-      label: 'STATUS',
-      badge: 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700',
-      qtyClass: 'text-slate-600 dark:text-slate-400',
+      label: 'Kondisi Diubah',
+      badge: 'sp-badge-neutral',
+      qtyClass: 'text-sp-muted',
       prefix: ''
     }
   };
@@ -75,13 +75,78 @@ document.addEventListener('DOMContentLoaded', () => {
   const tipeSelect = document.getElementById('riwayat-tipe');
   const startInput = document.getElementById('riwayat-start');
   const endInput = document.getElementById('riwayat-end');
-  const btnReset = document.getElementById('btn-reset-riwayat');
   const tableBody = document.getElementById('riwayat-table-body');
+
+  const filterMenuContainer = document.getElementById('filter-menu-container');
+  const btnFilter = document.getElementById('btn-filter');
+  const filterTypePopup = document.getElementById('filter-type-popup');
+  const activeFiltersRow = document.getElementById('active-filters-row');
+  const activeFilterChipsEl = document.getElementById('active-filter-chips');
+  const btnClearAllFilters = document.getElementById('btn-clear-all-filters');
+  const chipTanggalEl = document.getElementById('chip-riwayat-tanggal');
+  const dateErrorEl = document.getElementById('riwayat-date-error');
+
+  const activeChipState = {
+    tipe: false,
+    tanggal: false
+  };
+
+  function syncFilterChipsUI() {
+    if (activeFilterChipsEl) {
+      ['tipe', 'tanggal'].forEach((type) => {
+        const chipEl = activeFilterChipsEl.querySelector(`[data-chip-type="${type}"]`);
+        if (chipEl) {
+          chipEl.classList.toggle('hidden', !activeChipState[type]);
+        }
+      });
+    }
+
+    if (activeFiltersRow) {
+      const hasAny = activeChipState.tipe || activeChipState.tanggal;
+      activeFiltersRow.classList.toggle('hidden', !hasAny);
+      activeFiltersRow.classList.toggle('flex', hasAny);
+    }
+
+    if (filterTypePopup) {
+      filterTypePopup.querySelectorAll('.filter-type-option').forEach((opt) => {
+        const type = opt.getAttribute('data-filter-type');
+        const indicator = opt.querySelector('[data-active-indicator]');
+        if (indicator) {
+          indicator.classList.toggle('hidden', !activeChipState[type]);
+        }
+      });
+    }
+  }
+
+  function validateDateRange() {
+    const startVal = startInput.value;
+    const endVal = endInput.value;
+    const invalid = Boolean(startVal && endVal && startVal > endVal);
+
+    if (dateErrorEl) {
+      dateErrorEl.textContent = invalid ? 'Tanggal awal tidak boleh lebih besar dari tanggal akhir.' : '';
+      dateErrorEl.classList.toggle('hidden', !invalid);
+    }
+    if (chipTanggalEl) {
+      chipTanggalEl.classList.toggle('border', invalid);
+      chipTanggalEl.classList.toggle('border-sp-down', invalid);
+      chipTanggalEl.classList.toggle('bg-sp-down-soft', invalid);
+    }
+    return !invalid;
+  }
+
+  function setFilterPopupOpen(open) {
+    if (!filterTypePopup || !btnFilter) return;
+    filterTypePopup.classList.toggle('hidden', !open);
+    btnFilter.setAttribute('aria-expanded', String(open));
+  }
 
   const urlParams = new URLSearchParams(window.location.search);
   if (urlParams.get('tipe')) {
     tipeSelect.value = urlParams.get('tipe').toUpperCase();
+    activeChipState.tipe = true;
   }
+  syncFilterChipsUI();
 
   let debounceTimer = null;
 
@@ -101,6 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function loadRiwayatLengkap() {
+    if (!validateDateRange()) return;
     renderTableSkeleton();
     const params = new URLSearchParams();
     if (searchInput.value.trim()) params.append('search', searchInput.value.trim());
@@ -128,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!rows.length) {
         tableBody.innerHTML = `
           <tr>
-            <td colspan="7" class="py-10 px-4 text-center text-slate-600 dark:text-slate-400">
+            <td colspan="7" class="py-10 px-4 text-center text-sp-muted">
               Tidak ada log aktivitas inventaris yang sesuai filter saat ini. Coba reset filter atau lakukan mutasi di Data Inventaris.
             </td>
           </tr>
@@ -140,8 +206,8 @@ document.addEventListener('DOMContentLoaded', () => {
         .map((row, rowIndex) => {
           const style = TIPE_STYLES[row.tipe] || {
             label: row.tipe,
-            badge: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700',
-            qtyClass: 'text-slate-700 dark:text-slate-300',
+            badge: 'sp-badge-neutral',
+            qtyClass: 'text-sp-text',
             prefix: ''
           };
 
@@ -152,33 +218,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
           const qtyCell =
             row.tipe === 'STATUS' || (row.tipe === 'UPDATE' && row.jumlah === 0)
-              ? `<span class="text-xs text-slate-500 dark:text-slate-400">-</span>`
-              : `<span class="font-bold ${style.qtyClass}">${style.prefix}${row.jumlah}</span> <span class="text-xs text-slate-600 dark:text-slate-400">${escapeHtml(satuan)}</span>`;
+              ? `<span class="text-xs text-sp-faint">-</span>`
+              : `<span class="font-bold ${style.qtyClass}">${style.prefix}${row.jumlah}</span> <span class="text-xs text-sp-muted">${escapeHtml(satuan)}</span>`;
 
           return `
-            <tr class="sp-row-in hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors duration-150" style="animation-delay: ${Math.min(rowIndex, 12) * 25}ms;">
-              <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">
+            <tr class="sp-row-in sp-row" style="animation-delay: ${Math.min(rowIndex, 12) * 25}ms;">
+              <td class="text-xs text-sp-muted whitespace-nowrap">
                 ${formatTanggalWIB(row.created_at)}
               </td>
-              <td class="py-3.5 px-4 whitespace-nowrap">
-                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${style.badge}">
+              <td class="whitespace-nowrap">
+                <span class="sp-badge ${style.badge}">
                   ${escapeHtml(style.label)}
                 </span>
               </td>
-              <td class="py-3.5 px-4">
-                <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(namaBarang)}</div>
-                <div class="text-xs font-mono text-slate-600 dark:text-slate-400">${escapeHtml(kodeBarang)}</div>
+              <td>
+                <div class="font-semibold text-sp-text">${escapeHtml(namaBarang)}</div>
+                <div class="text-xs font-mono text-sp-faint">${escapeHtml(kodeBarang)}</div>
               </td>
-              <td class="py-3.5 px-4 text-right whitespace-nowrap kpi-num">
+              <td class="text-right whitespace-nowrap kpi-num">
                 ${qtyCell}
               </td>
-              <td class="py-3.5 px-4 text-right text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap kpi-num">
-                ${row.stok_sebelum} &rarr; <strong class="text-slate-900 dark:text-white">${row.stok_sesudah}</strong>
+              <td class="text-right text-xs text-sp-muted whitespace-nowrap kpi-num">
+                ${row.stok_sebelum} &rarr; <strong class="text-sp-text">${row.stok_sesudah}</strong>
               </td>
-              <td class="py-3.5 px-4 text-xs text-slate-700 dark:text-slate-300 max-w-sm">
+              <td class="text-xs text-sp-text max-w-sm">
                 ${escapeHtml(row.keterangan || '-')}
               </td>
-              <td class="py-3.5 px-4 text-xs font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
+              <td class="text-xs font-medium text-sp-muted whitespace-nowrap">
                 ${escapeHtml(petugas)}
               </td>
             </tr>
@@ -188,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
       tableBody.innerHTML = `
         <tr>
-          <td colspan="7" class="py-8 px-4 text-center text-red-700 dark:text-red-300 font-medium">${escapeHtml(err.message)}</td>
+          <td colspan="7" class="py-8 px-4 text-center text-sp-down font-medium">${escapeHtml(err.message)}</td>
         </tr>
       `;
     }
@@ -199,16 +265,81 @@ document.addEventListener('DOMContentLoaded', () => {
     debounceTimer = setTimeout(loadRiwayatLengkap, 300);
   });
 
-  [tipeSelect, startInput, endInput].forEach((el) => {
-    el.addEventListener('change', loadRiwayatLengkap);
+  tipeSelect.addEventListener('change', loadRiwayatLengkap);
+
+  [startInput, endInput].forEach((el) => {
+    el.addEventListener('change', () => {
+      if (validateDateRange()) {
+        loadRiwayatLengkap();
+      }
+    });
   });
 
-  btnReset.addEventListener('click', () => {
-    searchInput.value = '';
-    tipeSelect.value = '';
-    startInput.value = '';
-    endInput.value = '';
-    loadRiwayatLengkap();
+  if (btnFilter) {
+    btnFilter.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = filterTypePopup && !filterTypePopup.classList.contains('hidden');
+      setFilterPopupOpen(!isOpen);
+    });
+  }
+
+  if (filterTypePopup) {
+    filterTypePopup.querySelectorAll('.filter-type-option').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const type = opt.getAttribute('data-filter-type');
+        if (!type) return;
+        activeChipState[type] = true;
+        syncFilterChipsUI();
+        setFilterPopupOpen(false);
+        if (type === 'tipe') tipeSelect.focus();
+        if (type === 'tanggal') startInput.focus();
+      });
+    });
+  }
+
+  if (activeFilterChipsEl) {
+    activeFilterChipsEl.querySelectorAll('[data-remove-chip]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const type = btn.getAttribute('data-remove-chip');
+        if (!type) return;
+        activeChipState[type] = false;
+        if (type === 'tipe') {
+          tipeSelect.value = '';
+        } else if (type === 'tanggal') {
+          startInput.value = '';
+          endInput.value = '';
+          validateDateRange();
+        }
+        syncFilterChipsUI();
+        loadRiwayatLengkap();
+      });
+    });
+  }
+
+  if (btnClearAllFilters) {
+    btnClearAllFilters.addEventListener('click', () => {
+      searchInput.value = '';
+      tipeSelect.value = '';
+      startInput.value = '';
+      endInput.value = '';
+      activeChipState.tipe = false;
+      activeChipState.tanggal = false;
+      validateDateRange();
+      syncFilterChipsUI();
+      loadRiwayatLengkap();
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (filterMenuContainer && !filterMenuContainer.contains(e.target)) {
+      setFilterPopupOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setFilterPopupOpen(false);
+    }
   });
 
   loadRiwayatLengkap();

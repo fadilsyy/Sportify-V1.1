@@ -19,8 +19,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   let availableOptions = [
     {
       id: 'local',
-      label: 'Mock',
-      shortLabel: 'Mock',
+      label: 'Dasar',
+      shortLabel: 'Dasar',
       supportsReasoning: false
     }
   ];
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <h3 class="text-sm font-bold leading-tight truncate">Asisten Sportify</h3>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
-              <span id="chatbot-header-status" class="text-[11px] text-brand-200 truncate">Mock &bull; Data Live</span>
+              <span id="chatbot-header-status" class="text-[11px] text-brand-200 truncate">Dasar &bull; Data Live</span>
             </div>
           </div>
         </div>
@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
       </svg>
       <span class="text-xs sm:text-sm font-bold tracking-tight">Asisten Sportify</span>
-      <span id="chatbot-fab-badge" class="px-2 py-0.5 rounded-md bg-brand-700 dark:bg-brand-800 text-[10px] font-semibold uppercase tracking-wide">Mock</span>
+      <span id="chatbot-fab-badge" class="hidden px-2 py-0.5 rounded-md bg-brand-700 dark:bg-brand-800 text-[10px] font-semibold uppercase tracking-wide">Dasar</span>
     </button>
   `;
 
@@ -499,13 +499,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     sendMessage(input.value);
   });
 
-  // Hapus riwayat chat jika tombol logout ditekan
-  const logoutBtn = document.getElementById('btn-logout');
-  if (logoutBtn) {
-    logoutBtn.addEventListener('click', () => {
-      sessionStorage.removeItem(STORAGE_KEY);
-    });
-  }
+  // Hapus riwayat chat setelah konfirmasi logout
+  window.addEventListener('sp:logout', () => {
+    sessionStorage.removeItem(STORAGE_KEY);
+  });
 
   syncModelAndReasoningControls();
   renderMessages();
