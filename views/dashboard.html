@@ -154,9 +154,9 @@
     </nav>
   </aside>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 space-y-4">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 space-y-6">
     <!-- Hero Header -->
-    <section class="sp-fade-up flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-2">
+    <section class="sp-fade-up flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-5 border-b border-sp-line-2">
       <div>
         <h1 class="font-display font-extrabold text-[clamp(30px,2.6vw,40px)] leading-[1.05] text-sp-text tracking-tight">
           Ringkasan Gudang Olahraga
@@ -184,178 +184,126 @@
       </div>
     </section>
 
-    <!-- Seksi A: Perlu Tindakan (Paling Atas & Paling Menonjol) -->
-    <section aria-label="Perlu Tindakan" class="space-y-3">
-      <div class="flex items-center justify-between gap-3">
+    <!-- Seksi A: Satu sp-pane Perlu Tindakan (3 kelompok bertumpuk ke bawah) -->
+    <section aria-label="Perlu Tindakan" class="sp-pane overflow-hidden">
+      <header class="sp-pane-head px-5 py-3.5 max-sm:px-4">
         <h2 class="font-display text-[20px] font-bold text-sp-text tracking-tight">Perlu Tindakan</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-        <!-- Kolom 1: Peminjaman Aktif -->
-        <article id="panel-peminjaman-aktif" class="sp-pane p-5 max-sm:p-4 flex flex-col border-t-[3px] border-t-sp-line">
-          <header class="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-sp-line">
+      </header>
+
+      <div class="divide-y divide-sp-line-2">
+        <!-- Kelompok 1: Peminjaman Aktif -->
+        <div id="panel-peminjaman-aktif" class="md:grid md:grid-cols-[240px_1fr] lg:grid-cols-[260px_1fr]">
+          <div class="px-5 pt-3.5 pb-1.5 max-sm:px-4 md:py-4 md:border-r md:border-sp-line flex md:flex-col items-center md:items-start justify-between md:justify-start gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <svg class="w-4 h-4 text-sp-warn shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"></circle>
-                <path d="M12 7v5l3 2"></path>
-              </svg>
-              <h3 class="font-display text-[18px] font-bold text-sp-text tracking-tight truncate">Peminjaman Aktif Saat Ini</h3>
+              <h3 class="text-[14.5px] font-bold text-sp-text leading-snug truncate">Peminjaman Aktif</h3>
               <span id="count-peminjaman-aktif" class="sp-badge sp-badge-neutral kpi-num shrink-0">0</span>
             </div>
-            <a href="/inventaris" class="sp-link text-xs font-semibold py-1 px-1.5 shrink-0">Kelola</a>
-          </header>
-          <div id="list-peminjaman-aktif" class="divide-y divide-sp-line text-xs flex-1">
-            <p class="py-2.5"><span class="block h-8 sp-skeleton"></span></p>
-            <p class="py-2.5"><span class="block h-8 sp-skeleton"></span></p>
-            <p class="py-2.5"><span class="block h-8 sp-skeleton"></span></p>
+            <a href="/inventaris" class="sp-link text-xs font-semibold shrink-0">Kelola</a>
           </div>
-        </article>
+          <div class="px-5 pb-3.5 pl-8 max-sm:px-4 max-sm:pl-7 md:px-5 md:py-1.5 min-w-0">
+            <div id="list-peminjaman-aktif" class="divide-y divide-sp-line text-xs">
+              <p class="py-2.5"><span class="block h-8 sp-skeleton"></span></p>
+            </div>
+          </div>
+        </div>
 
-        <!-- Kolom 2: Stok Menipis / Habis di Rak -->
-        <article id="panel-stok-menipis" class="sp-pane p-5 max-sm:p-4 flex flex-col border-t-[3px] border-t-sp-line">
-          <header class="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-sp-line">
+        <!-- Kelompok 2: Stok Menipis -->
+        <div id="panel-stok-menipis" class="md:grid md:grid-cols-[240px_1fr] lg:grid-cols-[260px_1fr]">
+          <div class="px-5 pt-3.5 pb-1.5 max-sm:px-4 md:py-4 md:border-r md:border-sp-line flex md:flex-col items-center md:items-start justify-between md:justify-start gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <svg class="w-4 h-4 text-sp-warn shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
-                <path d="M12 9v4M12 17h.01"></path>
-              </svg>
-              <h3 class="font-display text-[18px] font-bold text-sp-text tracking-tight truncate">Stok Rak Menipis (&le; 2 Unit)</h3>
+              <h3 class="text-[14.5px] font-bold text-sp-text leading-snug truncate">Stok Menipis (&le; 2 Unit)</h3>
               <span id="count-stok-menipis" class="sp-badge sp-badge-neutral kpi-num shrink-0">0</span>
             </div>
-            <a href="/inventaris" class="sp-link text-xs font-semibold py-1 px-1.5 shrink-0">Restok</a>
-          </header>
-          <div id="list-stok-menipis" class="divide-y divide-sp-line text-xs flex-1">
-            <p class="py-2.5"><span class="block h-8 sp-skeleton"></span></p>
-            <p class="py-2.5"><span class="block h-8 sp-skeleton"></span></p>
-            <p class="py-2.5"><span class="block h-8 sp-skeleton"></span></p>
+            <a href="/inventaris" class="sp-link text-xs font-semibold shrink-0">Restok</a>
           </div>
-        </article>
+          <div class="px-5 pb-3.5 pl-8 max-sm:px-4 max-sm:pl-7 md:px-5 md:py-1.5 min-w-0">
+            <div id="list-stok-menipis" class="divide-y divide-sp-line text-xs">
+              <p class="py-2.5"><span class="block h-8 sp-skeleton"></span></p>
+            </div>
+          </div>
+        </div>
 
-        <!-- Kolom 3: Unit Kondisi Rusak / Cukup -->
-        <article id="panel-kondisi-perhatian" class="sp-pane p-5 max-sm:p-4 flex flex-col md:col-span-2 xl:col-span-1 border-t-[3px] border-t-sp-line">
-          <header class="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-sp-line">
+        <!-- Kelompok 3: Unit Rusak -->
+        <div id="panel-kondisi-perhatian" class="md:grid md:grid-cols-[240px_1fr] lg:grid-cols-[260px_1fr]">
+          <div class="px-5 pt-3.5 pb-1.5 max-sm:px-4 md:py-4 md:border-r md:border-sp-line flex md:flex-col items-center md:items-start justify-between md:justify-start gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <svg class="w-4 h-4 text-sp-down shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"></path>
-              </svg>
-              <h3 class="font-display text-[18px] font-bold text-sp-text tracking-tight truncate">Unit Rusak / Perlu Perhatian</h3>
+              <h3 class="text-[14.5px] font-bold text-sp-text leading-snug truncate">Unit Rusak / Perlu Perhatian</h3>
               <span id="count-kondisi-perhatian" class="sp-badge sp-badge-neutral kpi-num shrink-0">0</span>
             </div>
-            <a href="/inventaris" class="sp-link text-xs font-semibold py-1 px-1.5 shrink-0">Periksa</a>
-          </header>
-          <div id="list-kondisi-perhatian" class="divide-y divide-sp-line text-xs flex-1">
-            <p class="py-2.5"><span class="block h-8 sp-skeleton"></span></p>
-            <p class="py-2.5"><span class="block h-8 sp-skeleton"></span></p>
-            <p class="py-2.5"><span class="block h-8 sp-skeleton"></span></p>
+            <a href="/inventaris" class="sp-link text-xs font-semibold shrink-0">Periksa</a>
           </div>
-        </article>
+          <div class="px-5 pb-3.5 pl-8 max-sm:px-4 max-sm:pl-7 md:px-5 md:py-1.5 min-w-0">
+            <div id="list-kondisi-perhatian" class="divide-y divide-sp-line text-xs">
+              <p class="py-2.5"><span class="block h-8 sp-skeleton"></span></p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Seksi B: Ringkasan Stok (5 KPI Ringkas) -->
-    <section aria-label="Ringkasan Stok" class="space-y-3">
-      <h2 class="font-display text-[18px] font-bold text-sp-text tracking-tight">Ringkasan Stok</h2>
-      <div class="grid grid-cols-2 sm:grid-cols-6 xl:grid-cols-5 gap-3">
-        <!-- KPI 1: Total Unit Aset (pane) -->
-        <article class="sp-pane sp-kpi-card p-3.5 sm:col-span-2 xl:col-span-1 flex flex-col justify-between" style="--d: 0ms;">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-[11.5px] font-semibold sp-muted truncate">Total Unit Aset</p>
-            <span class="w-6 h-6 rounded-md bg-sp-well text-sp-muted inline-flex items-center justify-center shrink-0">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
-                <path d="m3.3 7 8.7 5 8.7-5M12 22V12"></path>
-              </svg>
-            </span>
-          </div>
-          <div class="flex items-baseline justify-between gap-2 mt-1.5">
-            <p id="kpi-total-aset" class="kpi-num font-display text-[26px] max-sm:text-[22px] font-extrabold leading-none text-sp-text">
-              <span class="inline-block h-6 w-12 sp-skeleton align-middle"></span>
-            </p>
-            <a href="/inventaris" class="sp-link text-[11px] font-semibold shrink-0">Lihat inventaris &rarr;</a>
-          </div>
-        </article>
-
-        <!-- KPI 2: Tersedia di Rak (tile ok - satu-satunya tile) -->
-        <article class="sp-tile sp-tile-ok sp-kpi-card p-3.5 sm:col-span-2 xl:col-span-1 flex flex-col justify-between" style="--d: 70ms;">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-[11.5px] font-semibold sp-muted truncate">Tersedia di Rak</p>
-            <span class="w-6 h-6 rounded-md bg-white/55 text-[var(--sp-tile-text)] inline-flex items-center justify-center shrink-0">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"></circle>
-                <path d="m9 12 2 2 4-4"></path>
-              </svg>
-            </span>
-          </div>
-          <div class="flex items-baseline justify-between gap-2 mt-1.5">
-            <p id="kpi-total-tersedia" class="kpi-num font-display text-[26px] max-sm:text-[22px] font-extrabold leading-none">
-              <span class="inline-block h-6 w-12 sp-skeleton align-middle"></span>
-            </p>
-            <a href="/inventaris" class="text-[11px] font-semibold text-[var(--sp-tile-text)] underline decoration-black/25 underline-offset-2 hover:decoration-current shrink-0">Lihat inventaris &rarr;</a>
-          </div>
-        </article>
-
-        <!-- KPI 3: Sedang Dipinjam (pane) -->
-        <article class="sp-pane sp-kpi-card p-3.5 sm:col-span-2 xl:col-span-1 flex flex-col justify-between" style="--d: 140ms;">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-[11.5px] font-semibold sp-muted truncate">Sedang Dipinjam</p>
-            <span class="w-6 h-6 rounded-md bg-sp-well text-sp-warn inline-flex items-center justify-center shrink-0">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-                <path d="M16 2v4M8 2v4M3 10h18"></path>
-              </svg>
-            </span>
-          </div>
-          <div class="flex items-baseline justify-between gap-2 mt-1.5">
-            <p id="kpi-total-dipinjam" class="kpi-num font-display text-[26px] max-sm:text-[22px] font-extrabold leading-none text-sp-warn">
-              <span class="inline-block h-6 w-12 sp-skeleton align-middle"></span>
-            </p>
-            <a href="/riwayat?tipe=PINJAM" class="sp-link text-[11px] font-semibold shrink-0">Lihat peminjaman &rarr;</a>
-          </div>
-          <p id="kpi-sesi-pinjam" class="text-[11px] sp-faint mt-1 truncate">Memuat sesi...</p>
-        </article>
-
-        <!-- KPI 4: Total Jenis Barang (pane) -->
-        <article class="sp-pane sp-kpi-card p-3.5 sm:col-span-3 xl:col-span-1 flex flex-col justify-between" style="--d: 210ms;">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-[11.5px] font-semibold sp-muted truncate">Total Jenis Barang</p>
-            <span class="w-6 h-6 rounded-md bg-sp-well text-sp-muted inline-flex items-center justify-center shrink-0">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 6h16M4 12h16M4 18h10"></path>
-              </svg>
-            </span>
-          </div>
-          <p id="kpi-total-jenis" class="kpi-num font-display text-[26px] max-sm:text-[22px] font-extrabold leading-none text-sp-text mt-1.5">
+    <!-- Seksi B: Satu sp-pane Ringkasan Stok (5 angka dalam satu baris dengan garis pemisah) -->
+    <section aria-label="Ringkasan Stok" class="sp-pane overflow-hidden">
+      <header class="sp-pane-head px-5 py-3.5 max-sm:px-4">
+        <h2 class="font-display text-[18px] font-bold text-sp-text tracking-tight">Ringkasan Stok</h2>
+      </header>
+      <div class="grid grid-cols-2 md:grid-cols-5">
+        <!-- 1: Total Unit Aset -->
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5">
+          <p class="text-xs font-semibold sp-muted">Total Unit Aset</p>
+          <p id="kpi-total-aset" class="kpi-num font-display text-[28px] max-sm:text-[24px] font-extrabold leading-none text-sp-text mt-1.5">
             <span class="inline-block h-6 w-12 sp-skeleton align-middle"></span>
           </p>
-          <p id="kpi-kategori-sub" class="text-[11px] sp-faint mt-1 truncate">Memuat kategori...</p>
-        </article>
+          <a href="/inventaris" class="sp-link inline-block text-[11px] font-semibold mt-1.5">Lihat inventaris &rarr;</a>
+        </div>
 
-        <!-- KPI 5: Kondisi Fisik Unit (pane) -->
-        <article class="sp-pane sp-kpi-card p-3.5 col-span-2 sm:col-span-3 xl:col-span-1 flex flex-col justify-between" style="--d: 280ms;">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-[11.5px] font-semibold sp-muted truncate">Kondisi Fisik Unit</p>
-            <span class="w-6 h-6 rounded-md bg-sp-well text-sp-muted inline-flex items-center justify-center shrink-0">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
-              </svg>
-            </span>
-          </div>
+        <!-- 2: Tersedia di Rak -->
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5 border-l border-sp-line">
+          <p class="text-xs font-semibold sp-muted">Tersedia di Rak</p>
+          <p id="kpi-total-tersedia" class="kpi-num font-display text-[28px] max-sm:text-[24px] font-extrabold leading-none text-sp-text mt-1.5">
+            <span class="inline-block h-6 w-12 sp-skeleton align-middle"></span>
+          </p>
+          <a href="/inventaris" class="sp-link inline-block text-[11px] font-semibold mt-1.5">Lihat inventaris &rarr;</a>
+        </div>
+
+        <!-- 3: Sedang Dipinjam -->
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5 border-t border-sp-line md:border-t-0 md:border-l">
+          <p class="text-xs font-semibold sp-muted">Sedang Dipinjam</p>
+          <p id="kpi-total-dipinjam" class="kpi-num font-display text-[28px] max-sm:text-[24px] font-extrabold leading-none text-sp-text mt-1.5">
+            <span class="inline-block h-6 w-12 sp-skeleton align-middle"></span>
+          </p>
+          <p id="kpi-sesi-pinjam" class="text-[11px] sp-faint mt-1 truncate">Memuat sesi...</p>
+          <a href="/riwayat?tipe=PINJAM" class="sp-link inline-block text-[11px] font-semibold mt-0.5">Lihat peminjaman &rarr;</a>
+        </div>
+
+        <!-- 4: Total Jenis Barang -->
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5 border-t border-l border-sp-line md:border-t-0">
+          <p class="text-xs font-semibold sp-muted">Total Jenis Barang</p>
+          <p id="kpi-total-jenis" class="kpi-num font-display text-[28px] max-sm:text-[24px] font-extrabold leading-none text-sp-text mt-1.5">
+            <span class="inline-block h-6 w-12 sp-skeleton align-middle"></span>
+          </p>
+          <p id="kpi-kategori-sub" class="text-[11px] sp-faint mt-1.5 truncate">Memuat kategori...</p>
+        </div>
+
+        <!-- 5: Kondisi Fisik Unit -->
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5 col-span-2 border-t border-sp-line md:col-span-1 md:border-t-0 md:border-l">
+          <p class="text-xs font-semibold sp-muted">Kondisi Fisik Unit</p>
           <p class="kpi-num mt-1.5 flex items-baseline gap-1.5">
-            <span id="kpi-unit-baik" class="font-display text-[26px] max-sm:text-[22px] font-extrabold leading-none text-sp-up">
+            <span id="kpi-unit-baik" class="font-display text-[28px] max-sm:text-[24px] font-extrabold leading-none text-sp-text">
               <span class="inline-block h-6 w-10 sp-skeleton align-middle"></span>
             </span>
-            <span class="text-[11px] font-medium sp-muted">Baik</span>
+            <span class="text-xs font-medium sp-muted">Baik</span>
           </p>
-          <p class="kpi-num text-[11px] sp-faint mt-1">
-            <span id="kpi-unit-cukup" class="font-semibold text-sp-warn">0</span> Cukup &bull;
-            <span id="kpi-unit-rusak" class="font-semibold text-sp-down">0</span> Rusak
+          <p class="kpi-num text-[11px] sp-faint mt-1.5">
+            <span id="kpi-unit-cukup" class="font-semibold text-sp-warn">0</span> <span class="text-sp-warn">Cukup</span> &bull;
+            <span id="kpi-unit-rusak" class="font-semibold text-sp-down">0</span> <span class="text-sp-down">Rusak</span>
           </p>
-        </article>
+        </div>
       </div>
     </section>
 
     <!-- Seksi C: Log Aktivitas Audit Terbaru -->
     <section class="sp-pane overflow-hidden">
-      <header class="px-5 py-4 border-b border-sp-line flex items-center justify-between gap-4">
+      <header class="sp-pane-head px-5 py-3.5 max-sm:px-4 flex items-center justify-between gap-4">
         <h2 class="font-display text-[18px] font-bold text-sp-text tracking-tight">Aktivitas Audit Inventaris Terbaru</h2>
         <a href="/riwayat" class="sp-link text-xs font-semibold shrink-0">Lihat Semua Riwayat</a>
       </header>

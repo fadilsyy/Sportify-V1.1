@@ -1,8 +1,8 @@
 // Konstanta konfigurasi opsi model dan preset penalaran (mudah diubah tanpa menyentuh logika)
 const LOCAL_MODEL_ID = 'local';
-// Label opsi lokal "Pilih Model" sebagai placeholder sebelum pengguna memilih model aktif
-const LOCAL_MODEL_LABEL = 'Pilih Model';
-const LOCAL_MODEL_SHORT_LABEL = 'Pilih Model';
+// Label opsi lokal "Dasar", dapat diganti satu kata yang mudah dipahami pengguna
+const LOCAL_MODEL_LABEL = 'Dasar';
+const LOCAL_MODEL_SHORT_LABEL = 'Dasar';
 
 // Konstanta opsi model custom (API key pengguna)
 const CUSTOM_MODEL_ID = 'custom';

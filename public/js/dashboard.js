@@ -6,25 +6,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const TIPE_BADGES = {
-    IN: { badge: 'sp-badge-up', label: 'Barang Masuk' },
+    IN: { badge: 'sp-badge-neutral', label: 'Barang Masuk' },
     OUT: { badge: 'sp-badge-down', label: 'Barang Keluar' },
     PINJAM: { badge: 'sp-badge-warn', label: 'Dipinjam' },
-    KEMBALI: { badge: 'sp-badge-sea', label: 'Dikembalikan' },
-    CREATE: { badge: 'sp-badge-primary', label: 'Barang Baru' },
+    KEMBALI: { badge: 'sp-badge-neutral', label: 'Dikembalikan' },
+    CREATE: { badge: 'sp-badge-neutral', label: 'Barang Baru' },
     UPDATE: { badge: 'sp-badge-neutral', label: 'Data Diubah' },
     STATUS: { badge: 'sp-badge-neutral', label: 'Kondisi Diubah' }
   };
 
-  function setPanelStatus(panelId, countId, count, activeBorderClass, activeBadgeClass) {
-    const panel = document.getElementById(panelId);
+  function setPanelStatus(panelId, countId, count, activeBadgeClass) {
     const countEl = document.getElementById(countId);
     if (countEl) {
       countEl.textContent = String(count);
       countEl.className = `sp-badge ${count > 0 ? activeBadgeClass : 'sp-badge-neutral'} kpi-num shrink-0`;
-    }
-    if (panel) {
-      panel.classList.remove('border-t-sp-line', 'border-t-sp-warn', 'border-t-sp-down');
-      panel.classList.add(count > 0 ? activeBorderClass : 'border-t-sp-line');
     }
   }
 
@@ -117,10 +112,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Watchlist 1: Peminjaman Aktif
     const pinjamContainer = document.getElementById('list-peminjaman-aktif');
-    setPanelStatus('panel-peminjaman-aktif', 'count-peminjaman-aktif', watchlist.peminjaman_aktif.length, 'border-t-sp-warn', 'sp-badge-warn');
+    setPanelStatus('panel-peminjaman-aktif', 'count-peminjaman-aktif', watchlist.peminjaman_aktif.length, 'sp-badge-neutral');
     if (!watchlist.peminjaman_aktif.length) {
       pinjamContainer.innerHTML =
-        '<p class="text-sp-muted py-5 px-2 text-center">Tidak ada unit yang sedang dipinjam. Peminjaman baru dapat dicatat di halaman Data Inventaris.</p>';
+        '<p class="text-sp-muted py-3">Tidak ada unit yang sedang dipinjam. Peminjaman baru dapat dicatat di halaman Data Inventaris.</p>';
     } else {
       pinjamContainer.innerHTML = watchlist.peminjaman_aktif
         .slice(0, 5)
@@ -131,7 +126,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <p class="font-bold text-sp-text truncate">${escapeHtml(t.peminjam)}</p>
                 <p class="text-sp-faint truncate">${escapeHtml(t.barang?.nama_barang || 'Barang')} &bull; ${formatWaktuWIB(t.borrowed_at)}</p>
               </div>
-              <span class="sp-badge sp-badge-warn shrink-0 kpi-num">
+              <span class="sp-badge sp-badge-neutral shrink-0 kpi-num">
                 ${t.jumlah} ${escapeHtml(t.barang?.satuan || 'unit')}
               </span>
             </div>
@@ -142,10 +137,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Watchlist 2: Stok Menipis
     const menipisContainer = document.getElementById('list-stok-menipis');
-    setPanelStatus('panel-stok-menipis', 'count-stok-menipis', watchlist.stok_menipis.length, 'border-t-sp-warn', 'sp-badge-warn');
+    setPanelStatus('panel-stok-menipis', 'count-stok-menipis', watchlist.stok_menipis.length, 'sp-badge-warn');
     if (!watchlist.stok_menipis.length) {
       menipisContainer.innerHTML =
-        '<p class="text-sp-muted py-5 px-2 text-center">Semua stok tersedia di rak aman (&gt; 2 unit).</p>';
+        '<p class="text-sp-muted py-3">Semua stok tersedia di rak aman (&gt; 2 unit).</p>';
     } else {
       menipisContainer.innerHTML = watchlist.stok_menipis
         .slice(0, 5)
@@ -171,10 +166,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Watchlist 3: Kondisi Rusak / Cukup
     const kondisiContainer = document.getElementById('list-kondisi-perhatian');
-    setPanelStatus('panel-kondisi-perhatian', 'count-kondisi-perhatian', watchlist.kondisi_perlu_perhatian.length, 'border-t-sp-down', 'sp-badge-down');
+    setPanelStatus('panel-kondisi-perhatian', 'count-kondisi-perhatian', watchlist.kondisi_perlu_perhatian.length, 'sp-badge-down');
     if (!watchlist.kondisi_perlu_perhatian.length) {
       kondisiContainer.innerHTML =
-        '<p class="text-sp-muted py-5 px-2 text-center">Seluruh unit aset dalam kondisi Baik.</p>';
+        '<p class="text-sp-muted py-3">Seluruh unit aset dalam kondisi Baik.</p>';
     } else {
       kondisiContainer.innerHTML = watchlist.kondisi_perlu_perhatian
         .slice(0, 5)

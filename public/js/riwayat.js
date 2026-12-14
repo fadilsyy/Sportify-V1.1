@@ -8,8 +8,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const TIPE_STYLES = {
     IN: {
       label: 'Barang Masuk',
-      badge: 'sp-badge-up',
-      qtyClass: 'text-sp-up',
+      badge: 'sp-badge-neutral',
+      qtyClass: 'text-sp-text',
       prefix: '+'
     },
     OUT: {
@@ -26,14 +26,14 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     KEMBALI: {
       label: 'Dikembalikan',
-      badge: 'sp-badge-sea',
-      qtyClass: 'text-sp-sea',
+      badge: 'sp-badge-neutral',
+      qtyClass: 'text-sp-text',
       prefix: '+'
     },
     CREATE: {
       label: 'Barang Baru',
-      badge: 'sp-badge-primary',
-      qtyClass: 'text-sp-primary-ink',
+      badge: 'sp-badge-neutral',
+      qtyClass: 'text-sp-text',
       prefix: ''
     },
     UPDATE: {

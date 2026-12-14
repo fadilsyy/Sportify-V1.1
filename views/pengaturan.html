@@ -157,167 +157,173 @@
     </nav>
   </aside>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 space-y-4">
-    <section class="sp-fade-up pb-2">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 space-y-6">
+    <section class="sp-fade-up pb-5 border-b border-sp-line-2">
       <h1 class="font-display font-extrabold text-[clamp(30px,2.6vw,40px)] leading-[1.05] text-sp-text tracking-tight">
         Pengaturan
       </h1>
     </section>
 
-    <section aria-labelledby="heading-tampilan" class="sp-pane sp-fade-up max-w-2xl p-5 sm:p-6 space-y-4" style="animation-delay: 80ms;">
-      <header class="pb-3 border-b border-sp-line">
+    <section aria-labelledby="heading-tampilan" class="sp-pane sp-fade-up max-w-2xl overflow-hidden" style="animation-delay: 80ms;">
+      <header class="sp-pane-head px-5 sm:px-6 py-3.5">
         <h2 id="heading-tampilan" class="font-display text-[18px] font-bold text-sp-text tracking-tight">
           Tampilan
         </h2>
       </header>
 
-      <fieldset class="space-y-3">
-        <legend class="text-sm font-semibold text-sp-text mb-2">
-          Mode sidebar
-        </legend>
+      <div class="p-5 sm:p-6 space-y-4">
+        <fieldset>
+          <legend class="text-sm font-semibold text-sp-text mb-2.5">
+            Mode sidebar
+          </legend>
 
-        <label
-          for="radio-sidebar-auto"
-          class="flex items-start gap-3.5 min-h-[44px] p-3.5 rounded-field border border-sp-line bg-sp-glass-2 hover:bg-sp-glass-3 transition-colors duration-150"
-        >
-          <input
-            type="radio"
-            id="radio-sidebar-auto"
-            name="sidebar-mode"
-            value="auto"
-            class="mt-1 h-4 w-4 shrink-0 accent-[var(--sp-primary)]"
-          >
-          <span class="flex flex-col gap-0.5">
-            <span class="text-sm font-semibold text-sp-text">Otomatis</span>
-            <span class="text-xs sp-muted leading-relaxed">
-              Sidebar tersembunyi dan muncul saat mouse diarahkan ke tepi kiri layar.
-            </span>
-          </span>
-        </label>
+          <div class="divide-y divide-sp-line border-y border-sp-line-2">
+            <label
+              for="radio-sidebar-auto"
+              class="flex items-start gap-3.5 min-h-[44px] py-3.5 px-2 hover:bg-sp-well transition-colors duration-150"
+            >
+              <input
+                type="radio"
+                id="radio-sidebar-auto"
+                name="sidebar-mode"
+                value="auto"
+                class="mt-1 h-4 w-4 shrink-0 accent-[var(--sp-primary)]"
+              >
+              <span class="flex flex-col gap-0.5">
+                <span class="text-sm font-semibold text-sp-text">Otomatis</span>
+                <span class="text-xs sp-muted leading-relaxed">
+                  Sidebar tersembunyi dan muncul saat mouse diarahkan ke tepi kiri layar.
+                </span>
+              </span>
+            </label>
 
-        <label
-          for="radio-sidebar-static"
-          class="flex items-start gap-3.5 min-h-[44px] p-3.5 rounded-field border border-sp-line bg-sp-glass-2 hover:bg-sp-glass-3 transition-colors duration-150"
-        >
-          <input
-            type="radio"
-            id="radio-sidebar-static"
-            name="sidebar-mode"
-            value="static"
-            class="mt-1 h-4 w-4 shrink-0 accent-[var(--sp-primary)]"
-          >
-          <span class="flex flex-col gap-0.5">
-            <span class="text-sm font-semibold text-sp-text">Tetap</span>
-            <span class="text-xs sp-muted leading-relaxed">
-              Sidebar selalu tampil di sisi kiri.
-            </span>
-          </span>
-        </label>
-      </fieldset>
+            <label
+              for="radio-sidebar-static"
+              class="flex items-start gap-3.5 min-h-[44px] py-3.5 px-2 hover:bg-sp-well transition-colors duration-150"
+            >
+              <input
+                type="radio"
+                id="radio-sidebar-static"
+                name="sidebar-mode"
+                value="static"
+                class="mt-1 h-4 w-4 shrink-0 accent-[var(--sp-primary)]"
+              >
+              <span class="flex flex-col gap-0.5">
+                <span class="text-sm font-semibold text-sp-text">Tetap</span>
+                <span class="text-xs sp-muted leading-relaxed">
+                  Sidebar selalu tampil di sisi kiri.
+                </span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
 
-      <p class="text-xs sp-faint">
-        Pada layar sempit, sidebar selalu dibuka lewat tombol menu.
-      </p>
+        <p class="text-xs sp-faint">
+          Pada layar sempit, sidebar selalu dibuka lewat tombol menu.
+        </p>
+      </div>
     </section>
 
-    <section aria-labelledby="heading-chatbot" class="sp-pane sp-fade-up max-w-2xl p-5 sm:p-6 space-y-4" style="animation-delay: 140ms;">
-      <header class="pb-3 border-b border-sp-line">
+    <section aria-labelledby="heading-chatbot" class="sp-pane sp-fade-up max-w-2xl overflow-hidden" style="animation-delay: 140ms;">
+      <header class="sp-pane-head px-5 sm:px-6 py-3.5">
         <h2 id="heading-chatbot" class="font-display text-[18px] font-bold text-sp-text tracking-tight">
           Chatbot
         </h2>
       </header>
 
-      <p id="custom-key-status" class="text-sm font-medium text-sp-text">
-        Memuat status...
-      </p>
+      <div class="p-5 sm:p-6 space-y-4">
+        <p id="custom-key-status" class="rounded-field bg-sp-well border border-sp-line-2 px-3.5 py-2.5 text-sm font-medium text-sp-text">
+          Memuat status...
+        </p>
 
-      <form id="custom-key-form" autocomplete="off" novalidate class="space-y-4">
-        <fieldset class="space-y-2.5">
-          <legend class="text-sm font-semibold text-sp-text mb-2">
-            Penyedia
-          </legend>
+        <form id="custom-key-form" autocomplete="off" novalidate class="space-y-4 pt-1">
+          <fieldset>
+            <legend class="text-sm font-semibold text-sp-text mb-2.5">
+              Penyedia
+            </legend>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label
-              id="label-provider-gemini"
-              for="radio-provider-gemini"
-              class="flex items-center gap-3 min-h-[44px] p-3.5 rounded-field border border-sp-line bg-sp-glass-2 hover:bg-sp-glass-3 transition-colors duration-150 cursor-pointer"
-            >
-              <input
-                type="radio"
-                id="radio-provider-gemini"
-                name="custom-key-provider"
-                value="gemini"
-                checked
-                class="h-4 w-4 shrink-0 accent-[var(--sp-primary)]"
+            <div class="grid grid-cols-2 border-y border-sp-line-2 divide-x divide-sp-line">
+              <label
+                id="label-provider-gemini"
+                for="radio-provider-gemini"
+                class="flex items-center gap-3 min-h-[44px] py-3 px-3 hover:bg-sp-well transition-colors duration-150 cursor-pointer"
               >
-              <span class="text-sm font-semibold text-sp-text">Gemini</span>
-            </label>
+                <input
+                  type="radio"
+                  id="radio-provider-gemini"
+                  name="custom-key-provider"
+                  value="gemini"
+                  checked
+                  class="h-4 w-4 shrink-0 accent-[var(--sp-primary)]"
+                >
+                <span class="text-sm font-semibold text-sp-text">Gemini</span>
+              </label>
 
-            <label
-              id="label-provider-groq"
-              for="radio-provider-groq"
-              class="flex items-center gap-3 min-h-[44px] p-3.5 rounded-field border border-sp-line bg-sp-glass-2 hover:bg-sp-glass-3 transition-colors duration-150 cursor-pointer"
-            >
-              <input
-                type="radio"
-                id="radio-provider-groq"
-                name="custom-key-provider"
-                value="groq"
-                class="h-4 w-4 shrink-0 accent-[var(--sp-primary)]"
+              <label
+                id="label-provider-groq"
+                for="radio-provider-groq"
+                class="flex items-center gap-3 min-h-[44px] py-3 px-3 hover:bg-sp-well transition-colors duration-150 cursor-pointer"
               >
-              <span class="text-sm font-semibold text-sp-text">Groq</span>
+                <input
+                  type="radio"
+                  id="radio-provider-groq"
+                  name="custom-key-provider"
+                  value="groq"
+                  class="h-4 w-4 shrink-0 accent-[var(--sp-primary)]"
+                >
+                <span class="text-sm font-semibold text-sp-text">Groq</span>
+              </label>
+            </div>
+
+            <p id="custom-key-provider-hint" class="hidden text-xs sp-muted mt-2">
+              Hapus key terlebih dahulu untuk mengganti penyedia.
+            </p>
+          </fieldset>
+
+          <div class="space-y-1.5">
+            <label for="input-api-key" class="block text-[12.5px] font-semibold text-sp-text">
+              API key
             </label>
+            <input
+              type="password"
+              id="input-api-key"
+              class="sp-field"
+              autocomplete="new-password"
+            >
           </div>
 
-          <p id="custom-key-provider-hint" class="hidden text-xs sp-muted">
-            Hapus key terlebih dahulu untuk mengganti penyedia.
-          </p>
-        </fieldset>
+          <div class="space-y-1.5">
+            <label for="input-api-password" class="block text-[12.5px] font-semibold text-sp-text">
+              Password akun
+            </label>
+            <input
+              type="password"
+              id="input-api-password"
+              class="sp-field"
+              autocomplete="current-password"
+            >
+          </div>
 
-        <div class="space-y-1.5">
-          <label for="input-api-key" class="block text-[12.5px] font-semibold text-sp-text">
-            API key
-          </label>
-          <input
-            type="password"
-            id="input-api-key"
-            class="sp-field"
-            autocomplete="new-password"
-          >
-        </div>
+          <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-sp-line">
+            <button type="submit" id="btn-custom-key-save" class="sp-btn sp-btn-cta">
+              Simpan
+            </button>
+            <button type="button" id="btn-custom-key-delete" class="sp-btn sp-btn-glass hidden">
+              Hapus
+            </button>
+          </div>
+        </form>
 
-        <div class="space-y-1.5">
-          <label for="input-api-password" class="block text-[12.5px] font-semibold text-sp-text">
-            Password akun
-          </label>
-          <input
-            type="password"
-            id="input-api-password"
-            class="sp-field"
-            autocomplete="current-password"
-          >
-        </div>
+        <p
+          id="custom-key-message"
+          role="alert"
+          class="hidden p-3 rounded-field bg-sp-down-soft text-sp-down text-xs font-medium"
+        ></p>
 
-        <div class="flex flex-wrap items-center gap-2.5 pt-1">
-          <button type="submit" id="btn-custom-key-save" class="sp-btn sp-btn-cta">
-            Simpan
-          </button>
-          <button type="button" id="btn-custom-key-delete" class="sp-btn sp-btn-glass hidden">
-            Hapus
-          </button>
-        </div>
-      </form>
-
-      <p
-        id="custom-key-message"
-        role="alert"
-        class="hidden p-3 rounded-field bg-sp-down-soft text-sp-down text-xs font-medium"
-      ></p>
-
-      <p class="text-xs sp-faint leading-relaxed">
-        Key ini dipakai bersama oleh semua petugas. Setelah tersimpan, pilihan model "Custom" muncul di chatbot.
-      </p>
+        <p class="text-xs sp-faint leading-relaxed">
+          Key ini dipakai bersama oleh semua petugas. Setelah tersimpan, pilihan model "Custom" muncul di chatbot.
+        </p>
+      </div>
     </section>
   </main>
 

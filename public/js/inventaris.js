@@ -772,7 +772,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ? "text-sp-down"
             : item.stok_tersedia <= 2
               ? "text-sp-warn"
-              : "text-sp-up";
+              : "text-sp-text";
 
         const dipinjamTag =
           item.stok_dipinjam > 0
@@ -785,7 +785,7 @@ document.addEventListener("DOMContentLoaded", () => {
           (!isKondisiFiltered || activeKondisiFilter.includes("Baik"))
         ) {
           kondisiBadges.push(
-            `<span class="sp-dot sp-dot-up">${item.stok_baik} Baik</span>`,
+            `<span class="sp-dot sp-dot-neutral">${item.stok_baik} Baik</span>`,
           );
         }
         if (
@@ -1280,7 +1280,7 @@ document.addEventListener("DOMContentLoaded", () => {
     badge.textContent = `${item.stok_tersedia} ${item.satuan} Tersedia`;
     badge.className =
       item.stok_tersedia > 0
-        ? "self-start sm:self-center sp-badge sp-badge-up kpi-num"
+        ? "self-start sm:self-center sp-badge sp-badge-neutral kpi-num"
         : "self-start sm:self-center sp-badge sp-badge-down kpi-num";
 
     const qtyInput = document.getElementById("pinjam-jumlah");
@@ -1421,7 +1421,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("kondisi-barang-nama").textContent =
       `[${item.kode_barang}] ${item.nama_barang}`;
     document.getElementById("kondisi-barang-badges").innerHTML = `
-      <span class="sp-badge sp-badge-up kpi-num">${item.stok_baik} Baik</span>
+      <span class="sp-badge sp-badge-neutral kpi-num">${item.stok_baik} Baik</span>
       <span class="sp-badge sp-badge-warn kpi-num">${item.stok_cukup} Cukup</span>
       <span class="sp-badge sp-badge-down kpi-num">${item.stok_rusak} Rusak</span>
     `;
