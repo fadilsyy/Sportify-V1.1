@@ -121,7 +121,35 @@
   <!-- Kolom Hero (≥md) -->
   <aside class="hidden md:block flex-1 relative p-4" aria-hidden="true">
     <div class="absolute inset-4 rounded-[28px] sp-hero sp-enter-right overflow-hidden p-8 lg:p-10 flex flex-col justify-between text-white" style="--d:300ms">
-      <div>
+      <!-- Ilustrasi Garis Lapangan & Lintasan Abstrak Statis -->
+      <svg
+        class="absolute inset-0 w-full h-full pointer-events-none select-none"
+        viewBox="0 0 600 800"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <!-- Garis lengkung lintasan -->
+        <path d="M-80 180 C 120 120, 320 260, 680 140" stroke="white" stroke-opacity="0.10" stroke-width="1.5" />
+        <path d="M-60 225 C 140 165, 340 305, 680 190" stroke="white" stroke-opacity="0.07" stroke-width="1.25" stroke-dasharray="6 8" />
+        <path d="M-80 620 C 160 520, 390 660, 680 510" stroke="white" stroke-opacity="0.11" stroke-width="1.5" />
+        <path d="M-40 675 C 200 585, 420 710, 680 570" stroke="white" stroke-opacity="0.06" stroke-width="1.25" />
+
+        <!-- Lingkaran tengah lapangan & busur 3-poin -->
+        <circle cx="470" cy="390" r="175" stroke="white" stroke-opacity="0.09" stroke-width="1.5" />
+        <circle cx="470" cy="390" r="118" stroke="white" stroke-opacity="0.07" stroke-width="1.25" stroke-dasharray="5 7" />
+        <circle cx="470" cy="390" r="34" stroke="white" stroke-opacity="0.12" stroke-width="1.5" />
+        <line x1="295" y1="390" x2="645" y2="390" stroke="white" stroke-opacity="0.08" stroke-width="1.25" />
+
+        <!-- Garis diagonal halus & aksen titik -->
+        <line x1="40" y1="760" x2="540" y2="80" stroke="white" stroke-opacity="0.05" stroke-width="1.25" />
+        <circle cx="110" cy="335" r="3" fill="white" fill-opacity="0.22" />
+        <circle cx="520" cy="195" r="3.5" fill="white" fill-opacity="0.20" />
+        <circle cx="385" cy="595" r="3" fill="white" fill-opacity="0.18" />
+        <circle cx="240" cy="485" r="2.5" fill="white" fill-opacity="0.16" />
+      </svg>
+
+      <div class="relative z-10">
         <div class="font-display text-4xl lg:text-5xl font-extrabold tracking-wide leading-none text-white">
           Sportify
         </div>
@@ -133,7 +161,60 @@
         </p>
       </div>
 
-      <ul class="space-y-3 max-w-sm [@media(max-height:639px)]:hidden">
+      <!-- Komposisi Ikon Alat Olahraga Pengisi Ruang Tengah -->
+      <div class="relative z-10 my-auto py-4 [@media(max-height:700px)]:hidden">
+        <div class="grid grid-cols-3 gap-3.5 max-w-[272px] ml-auto lg:mr-4">
+          <!-- Bola Basket -->
+          <div class="h-16 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-sm flex items-center justify-center text-white/85">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3v18M3 12h18" />
+              <path d="M5.6 5.6c3.2 2.4 3.2 10.4 0 12.8" />
+              <path d="M18.4 5.6c-3.2 2.4-3.2 10.4 0 12.8" />
+            </svg>
+          </div>
+          <!-- Raket & Kok -->
+          <div class="h-16 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-sm flex items-center justify-center text-white/75 translate-y-3">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="14.5" cy="9.5" rx="5" ry="6.5" transform="rotate(40 14.5 9.5)" />
+              <path d="M10.2 13.8 5 19" />
+              <path d="M4 20l2-2" />
+              <path d="M12 7.5l4.5 4.5M14.5 6.5l3 3" />
+            </svg>
+          </div>
+          <!-- Stopwatch -->
+          <div class="h-16 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-sm flex items-center justify-center text-white/85">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="13" r="7.5" />
+              <path d="M12 13V9.5M9.5 3h5M12 3v2.5M18 6.5l1.5 1.5" />
+            </svg>
+          </div>
+          <!-- Dumbbell / Beban -->
+          <div class="h-16 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-sm flex items-center justify-center text-white/75">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6.5 7.5v9M17.5 7.5v9M4 9.5v5M20 9.5v5M6.5 12h11" />
+            </svg>
+          </div>
+          <!-- Bola Voli / Futsal -->
+          <div class="h-16 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-sm flex items-center justify-center text-white/85 translate-y-3">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 12c2.5-3.8 6-5.2 8.7-4.5" />
+              <path d="M12 12c-4.5-.2-7.4 2.2-8.7 4.5" />
+              <path d="M12 12c.4 4.2 3.2 7.2 5.4 8.2" />
+            </svg>
+          </div>
+          <!-- Cone / Penanda Latihan -->
+          <div class="h-16 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-sm flex items-center justify-center text-white/75">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4 6.5 19h11L12 4Z" />
+              <path d="M4 19h16M8.8 13h6.4M10.1 9.5h3.8" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <ul class="relative z-10 space-y-3 max-w-sm [@media(max-height:639px)]:hidden">
         <li class="backdrop-blur-xl bg-white/10 border border-white/10 rounded-[24px] p-4 flex items-start gap-3 text-xs text-white/95">
           <svg class="w-4 h-4 text-white shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 6 9 17l-5-5"></path>

@@ -316,8 +316,19 @@
 
     <!-- Tabel Audit Log -->
     <section class="sp-pane sp-fade-up overflow-hidden" style="animation-delay: 220ms;">
-      <header class="px-5 py-3.5 border-b border-sp-line flex items-center justify-between">
+      <header class="px-5 py-3.5 border-b border-sp-line flex items-center justify-between gap-3">
         <h2 class="font-display text-[18px] font-bold text-sp-text tracking-tight">Daftar Aktivitas</h2>
+        <button
+          type="button"
+          id="btn-sort-direction"
+          aria-label="Urutan Waktu turun (terbaru dulu). Klik untuk mengubah arah urutan"
+          class="sp-btn sp-btn-glass sp-btn-sm shrink-0"
+        >
+          <svg id="icon-sort-direction" class="w-4 h-4 shrink-0 transition-transform duration-150 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"></path>
+          </svg>
+          <span id="label-sort-direction">Turun</span>
+        </button>
       </header>
       <div class="overflow-x-auto">
         <table class="sp-table min-w-[880px]">

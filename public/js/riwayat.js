@@ -85,6 +85,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnClearAllFilters = document.getElementById('btn-clear-all-filters');
   const chipTanggalEl = document.getElementById('chip-riwayat-tanggal');
   const dateErrorEl = document.getElementById('riwayat-date-error');
+  const btnSortDirection = document.getElementById('btn-sort-direction');
+  const iconSortDirection = document.getElementById('icon-sort-direction');
+  const labelSortDirection = document.getElementById('label-sort-direction');
+
+  let cachedRows = [];
+  let sortDirection = 'desc';
+
+  function updateSortButtonUI() {
+    const isDesc = sortDirection === 'desc';
+    if (labelSortDirection) {
+      labelSortDirection.textContent = isDesc ? 'Turun' : 'Naik';
+    }
+    if (iconSortDirection) {
+      iconSortDirection.classList.toggle('rotate-180', isDesc);
+    }
+    if (btnSortDirection) {
+      btnSortDirection.setAttribute(
+        'aria-label',
+        isDesc
+          ? 'Urutan Waktu turun (terbaru dulu). Klik untuk mengubah arah urutan'
+          : 'Urutan Waktu naik (terlama dulu). Klik untuk mengubah arah urutan'
+      );
+    }
+  }
 
   const activeChipState = {
     tipe: false,
@@ -165,6 +189,75 @@ document.addEventListener('DOMContentLoaded', () => {
     tableBody.innerHTML = row + row + row;
   }
 
+  function renderRiwayatRows(rows) {
+    if (!rows.length) {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="7" class="py-10 px-4 text-center text-sp-muted">
+            Tidak ada log aktivitas inventaris yang sesuai filter saat ini. Coba reset filter atau lakukan mutasi di Data Inventaris.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    const sortedRows = [...rows].sort((a, b) => {
+      const timeA = a.created_at ? new Date(a.created_at).getTime() : 0;
+      const timeB = b.created_at ? new Date(b.created_at).getTime() : 0;
+      return sortDirection === 'asc' ? timeA - timeB : timeB - timeA;
+    });
+
+    tableBody.innerHTML = sortedRows
+      .map((row, rowIndex) => {
+        const style = TIPE_STYLES[row.tipe] || {
+          label: row.tipe,
+          badge: 'sp-badge-neutral',
+          qtyClass: 'text-sp-text',
+          prefix: ''
+        };
+
+        const kodeBarang = row.barang ? row.barang.kode_barang : '-';
+        const namaBarang = row.barang ? row.barang.nama_barang : 'Barang';
+        const satuan = row.barang ? row.barang.satuan : 'unit';
+        const petugas = row.petugas ? row.petugas.nama_pengguna : 'Sistem';
+
+        const qtyCell =
+          row.tipe === 'STATUS' || (row.tipe === 'UPDATE' && row.jumlah === 0)
+            ? `<span class="text-xs text-sp-faint">-</span>`
+            : `<span class="font-bold ${style.qtyClass}">${style.prefix}${row.jumlah}</span> <span class="text-xs text-sp-muted">${escapeHtml(satuan)}</span>`;
+
+        return `
+          <tr class="sp-row-in sp-row" style="animation-delay: ${Math.min(rowIndex, 12) * 25}ms;">
+            <td class="text-xs text-sp-muted whitespace-nowrap">
+              ${formatTanggalWIB(row.created_at)}
+            </td>
+            <td class="whitespace-nowrap">
+              <span class="sp-badge ${style.badge}">
+                ${escapeHtml(style.label)}
+              </span>
+            </td>
+            <td>
+              <div class="font-semibold text-sp-text">${escapeHtml(namaBarang)}</div>
+              <div class="text-xs font-mono text-sp-faint">${escapeHtml(kodeBarang)}</div>
+            </td>
+            <td class="text-right whitespace-nowrap kpi-num">
+              ${qtyCell}
+            </td>
+            <td class="text-right text-xs text-sp-muted whitespace-nowrap kpi-num">
+              ${row.stok_sebelum} &rarr; <strong class="text-sp-text">${row.stok_sesudah}</strong>
+            </td>
+            <td class="text-xs text-sp-text max-w-sm">
+              ${escapeHtml(row.keterangan || '-')}
+            </td>
+            <td class="text-xs font-medium text-sp-muted whitespace-nowrap">
+              ${escapeHtml(petugas)}
+            </td>
+          </tr>
+        `;
+      })
+      .join('');
+  }
+
   async function loadRiwayatLengkap() {
     if (!validateDateRange()) return;
     renderTableSkeleton();
@@ -178,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       const res = await ApiClient.request(`/api/stok/riwayat${query}`);
-      const rows = res.data || [];
+      cachedRows = res.data || [];
       const meta = res.meta || {
         total_transaksi: 0,
         total_unit_masuk: 0,
@@ -191,67 +284,9 @@ document.addEventListener('DOMContentLoaded', () => {
       animateCount(document.getElementById('stat-total-out'), meta.total_unit_keluar, { prefix: '-' });
       animateCount(document.getElementById('stat-total-pinjam'), meta.total_unit_pinjam || 0);
 
-      if (!rows.length) {
-        tableBody.innerHTML = `
-          <tr>
-            <td colspan="7" class="py-10 px-4 text-center text-sp-muted">
-              Tidak ada log aktivitas inventaris yang sesuai filter saat ini. Coba reset filter atau lakukan mutasi di Data Inventaris.
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tableBody.innerHTML = rows
-        .map((row, rowIndex) => {
-          const style = TIPE_STYLES[row.tipe] || {
-            label: row.tipe,
-            badge: 'sp-badge-neutral',
-            qtyClass: 'text-sp-text',
-            prefix: ''
-          };
-
-          const kodeBarang = row.barang ? row.barang.kode_barang : '-';
-          const namaBarang = row.barang ? row.barang.nama_barang : 'Barang';
-          const satuan = row.barang ? row.barang.satuan : 'unit';
-          const petugas = row.petugas ? row.petugas.nama_pengguna : 'Sistem';
-
-          const qtyCell =
-            row.tipe === 'STATUS' || (row.tipe === 'UPDATE' && row.jumlah === 0)
-              ? `<span class="text-xs text-sp-faint">-</span>`
-              : `<span class="font-bold ${style.qtyClass}">${style.prefix}${row.jumlah}</span> <span class="text-xs text-sp-muted">${escapeHtml(satuan)}</span>`;
-
-          return `
-            <tr class="sp-row-in sp-row" style="animation-delay: ${Math.min(rowIndex, 12) * 25}ms;">
-              <td class="text-xs text-sp-muted whitespace-nowrap">
-                ${formatTanggalWIB(row.created_at)}
-              </td>
-              <td class="whitespace-nowrap">
-                <span class="sp-badge ${style.badge}">
-                  ${escapeHtml(style.label)}
-                </span>
-              </td>
-              <td>
-                <div class="font-semibold text-sp-text">${escapeHtml(namaBarang)}</div>
-                <div class="text-xs font-mono text-sp-faint">${escapeHtml(kodeBarang)}</div>
-              </td>
-              <td class="text-right whitespace-nowrap kpi-num">
-                ${qtyCell}
-              </td>
-              <td class="text-right text-xs text-sp-muted whitespace-nowrap kpi-num">
-                ${row.stok_sebelum} &rarr; <strong class="text-sp-text">${row.stok_sesudah}</strong>
-              </td>
-              <td class="text-xs text-sp-text max-w-sm">
-                ${escapeHtml(row.keterangan || '-')}
-              </td>
-              <td class="text-xs font-medium text-sp-muted whitespace-nowrap">
-                ${escapeHtml(petugas)}
-              </td>
-            </tr>
-          `;
-        })
-        .join('');
+      renderRiwayatRows(cachedRows);
     } catch (err) {
+      cachedRows = [];
       tableBody.innerHTML = `
         <tr>
           <td colspan="7" class="py-8 px-4 text-center text-sp-down font-medium">${escapeHtml(err.message)}</td>
@@ -342,5 +377,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  if (btnSortDirection) {
+    btnSortDirection.addEventListener('click', () => {
+      sortDirection = sortDirection === 'desc' ? 'asc' : 'desc';
+      updateSortButtonUI();
+      renderRiwayatRows(cachedRows);
+    });
+  }
+
+  updateSortButtonUI();
   loadRiwayatLengkap();
 });
