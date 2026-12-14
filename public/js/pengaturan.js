@@ -54,28 +54,18 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const ERROR_MESSAGE_CLASSES = [
     'p-3',
-    'rounded-xl',
-    'bg-red-50',
-    'dark:bg-red-950/60',
-    'border',
-    'border-red-200',
-    'dark:border-red-800/70',
-    'text-red-700',
-    'dark:text-red-300',
+    'rounded-field',
+    'bg-sp-down-soft',
+    'text-sp-down',
     'text-xs',
     'font-medium'
   ];
 
   const SUCCESS_MESSAGE_CLASSES = [
     'p-3',
-    'rounded-xl',
-    'bg-emerald-50',
-    'dark:bg-emerald-950/60',
-    'border',
-    'border-emerald-200',
-    'dark:border-emerald-800/70',
-    'text-emerald-700',
-    'dark:text-emerald-300',
+    'rounded-field',
+    'bg-sp-up-soft',
+    'text-sp-up',
     'text-xs',
     'font-medium'
   ];

@@ -6,14 +6,22 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const TIPE_BADGES = {
-    IN: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70',
-    OUT: 'bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-200 dark:border-red-800/70',
-    PINJAM: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70',
-    KEMBALI: 'bg-teal-100 text-teal-800 dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200 dark:border-teal-800/70',
-    CREATE: 'bg-brand-100 text-brand-800 dark:bg-brand-950/80 dark:text-brand-300 border border-brand-200 dark:border-brand-800/70',
-    UPDATE: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70',
-    STATUS: 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700'
+    IN: { badge: 'sp-badge-neutral', label: 'Barang Masuk' },
+    OUT: { badge: 'sp-badge-down', label: 'Barang Keluar' },
+    PINJAM: { badge: 'sp-badge-warn', label: 'Dipinjam' },
+    KEMBALI: { badge: 'sp-badge-neutral', label: 'Dikembalikan' },
+    CREATE: { badge: 'sp-badge-neutral', label: 'Barang Baru' },
+    UPDATE: { badge: 'sp-badge-neutral', label: 'Data Diubah' },
+    STATUS: { badge: 'sp-badge-neutral', label: 'Kondisi Diubah' }
   };
+
+  function setPanelStatus(panelId, countId, count, activeBadgeClass) {
+    const countEl = document.getElementById(countId);
+    if (countEl) {
+      countEl.textContent = String(count);
+      countEl.className = `sp-badge ${count > 0 ? activeBadgeClass : 'sp-badge-neutral'} kpi-num shrink-0`;
+    }
+  }
 
   function escapeHtml(str) {
     if (str === null || str === undefined) return '';
@@ -65,7 +73,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function renderErrorFallback(message) {
     const safeMsg = escapeHtml(message || 'Gagal memuat data dashboard.');
-    const errorCardHtml = `<p class="text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/70 rounded-xl p-3 text-center">${safeMsg}</p>`;
+    const errorCardHtml = `<p class="text-sp-down bg-sp-down-soft rounded-field p-3 text-center">${safeMsg}</p>`;
 
     ['kpi-total-jenis', 'kpi-total-aset', 'kpi-total-tersedia', 'kpi-total-dipinjam', 'kpi-unit-baik'].forEach((id) => {
       const el = document.getElementById(id);
@@ -83,7 +91,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const logsTbody = document.getElementById('dashboard-recent-logs');
     if (logsTbody) {
-      logsTbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center text-red-700 dark:text-red-300 font-medium">${safeMsg} Muat ulang halaman untuk mencoba kembali.</td></tr>`;
+      logsTbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center text-sp-down font-medium">${safeMsg} Muat ulang halaman untuk mencoba kembali.</td></tr>`;
     }
   }
 
@@ -104,9 +112,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Watchlist 1: Peminjaman Aktif
     const pinjamContainer = document.getElementById('list-peminjaman-aktif');
+    setPanelStatus('panel-peminjaman-aktif', 'count-peminjaman-aktif', watchlist.peminjaman_aktif.length, 'sp-badge-neutral');
     if (!watchlist.peminjaman_aktif.length) {
       pinjamContainer.innerHTML =
-        '<p class="text-slate-600 dark:text-slate-400 py-5 px-2 text-center">Tidak ada unit yang sedang dipinjam. Peminjaman baru dapat dicatat di halaman Data Inventaris.</p>';
+        '<p class="text-sp-muted py-3">Tidak ada unit yang sedang dipinjam. Peminjaman baru dapat dicatat di halaman Data Inventaris.</p>';
     } else {
       pinjamContainer.innerHTML = watchlist.peminjaman_aktif
         .slice(0, 5)
@@ -114,10 +123,10 @@ document.addEventListener('DOMContentLoaded', async () => {
           (t) => `
             <div class="py-2.5 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="font-bold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(t.peminjam)}</p>
-                <p class="text-slate-600 dark:text-slate-400 truncate">${escapeHtml(t.barang?.nama_barang || 'Barang')} &bull; ${formatWaktuWIB(t.borrowed_at)}</p>
+                <p class="font-bold text-sp-text truncate">${escapeHtml(t.peminjam)}</p>
+                <p class="text-sp-faint truncate">${escapeHtml(t.barang?.nama_barang || 'Barang')} &bull; ${formatWaktuWIB(t.borrowed_at)}</p>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 shrink-0 kpi-num">
+              <span class="sp-badge sp-badge-neutral shrink-0 kpi-num">
                 ${t.jumlah} ${escapeHtml(t.barang?.satuan || 'unit')}
               </span>
             </div>
@@ -128,9 +137,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Watchlist 2: Stok Menipis
     const menipisContainer = document.getElementById('list-stok-menipis');
+    setPanelStatus('panel-stok-menipis', 'count-stok-menipis', watchlist.stok_menipis.length, 'sp-badge-warn');
     if (!watchlist.stok_menipis.length) {
       menipisContainer.innerHTML =
-        '<p class="text-slate-600 dark:text-slate-400 py-5 px-2 text-center">Semua stok tersedia di rak aman (&gt; 2 unit).</p>';
+        '<p class="text-sp-muted py-3">Semua stok tersedia di rak aman (&gt; 2 unit).</p>';
     } else {
       menipisContainer.innerHTML = watchlist.stok_menipis
         .slice(0, 5)
@@ -138,13 +148,13 @@ document.addEventListener('DOMContentLoaded', async () => {
           (b) => `
             <div class="py-2.5 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="font-bold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(b.nama_barang)}</p>
-                <p class="text-slate-600 dark:text-slate-400 font-mono truncate">${escapeHtml(b.kode_barang)} &bull; Dipinjam: ${b.stok_dipinjam}</p>
+                <p class="font-bold text-sp-text truncate">${escapeHtml(b.nama_barang)}</p>
+                <p class="text-sp-faint font-mono truncate">${escapeHtml(b.kode_barang)} &bull; Dipinjam: ${b.stok_dipinjam}</p>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full font-bold shrink-0 kpi-num ${
+              <span class="sp-badge shrink-0 kpi-num ${
                 b.stok_tersedia === 0
-                  ? 'bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-200 dark:border-red-800/70'
-                  : 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70'
+                  ? 'sp-badge-down'
+                  : 'sp-badge-warn'
               }">
                 Sisa ${b.stok_tersedia} ${escapeHtml(b.satuan)}
               </span>
@@ -156,9 +166,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Watchlist 3: Kondisi Rusak / Cukup
     const kondisiContainer = document.getElementById('list-kondisi-perhatian');
+    setPanelStatus('panel-kondisi-perhatian', 'count-kondisi-perhatian', watchlist.kondisi_perlu_perhatian.length, 'sp-badge-down');
     if (!watchlist.kondisi_perlu_perhatian.length) {
       kondisiContainer.innerHTML =
-        '<p class="text-slate-600 dark:text-slate-400 py-5 px-2 text-center">Seluruh unit aset dalam kondisi Baik.</p>';
+        '<p class="text-sp-muted py-3">Seluruh unit aset dalam kondisi Baik.</p>';
     } else {
       kondisiContainer.innerHTML = watchlist.kondisi_perlu_perhatian
         .slice(0, 5)
@@ -166,12 +177,12 @@ document.addEventListener('DOMContentLoaded', async () => {
           (b) => `
             <div class="py-2.5 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="font-bold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(b.nama_barang)}</p>
-                <p class="text-slate-600 dark:text-slate-400 font-mono truncate">${escapeHtml(b.kode_barang)}</p>
+                <p class="font-bold text-sp-text truncate">${escapeHtml(b.nama_barang)}</p>
+                <p class="text-sp-faint font-mono truncate">${escapeHtml(b.kode_barang)}</p>
               </div>
               <div class="flex gap-1 shrink-0 kpi-num">
-                ${b.stok_rusak > 0 ? `<span class="px-2 py-0.5 rounded-full font-bold bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300 border border-red-200 dark:border-red-800/70">${b.stok_rusak} Rusak</span>` : ''}
-                ${b.stok_cukup > 0 ? `<span class="px-2 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">${b.stok_cukup} Cukup</span>` : ''}
+                ${b.stok_rusak > 0 ? `<span class="sp-badge sp-badge-down">${b.stok_rusak} Rusak</span>` : ''}
+                ${b.stok_cukup > 0 ? `<span class="sp-badge sp-badge-warn">${b.stok_cukup} Cukup</span>` : ''}
               </div>
             </div>
           `
@@ -183,24 +194,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     const logsTbody = document.getElementById('dashboard-recent-logs');
     if (!recent_movements.length) {
       logsTbody.innerHTML =
-        '<tr><td colspan="5" class="py-8 px-4 text-center text-slate-600 dark:text-slate-400">Belum ada aktivitas tercatat. Catat barang masuk atau peminjaman melalui Data Inventaris.</td></tr>';
+        '<tr><td colspan="5" class="py-8 px-4 text-center text-sp-muted">Belum ada aktivitas tercatat. Catat barang masuk atau peminjaman melalui Data Inventaris.</td></tr>';
     } else {
       logsTbody.innerHTML = recent_movements
         .map((row, rowIndex) => {
-          const badge =
-            TIPE_BADGES[row.tipe] ||
-            'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700';
+          const style = TIPE_BADGES[row.tipe] || { badge: 'sp-badge-neutral', label: row.tipe };
           return `
-            <tr class="sp-row-in hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors duration-150" style="animation-delay: ${Math.min(rowIndex, 12) * 25}ms;">
-              <td class="py-3 px-4 text-slate-600 dark:text-slate-400 whitespace-nowrap">${formatWaktuWIB(row.created_at)}</td>
-              <td class="py-3 px-4 whitespace-nowrap">
-                <span class="px-2.5 py-0.5 rounded-full font-bold text-[11px] ${badge}">${escapeHtml(row.tipe)}</span>
+            <tr class="sp-row-in sp-row" style="animation-delay: ${Math.min(rowIndex, 12) * 25}ms;">
+              <td class="text-sp-muted whitespace-nowrap">${formatWaktuWIB(row.created_at)}</td>
+              <td class="whitespace-nowrap">
+                <span class="sp-badge ${style.badge}">${escapeHtml(style.label)}</span>
               </td>
-              <td class="py-3 px-4 font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+              <td class="font-semibold text-sp-text whitespace-nowrap">
                 ${escapeHtml(row.barang?.nama_barang || '-')}
               </td>
-              <td class="py-3 px-4 text-slate-700 dark:text-slate-300">${escapeHtml(row.keterangan || '-')}</td>
-              <td class="py-3 px-4 text-slate-600 dark:text-slate-400 whitespace-nowrap">${escapeHtml(row.petugas?.nama_pengguna || 'Sistem')}</td>
+              <td class="text-sp-text">${escapeHtml(row.keterangan || '-')}</td>
+              <td class="text-sp-muted whitespace-nowrap">${escapeHtml(row.petugas?.nama_pengguna || 'Sistem')}</td>
             </tr>
           `;
         })

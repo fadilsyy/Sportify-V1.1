@@ -47,9 +47,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="/css/output.css" rel="stylesheet">
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body class="sp-canvas text-sp-text min-h-screen flex flex-col">
 
-  <header class="bg-brand-950 dark:bg-slate-900 text-white border-b border-brand-900/70 dark:border-slate-800 border-t-2 border-t-accent-500 sticky top-0 z-30 shadow-sm">
+  <header class="sp-shell border-b border-[var(--sp-shell-line)] border-t-2 border-t-[var(--sp-shell-bar)] sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <button
@@ -58,7 +58,7 @@
           aria-controls="app-sidebar"
           aria-expanded="false"
           aria-label="Buka menu navigasi"
-          class="md:hidden inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-xl bg-white/10 hover:bg-white/20 text-brand-100 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 shrink-0"
+          class="md:hidden sp-iconbtn bg-white/10 hover:bg-[var(--sp-shell-hover)] text-sp-on-shell-muted hover:text-sp-on-shell shrink-0"
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="4" y1="6" x2="20" y2="6"></line>
@@ -67,13 +67,13 @@
           </svg>
         </button>
 
-        <a href="/dashboard" class="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 rounded-lg">
+        <a href="/dashboard" class="flex items-center gap-2.5 shrink-0 rounded-lg">
           <span class="inline-flex items-center justify-center h-9 w-[54px] shrink-0 rounded-lg bg-[#050A14] ring-1 ring-white/15 overflow-hidden p-0.5">
             <img src="/images/logo.png" alt="Logo Sportify" width="54" height="36" fetchpriority="high" class="h-full w-full object-contain">
           </span>
           <span class="flex flex-col">
-            <span class="font-display text-xl font-extrabold tracking-wide leading-none text-white">Sportify</span>
-            <span class="text-[11px] font-medium text-brand-200 leading-tight hidden sm:block">Inventaris Olahraga Sekolah</span>
+            <span class="font-display text-xl font-extrabold tracking-wide leading-none text-sp-on-shell">Sportify</span>
+            <span class="text-[11px] font-medium text-sp-on-shell-muted leading-tight hidden sm:block">Inventaris Olahraga Sekolah</span>
           </span>
         </a>
       </div>
@@ -84,7 +84,7 @@
           id="btn-theme-toggle"
           aria-label="Aktifkan mode gelap"
           aria-pressed="false"
-          class="inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-xl bg-white/10 hover:bg-white/20 text-brand-100 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+          class="sp-iconbtn bg-white/10 hover:bg-[var(--sp-shell-hover)] text-sp-on-shell-muted hover:text-sp-on-shell"
         >
           <svg data-theme-icon="sun" class="hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -95,15 +95,15 @@
           </svg>
         </button>
 
-        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-brand-100">
-          <svg class="w-3.5 h-3.5 text-brand-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="hidden sm:flex items-center gap-2 h-11 px-3.5 rounded-full bg-white/5 border border-[var(--sp-shell-line)] text-xs font-medium text-sp-on-shell">
+          <svg class="w-3.5 h-3.5 text-sp-on-shell-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
           <span id="nav-user-name" class="truncate max-w-[140px]">Petugas Gudang</span>
         </div>
 
-        <button id="btn-logout" type="button" class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-xs font-semibold text-white transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400">
+        <button id="btn-logout" type="button" class="sp-btn sp-btn-sm min-h-[40px] px-3.5 rounded-full bg-transparent text-sp-on-shell-muted hover:bg-sp-down hover:text-white focus-visible:bg-sp-down focus-visible:text-white">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
             <polyline points="16 17 21 12 16 7"></polyline>
@@ -118,11 +118,11 @@
   <!-- Sidebar Navigasi -->
   <aside
     id="app-sidebar"
-    style="top: calc(4rem + 3px);"
-    class="fixed left-0 bottom-0 z-[35] w-64 overflow-y-auto bg-brand-950 dark:bg-slate-900 text-white border-r border-brand-900/70 dark:border-slate-800 shadow-lg transform -translate-x-full transition-transform duration-200 ease-out"
+    style="top: calc(4rem + 2px);"
+    class="fixed left-0 bottom-0 z-[35] w-64 overflow-y-auto sp-shell border-r border-[var(--sp-shell-line)] shadow-lg transform -translate-x-full transition-transform duration-200 ease-out"
   >
     <nav aria-label="Navigasi utama" class="p-3 space-y-1 text-sm">
-      <a href="/dashboard" class="flex items-center gap-3 min-h-[40px] px-3.5 py-2.5 rounded-xl text-brand-200 hover:bg-white/10 hover:text-white font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+      <a href="/dashboard" class="sp-nav-item">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
           <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
@@ -131,14 +131,14 @@
         </svg>
         <span>Dashboard</span>
       </a>
-      <a href="/inventaris" aria-current="page" class="flex items-center gap-3 min-h-[40px] px-3.5 py-2.5 rounded-xl bg-brand-600 text-white font-semibold shadow-sm transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+      <a href="/inventaris" aria-current="page" class="sp-nav-item sp-nav-item-active">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
           <path d="m3.3 7 8.7 5 8.7-5M12 22V12"></path>
         </svg>
         <span>Data Inventaris</span>
       </a>
-      <a href="/riwayat" class="flex items-center gap-3 min-h-[40px] px-3.5 py-2.5 rounded-xl text-brand-200 hover:bg-white/10 hover:text-white font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+      <a href="/riwayat" class="sp-nav-item">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
           <path d="M3 3v5h5"></path>
@@ -146,7 +146,7 @@
         </svg>
         <span>Riwayat Stok</span>
       </a>
-      <a href="/pengaturan" class="flex items-center gap-3 min-h-[40px] px-3.5 py-2.5 rounded-xl text-brand-200 hover:bg-white/10 hover:text-white font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+      <a href="/pengaturan" class="sp-nav-item">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
@@ -157,22 +157,22 @@
   </aside>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 space-y-6">
 
     <!-- Page Title & Primary Action -->
-    <section class="sp-fade-up flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
+    <section class="sp-fade-up flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-sp-line-2">
       <div>
-        <h1 class="font-display text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+        <h1 class="font-display font-extrabold text-[clamp(30px,2.6vw,40px)] leading-[1.05] text-sp-text tracking-tight">
           Manajemen Data Inventaris
         </h1>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+        <p class="text-sm sp-muted mt-1">
           Kelola aset perlengkapan olahraga, mutasi stok, sirkulasi peminjaman, dan kondisi fisik unit.
         </p>
       </div>
       <button
         type="button"
         id="btn-open-create"
-        class="sp-btn-primary min-h-[44px] shrink-0"
+        class="sp-btn sp-btn-cta min-h-[44px] shrink-0"
       >
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 5v14M5 12h14"></path>
@@ -182,178 +182,187 @@
     </section>
 
     <!-- Alert Notification -->
-    <div id="toast-alert" role="status" aria-live="polite" class="hidden px-4 py-3 rounded-xl text-sm font-medium border shadow-sm"></div>
+    <div id="toast-alert" role="status" aria-live="polite" class="hidden sp-toast sp-toast-ok"></div>
 
-    <!-- 5 Summary Cards -->
-    <section aria-label="Ringkasan Inventaris" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-      <article class="sp-card sp-kpi-card p-4" style="animation-delay: 0ms;">
-        <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Total Jenis Barang</p>
-        <p id="stat-total-jenis" class="kpi-num font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">0</p>
-      </article>
-      <article class="sp-card sp-kpi-card p-4" style="animation-delay: 50ms;">
-        <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Total Unit</p>
-        <p id="stat-total-aset" class="kpi-num font-display text-2xl sm:text-3xl font-extrabold text-brand-700 dark:text-brand-400 mt-1.5">0</p>
-      </article>
-      <article class="sp-card sp-kpi-card p-4" style="animation-delay: 100ms;">
-        <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Tersedia</p>
-        <p id="stat-total-tersedia" class="kpi-num font-display text-2xl sm:text-3xl font-extrabold text-emerald-700 dark:text-emerald-400 mt-1.5">0</p>
-      </article>
-      <article class="sp-card sp-kpi-card p-4" style="animation-delay: 150ms;">
-        <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Dipinjam</p>
-        <p id="stat-total-dipinjam" class="kpi-num font-display text-2xl sm:text-3xl font-extrabold text-amber-700 dark:text-amber-400 mt-1.5">0</p>
-      </article>
-      <article class="sp-card sp-kpi-card p-4 col-span-2 sm:col-span-1" style="animation-delay: 200ms;">
-        <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Rusak / Cukup</p>
-        <p class="kpi-num mt-1.5 flex items-baseline flex-wrap gap-x-1.5">
-          <span id="stat-total-rusak" class="font-display text-2xl font-extrabold text-red-700 dark:text-red-400">0</span>
-          <span class="text-xs font-medium text-slate-600 dark:text-slate-400">Rusak</span>
-          <span class="text-slate-300 dark:text-slate-600">/</span>
-          <span id="stat-total-cukup" class="font-display text-2xl font-extrabold text-amber-700 dark:text-amber-400">0</span>
-          <span class="text-xs font-medium text-slate-600 dark:text-slate-400">Cukup</span>
-        </p>
-      </article>
+    <!-- Satu sp-pane Ringkasan Inventaris (5 angka dalam satu baris bergaris pemisah penuh) -->
+    <section aria-label="Ringkasan Inventaris" class="sp-pane sp-fade-up overflow-hidden" style="animation-delay: 60ms;">
+      <header class="sp-pane-head px-5 py-3.5 max-sm:px-4">
+        <h2 class="font-display text-[18px] font-bold text-sp-text tracking-tight">Ringkasan Inventaris</h2>
+      </header>
+      <div class="grid grid-cols-2 md:grid-cols-5">
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5">
+          <p class="text-xs font-semibold sp-muted">Total Jenis Barang</p>
+          <p id="stat-total-jenis" class="kpi-num font-display text-[28px] max-sm:text-[24px] font-extrabold leading-none text-sp-text mt-1.5">0</p>
+        </div>
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5 border-l border-sp-line">
+          <p class="text-xs font-semibold sp-muted">Total Unit</p>
+          <p id="stat-total-aset" class="kpi-num font-display text-[28px] max-sm:text-[24px] font-extrabold leading-none text-sp-text mt-1.5">0</p>
+        </div>
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5 border-t border-sp-line md:border-t-0 md:border-l">
+          <p class="text-xs font-semibold sp-muted">Tersedia</p>
+          <p id="stat-total-tersedia" class="kpi-num font-display text-[28px] max-sm:text-[24px] font-extrabold leading-none text-sp-text mt-1.5">0</p>
+        </div>
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5 border-t border-l border-sp-line md:border-t-0">
+          <p class="text-xs font-semibold sp-muted">Dipinjam</p>
+          <p id="stat-total-dipinjam" class="kpi-num font-display text-[28px] max-sm:text-[24px] font-extrabold leading-none text-sp-text mt-1.5">0</p>
+        </div>
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5 col-span-2 border-t border-sp-line md:col-span-1 md:border-t-0 md:border-l">
+          <p class="text-xs font-semibold sp-muted">Rusak / Cukup</p>
+          <p class="kpi-num mt-1.5 flex items-baseline flex-wrap gap-x-1.5">
+            <span id="stat-total-rusak" class="font-display text-[24px] font-extrabold leading-none text-sp-down">0</span>
+            <span class="text-xs font-medium text-sp-down">Rusak</span>
+            <span class="sp-faint">/</span>
+            <span id="stat-total-cukup" class="font-display text-[24px] font-extrabold leading-none text-sp-warn">0</span>
+            <span class="text-xs font-medium text-sp-warn">Cukup</span>
+          </p>
+        </div>
+      </div>
     </section>
 
-    <!-- Search & Filter Chips Bar -->
-    <section aria-label="Pencarian dan Filter Inventaris" class="sp-card sp-fade-up p-4 space-y-3" style="animation-delay: 150ms;">
-      <div class="flex flex-col sm:flex-row sm:items-end gap-3">
-        <div class="flex-1 min-w-0">
-          <label for="filter-search" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Cari Nama / Kode Barang</label>
-          <div class="relative">
-            <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </svg>
-            <input
-              type="text"
-              id="filter-search"
-              placeholder="Contoh: Bola Basket atau B-001"
-              class="sp-input pl-9 min-h-[40px] placeholder:text-slate-500 dark:placeholder:text-slate-400"
+    <!-- Inventory Table + Integrated Search/Filter/Sort Header -->
+    <section aria-label="Daftar Perlengkapan Olahraga" class="sp-pane sp-fade-up" style="animation-delay: 140ms;">
+      <header class="sp-pane-head relative z-20 px-5 py-4 max-sm:px-4 space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="font-display text-[18px] font-bold text-sp-text tracking-tight">Daftar Perlengkapan Olahraga</h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <div class="flex-1 min-w-0">
+            <label for="filter-search" class="sr-only">Cari Nama / Kode Barang</label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-sp-faint absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="text"
+                id="filter-search"
+                placeholder="Cari nama atau kode barang (contoh: Bola Basket atau B-001)"
+                class="sp-field rounded-full pl-10"
+              >
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div id="filter-menu-container" class="relative shrink-0">
+              <button
+                type="button"
+                id="btn-filter"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="filter-type-popup"
+                class="sp-btn sp-btn-glass"
+              >
+                <svg class="w-4 h-4 shrink-0 text-sp-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+                <span>Filter</span>
+              </button>
+
+              <div
+                id="filter-type-popup"
+                role="menu"
+                aria-label="Pilih Jenis Filter"
+                class="hidden sp-menu absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 z-30 w-56 text-sm"
+              >
+                <button type="button" role="menuitem" data-filter-type="nama" class="filter-type-option sp-menu-item">
+                  <span>Nama</span>
+                  <span data-active-indicator class="hidden text-xs font-semibold text-sp-primary-ink">Aktif</span>
+                </button>
+                <button type="button" role="menuitem" data-filter-type="kategori" class="filter-type-option sp-menu-item">
+                  <span>Kategori</span>
+                  <span data-active-indicator class="hidden text-xs font-semibold text-sp-primary-ink">Aktif</span>
+                </button>
+                <button type="button" role="menuitem" data-filter-type="kondisi" class="filter-type-option sp-menu-item">
+                  <span>Kondisi</span>
+                  <span data-active-indicator class="hidden text-xs font-semibold text-sp-primary-ink">Aktif</span>
+                </button>
+                <button type="button" role="menuitem" data-filter-type="status" class="filter-type-option sp-menu-item">
+                  <span>Status</span>
+                  <span data-active-indicator class="hidden text-xs font-semibold text-sp-primary-ink">Aktif</span>
+                </button>
+                <button type="button" role="menuitem" data-filter-type="tanggal_ditambahkan" class="filter-type-option sp-menu-item">
+                  <span>Tanggal ditambahkan</span>
+                  <span data-active-indicator class="hidden text-xs font-semibold text-sp-primary-ink">Aktif</span>
+                </button>
+                <button type="button" role="menuitem" data-filter-type="tanggal_diubah" class="filter-type-option sp-menu-item">
+                  <span>Tanggal diubah</span>
+                  <span data-active-indicator class="hidden text-xs font-semibold text-sp-primary-ink">Aktif</span>
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="btn-sort-direction"
+              aria-label="Urutan Kode naik. Klik untuk mengubah arah urutan"
+              class="sp-btn sp-btn-glass shrink-0"
             >
+              <svg id="icon-sort-direction" class="w-4 h-4 shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m18 15-6-6-6 6"></path>
+              </svg>
+              <span id="label-sort-direction">Naik</span>
+            </button>
           </div>
         </div>
 
-        <div id="filter-menu-container" class="relative shrink-0">
+        <div id="active-filters-row" class="hidden flex-wrap items-center gap-2 pt-2.5 border-t border-sp-line">
+          <div id="active-filter-chips" class="flex flex-wrap items-center gap-2"></div>
           <button
             type="button"
-            id="btn-filter"
-            aria-haspopup="menu"
-            aria-expanded="false"
-            aria-controls="filter-type-popup"
-            class="sp-btn-secondary min-h-[40px] px-3.5 py-2 text-xs font-semibold inline-flex items-center gap-2"
+            id="btn-clear-all-filters"
+            class="sp-link min-h-[36px] px-2.5 text-xs font-semibold"
           >
-            <svg class="w-4 h-4 shrink-0 text-slate-600 dark:text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-            </svg>
-            <span>Filter</span>
+            Hapus semua filter
           </button>
-
-          <div
-            id="filter-type-popup"
-            role="menu"
-            aria-label="Pilih Jenis Filter"
-            class="hidden absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 z-20 w-56 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-lg py-1.5 text-sm"
-          >
-            <button type="button" role="menuitem" data-filter-type="nama" class="filter-type-option w-full px-3.5 py-2 min-h-[40px] text-left flex items-center justify-between gap-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:bg-slate-100 dark:focus-visible:bg-slate-800">
-              <span>Nama</span>
-              <span data-active-indicator class="hidden text-xs font-semibold text-brand-700 dark:text-brand-400">Aktif</span>
-            </button>
-            <button type="button" role="menuitem" data-filter-type="kategori" class="filter-type-option w-full px-3.5 py-2 min-h-[40px] text-left flex items-center justify-between gap-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:bg-slate-100 dark:focus-visible:bg-slate-800">
-              <span>Kategori</span>
-              <span data-active-indicator class="hidden text-xs font-semibold text-brand-700 dark:text-brand-400">Aktif</span>
-            </button>
-            <button type="button" role="menuitem" data-filter-type="kondisi" class="filter-type-option w-full px-3.5 py-2 min-h-[40px] text-left flex items-center justify-between gap-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:bg-slate-100 dark:focus-visible:bg-slate-800">
-              <span>Kondisi</span>
-              <span data-active-indicator class="hidden text-xs font-semibold text-brand-700 dark:text-brand-400">Aktif</span>
-            </button>
-            <button type="button" role="menuitem" data-filter-type="status" class="filter-type-option w-full px-3.5 py-2 min-h-[40px] text-left flex items-center justify-between gap-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:bg-slate-100 dark:focus-visible:bg-slate-800">
-              <span>Status</span>
-              <span data-active-indicator class="hidden text-xs font-semibold text-brand-700 dark:text-brand-400">Aktif</span>
-            </button>
-            <button type="button" role="menuitem" data-filter-type="tanggal_ditambahkan" class="filter-type-option w-full px-3.5 py-2 min-h-[40px] text-left flex items-center justify-between gap-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:bg-slate-100 dark:focus-visible:bg-slate-800">
-              <span>Tanggal ditambahkan</span>
-              <span data-active-indicator class="hidden text-xs font-semibold text-brand-700 dark:text-brand-400">Aktif</span>
-            </button>
-            <button type="button" role="menuitem" data-filter-type="tanggal_diubah" class="filter-type-option w-full px-3.5 py-2 min-h-[40px] text-left flex items-center justify-between gap-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus-visible:bg-slate-100 dark:focus-visible:bg-slate-800">
-              <span>Tanggal diubah</span>
-              <span data-active-indicator class="hidden text-xs font-semibold text-brand-700 dark:text-brand-400">Aktif</span>
-            </button>
-          </div>
         </div>
-      </div>
-
-      <div id="active-filters-row" class="hidden flex-wrap items-center gap-2 pt-1">
-        <div id="active-filter-chips" class="flex flex-wrap items-center gap-2"></div>
-        <button
-          type="button"
-          id="btn-clear-all-filters"
-          class="min-h-[40px] px-2.5 text-xs font-semibold text-brand-700 dark:text-brand-400 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded-lg"
-        >
-          Hapus semua filter
-        </button>
-      </div>
-    </section>
-
-    <!-- Inventory Table -->
-    <section class="sp-card sp-fade-up overflow-hidden" style="animation-delay: 220ms;">
-      <header class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-        <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white tracking-tight">Daftar Perlengkapan Olahraga</h2>
-        <button
-          type="button"
-          id="btn-sort-direction"
-          aria-label="Urutan Kode naik. Klik untuk mengubah arah urutan"
-          class="sp-btn-secondary min-h-[40px] px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0"
-        >
-          <svg id="icon-sort-direction" class="w-4 h-4 shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m18 15-6-6-6 6"></path>
-          </svg>
-          <span id="label-sort-direction">Naik</span>
-        </button>
       </header>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-              <th scope="col" class="py-3.5 px-4">Kode</th>
-              <th scope="col" class="py-3.5 px-4">Nama Barang &amp; Deskripsi</th>
-              <th scope="col" class="py-3.5 px-4">Kategori</th>
-              <th scope="col" class="py-3.5 px-4">Rincian Stok</th>
-              <th scope="col" class="py-3.5 px-4">Kondisi</th>
-              <th scope="col" class="py-3.5 px-4 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="barang-table-body" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
-            <tr>
-              <td class="py-4 px-4"><span class="block h-4 w-16 sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-40 sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-5 w-16 rounded-full sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-28 sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-5 w-24 rounded-full sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-7 w-48 ml-auto sp-skeleton"></span></td>
-            </tr>
-            <tr>
-              <td class="py-4 px-4"><span class="block h-4 w-16 sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-36 sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-5 w-16 rounded-full sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-28 sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-5 w-24 rounded-full sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-7 w-48 ml-auto sp-skeleton"></span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
 
-      <nav
-        id="pagination-bar"
-        aria-label="Navigasi halaman"
-        class="hidden flex-wrap items-center justify-center gap-3 px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60"
-      >
+      <div class="overflow-hidden rounded-b-[21px]">
+        <div class="overflow-x-auto">
+          <table class="sp-table min-w-[720px]">
+            <thead>
+              <tr>
+                <th scope="col">Kode</th>
+                <th scope="col">Nama Barang &amp; Deskripsi</th>
+                <th scope="col" class="max-lg:hidden">Kategori</th>
+                <th scope="col">Rincian Stok</th>
+                <th scope="col">Kondisi</th>
+                <th scope="col" class="text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="barang-table-body">
+              <tr>
+                <td><span class="block h-4 w-16 sp-skeleton"></span></td>
+                <td><span class="block h-4 w-40 sp-skeleton"></span></td>
+                <td class="max-lg:hidden"><span class="block h-5 w-16 rounded-full sp-skeleton"></span></td>
+                <td><span class="block h-4 w-28 sp-skeleton"></span></td>
+                <td><span class="block h-5 w-24 rounded-full sp-skeleton"></span></td>
+                <td><span class="block h-7 w-48 ml-auto sp-skeleton"></span></td>
+              </tr>
+              <tr>
+                <td><span class="block h-4 w-16 sp-skeleton"></span></td>
+                <td><span class="block h-4 w-36 sp-skeleton"></span></td>
+                <td class="max-lg:hidden"><span class="block h-5 w-16 rounded-full sp-skeleton"></span></td>
+                <td><span class="block h-4 w-28 sp-skeleton"></span></td>
+                <td><span class="block h-5 w-24 rounded-full sp-skeleton"></span></td>
+                <td><span class="block h-7 w-48 ml-auto sp-skeleton"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav
+          id="pagination-bar"
+          aria-label="Navigasi halaman"
+          class="hidden flex-wrap items-center justify-center gap-3 px-4 py-3 border-t border-sp-line-2 bg-sp-well"
+        >
         <button
           type="button"
           id="btn-page-prev"
           aria-label="Halaman sebelumnya"
           disabled
-          class="sp-btn-secondary min-h-[40px] px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+          class="sp-btn sp-btn-glass sp-btn-sm disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6"></path>
@@ -361,7 +370,7 @@
           <span>Sebelumnya</span>
         </button>
 
-        <div class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200">
+        <div class="inline-flex items-center gap-2 text-xs font-medium text-sp-text">
           <span>Halaman</span>
           <input
             type="text"
@@ -370,9 +379,9 @@
             pattern="[0-9]*"
             value="1"
             aria-label="Nomor halaman"
-            class="sp-input w-16 min-h-[40px] px-2 py-1.5 text-center text-xs font-semibold kpi-num"
+            class="sp-field w-14 min-h-[36px] px-2 py-1 text-center text-xs font-semibold kpi-num"
           >
-          <span id="label-total-pages" class="kpi-num">dari 1</span>
+          <span id="label-total-pages" class="kpi-num sp-muted">dari 1</span>
         </div>
 
         <button
@@ -380,7 +389,7 @@
           id="btn-page-next"
           aria-label="Halaman berikutnya"
           disabled
-          class="sp-btn-secondary min-h-[40px] px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+          class="sp-btn sp-btn-glass sp-btn-sm disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <span>Berikutnya</span>
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -389,105 +398,100 @@
         </button>
 
         <span id="pagination-status" class="sr-only" aria-live="polite">Halaman 1 dari 1</span>
-      </nav>
+        </nav>
+      </div>
     </section>
   </main>
 
   <!-- ======================================================================= -->
   <!-- MODAL 1: TAMBAH / EDIT BARANG INVENTARIS                                -->
   <!-- ======================================================================= -->
-  <div id="modal-barang" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="sp-modal-panel bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-      <header class="px-6 py-4 bg-brand-950 dark:bg-slate-800 text-white border-b border-brand-900 dark:border-slate-700 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-lg bg-brand-600/30 border border-brand-400/30 inline-flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 text-brand-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
-              <path d="m3.3 7 8.7 5 8.7-5M12 22V12"></path>
-            </svg>
-          </span>
-          <h2 id="modal-title" class="font-display text-lg font-bold">Tambah Barang Inventaris Baru</h2>
-        </div>
-        <button type="button" data-close-modal="modal-barang" aria-label="Tutup modal barang" class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+  <div id="modal-barang" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 sp-sheet-overlay flex justify-end">
+    <div class="sp-sheet">
+      <header class="px-6 py-4 bg-sp-well border-b border-sp-line-2 flex items-center justify-between gap-3 shrink-0">
+        <h2 id="modal-title" class="font-display text-[22px] font-bold text-sp-text">Tambah Barang Inventaris Baru</h2>
+        <button type="button" data-close-modal="modal-barang" aria-label="Tutup modal barang" class="sp-iconbtn w-9 h-9 text-sp-muted hover:text-sp-text hover:bg-sp-well">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
       </header>
 
-      <form id="form-barang" class="p-6 space-y-4 text-sm max-h-[85vh] overflow-y-auto">
-        <input type="hidden" id="barang-id">
+      <form id="form-barang" class="flex-1 flex flex-col min-h-0 text-sm">
+        <div class="flex-1 overflow-y-auto p-6 space-y-4">
+          <input type="hidden" id="barang-id">
 
-        <p id="modal-error" role="alert" class="hidden p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/70 text-red-700 dark:text-red-300 text-xs font-medium"></p>
+          <p id="modal-error" role="alert" class="hidden p-3 rounded-field bg-sp-down-soft text-sp-down text-xs font-medium"></p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="kode_barang" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Kode Barang <span class="text-red-600 dark:text-red-400">*</span></label>
-            <input type="text" id="kode_barang" required placeholder="Contoh: SPT-001" class="sp-input uppercase font-mono placeholder:text-slate-500 dark:placeholder:text-slate-400">
-          </div>
-          <div>
-            <label for="nama_barang" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Nama Barang <span class="text-red-600 dark:text-red-400">*</span></label>
-            <input type="text" id="nama_barang" required placeholder="Contoh: Bola Basket Molten" class="sp-input placeholder:text-slate-500 dark:placeholder:text-slate-400">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="kategori" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Kategori <span class="text-red-600 dark:text-red-400">*</span></label>
-            <select id="kategori" required class="sp-select">
-              <option value="Sport">Sport</option>
-              <option value="Non-Sport">Non-Sport</option>
-            </select>
-          </div>
-          <div>
-            <label for="satuan" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Satuan <span class="text-red-600 dark:text-red-400">*</span></label>
-            <input type="text" id="satuan" required placeholder="unit / pcs / set" value="unit" class="sp-input placeholder:text-slate-500 dark:placeholder:text-slate-400">
-          </div>
-        </div>
-
-        <p id="kategori-hint" class="text-xs text-brand-800 dark:text-brand-200 bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800/70 rounded-xl px-3.5 py-2.5 leading-relaxed">
-          Contoh: Bola (basket, futsal, voli, sepak bola), raket badminton, bet tenis meja, shuttlecock, net dan perlengkapan latihan olahraga utama.
-        </p>
-
-        <!-- Mode Tambah Baru: Input Stok Awal (Default Baik) -->
-        <div id="create-stok-wrapper">
-          <label for="stok_sistem" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Stok Awal <span class="text-red-600 dark:text-red-400">*</span></label>
-          <input type="number" id="stok_sistem" min="0" value="0" class="sp-input">
-        </div>
-
-        <!-- Mode Edit: Rincian Unit per Kondisi -->
-        <fieldset id="edit-kondisi-wrapper" class="hidden space-y-2.5 py-3 border-y border-slate-200 dark:border-slate-800">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Kondisi</span>
-            <span id="edit-total-badge" class="text-xs font-bold text-brand-700 dark:text-brand-300 kpi-num">Total: 0</span>
-          </div>
-          <div class="grid grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="edit_stok_baik" class="block text-xs font-semibold text-emerald-800 dark:text-emerald-300 mb-1">Baik</label>
-              <input type="number" id="edit_stok_baik" min="0" value="0" class="edit-kondisi-input w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <label for="kode_barang" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">Kode Barang <span class="text-sp-down">*</span></label>
+              <input type="text" id="kode_barang" required placeholder="Contoh: SPT-001" class="sp-field uppercase font-mono">
             </div>
             <div>
-              <label for="edit_stok_cukup" class="block text-xs font-semibold text-amber-800 dark:text-amber-300 mb-1">Cukup</label>
-              <input type="number" id="edit_stok_cukup" min="0" value="0" class="edit-kondisi-input w-full px-2.5 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-600">
-            </div>
-            <div>
-              <label for="edit_stok_rusak" class="block text-xs font-semibold text-red-800 dark:text-red-300 mb-1">Rusak</label>
-              <input type="number" id="edit_stok_rusak" min="0" value="0" class="edit-kondisi-input w-full px-2.5 py-1.5 rounded-lg border border-red-300 dark:border-red-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-red-600">
+              <label for="nama_barang" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">Nama Barang <span class="text-sp-down">*</span></label>
+              <input type="text" id="nama_barang" required placeholder="Contoh: Bola Basket Molten" class="sp-field">
             </div>
           </div>
-          <p id="edit-stok-note" class="hidden text-[11px] text-amber-800 dark:text-amber-300 font-medium"></p>
-        </fieldset>
 
-        <div>
-          <label for="deskripsi" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Keterangan</label>
-          <textarea id="deskripsi" rows="2" placeholder="Opsional: merek, ukuran, lokasi rak penyimpanan..." class="sp-input placeholder:text-slate-500 dark:placeholder:text-slate-400"></textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="kategori" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">Kategori <span class="text-sp-down">*</span></label>
+              <select id="kategori" required class="sp-field">
+                <option value="Sport">Sport</option>
+                <option value="Non-Sport">Non-Sport</option>
+              </select>
+            </div>
+            <div>
+              <label for="satuan" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">Satuan <span class="text-sp-down">*</span></label>
+              <input type="text" id="satuan" required placeholder="unit / pcs / set" value="unit" class="sp-field">
+            </div>
+          </div>
+
+          <p id="kategori-hint" class="text-xs text-sp-primary-ink bg-sp-primary-soft rounded-field px-3.5 py-2.5 leading-relaxed">
+            Contoh: Bola (basket, futsal, voli, sepak bola), raket badminton, bet tenis meja, shuttlecock, net dan perlengkapan latihan olahraga utama.
+          </p>
+
+          <!-- Mode Tambah Baru: Input Stok Awal (Default Baik) -->
+          <div id="create-stok-wrapper">
+            <label for="stok_sistem" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">Stok Awal <span class="text-sp-down">*</span></label>
+            <input type="number" id="stok_sistem" min="0" value="0" class="sp-field">
+          </div>
+
+          <!-- Mode Edit: Rincian Unit per Kondisi -->
+          <fieldset id="edit-kondisi-wrapper" class="hidden space-y-2.5 py-3 border-y border-sp-line">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-sp-muted">Kondisi</span>
+              <span id="edit-total-badge" class="text-xs font-bold text-sp-primary-ink kpi-num">Total: 0</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label for="edit_stok_baik" class="block text-xs font-semibold text-sp-text mb-1">Baik</label>
+                <input type="number" id="edit_stok_baik" min="0" value="0" class="edit-kondisi-input sp-field text-center">
+              </div>
+              <div>
+                <label for="edit_stok_cukup" class="block text-xs font-semibold text-sp-warn mb-1">Cukup</label>
+                <input type="number" id="edit_stok_cukup" min="0" value="0" class="edit-kondisi-input sp-field text-center">
+              </div>
+              <div>
+                <label for="edit_stok_rusak" class="block text-xs font-semibold text-sp-down mb-1">Rusak</label>
+                <input type="number" id="edit_stok_rusak" min="0" value="0" class="edit-kondisi-input sp-field text-center">
+              </div>
+            </div>
+            <p id="edit-stok-note" class="hidden text-[11px] text-sp-warn font-medium"></p>
+          </fieldset>
+
+          <div>
+            <label for="deskripsi" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">Keterangan</label>
+            <textarea id="deskripsi" rows="2" placeholder="Opsional: merek, ukuran, lokasi rak penyimpanan..." class="sp-field"></textarea>
+          </div>
         </div>
 
-        <footer class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2.5">
-          <button type="button" data-close-modal="modal-barang" class="sp-btn-secondary py-2 px-4 text-sm">
+        <footer class="px-6 py-4 bg-sp-well border-t border-sp-line-2 flex items-center justify-end gap-2.5 shrink-0">
+          <button type="button" data-close-modal="modal-barang" class="sp-btn sp-btn-glass">
             Batal
           </button>
-          <button type="submit" id="btn-save-barang" class="sp-btn-primary py-2 px-5 text-sm">
+          <button type="submit" id="btn-save-barang" class="sp-btn sp-btn-cta">
             Simpan
           </button>
         </footer>
@@ -498,49 +502,44 @@
   <!-- ======================================================================= -->
   <!-- MODAL 2: BARANG MASUK (IN - DEFAULT KONDISI BAIK)                       -->
   <!-- ======================================================================= -->
-  <div id="modal-masuk" role="dialog" aria-modal="true" aria-labelledby="modal-masuk-title" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="sp-modal-panel bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-      <header class="px-6 py-4 bg-emerald-800 dark:bg-emerald-950 text-white border-b border-emerald-700 dark:border-emerald-800 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-lg bg-white/15 inline-flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 text-emerald-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 5v14M5 12l7 7 7-7"></path>
-            </svg>
-          </span>
-          <h2 id="modal-masuk-title" class="font-display text-lg font-bold">Catat Barang Masuk</h2>
-        </div>
-        <button type="button" data-close-modal="modal-masuk" aria-label="Tutup modal barang masuk" class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-emerald-100 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
+  <div id="modal-masuk" role="dialog" aria-modal="true" aria-labelledby="modal-masuk-title" class="hidden fixed inset-0 z-50 sp-sheet-overlay flex justify-end">
+    <div class="sp-sheet">
+      <header class="px-6 py-4 bg-sp-well border-b border-sp-line-2 flex items-center justify-between gap-3 shrink-0">
+        <h2 id="modal-masuk-title" class="font-display text-[22px] font-bold text-sp-text">Catat Barang Masuk</h2>
+        <button type="button" data-close-modal="modal-masuk" aria-label="Tutup modal barang masuk" class="sp-iconbtn w-9 h-9 text-sp-muted hover:text-sp-text hover:bg-sp-well">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
       </header>
 
-      <form id="form-masuk" class="p-6 space-y-4 text-sm">
-        <input type="hidden" id="masuk-barang-id">
+      <form id="form-masuk" class="flex-1 flex flex-col min-h-0 text-sm">
+        <div class="flex-1 overflow-y-auto p-6 space-y-4">
+          <input type="hidden" id="masuk-barang-id">
 
-        <p id="masuk-error" role="alert" class="hidden p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/70 text-red-700 dark:text-red-300 text-xs font-medium"></p>
+          <p id="masuk-error" role="alert" class="hidden p-3 rounded-field bg-sp-down-soft text-sp-down text-xs font-medium"></p>
 
-        <div class="pb-3 border-b border-slate-200 dark:border-slate-800 space-y-1">
-          <p id="masuk-barang-nama" class="font-bold text-slate-900 dark:text-white">-</p>
-          <p id="masuk-barang-info" class="text-xs text-slate-600 dark:text-slate-400 kpi-num">-</p>
+          <div class="rounded-field bg-sp-well border border-sp-line-2 px-4 py-3 space-y-1">
+            <p id="masuk-barang-nama" class="font-bold text-sp-text">-</p>
+            <p id="masuk-barang-info" class="text-xs sp-muted kpi-num">-</p>
+          </div>
+
+          <div>
+            <label for="masuk-jumlah" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">Jumlah Unit Masuk <span class="text-sp-down">*</span></label>
+            <input type="number" id="masuk-jumlah" min="1" step="1" required placeholder="Masukkan jumlah unit" class="sp-field">
+          </div>
+
+          <div>
+            <label for="masuk-keterangan" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">Sumber / Keterangan Masuk <span class="text-sp-down">*</span></label>
+            <textarea id="masuk-keterangan" rows="2" required placeholder="Contoh: Pengadaan Dana BOS / Donasi Alumni" class="sp-field"></textarea>
+          </div>
         </div>
 
-        <div>
-          <label for="masuk-jumlah" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Jumlah Unit Masuk <span class="text-red-600 dark:text-red-400">*</span></label>
-          <input type="number" id="masuk-jumlah" min="1" step="1" required placeholder="Masukkan jumlah unit" class="sp-input placeholder:text-slate-500 dark:placeholder:text-slate-400">
-        </div>
-
-        <div>
-          <label for="masuk-keterangan" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Sumber / Keterangan Masuk <span class="text-red-600 dark:text-red-400">*</span></label>
-          <textarea id="masuk-keterangan" rows="2" required placeholder="Contoh: Pengadaan Dana BOS / Donasi Alumni" class="sp-input placeholder:text-slate-500 dark:placeholder:text-slate-400"></textarea>
-        </div>
-
-        <footer class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2.5">
-          <button type="button" data-close-modal="modal-masuk" class="sp-btn-secondary py-2 px-4 text-sm">
+        <footer class="px-6 py-4 bg-sp-well border-t border-sp-line-2 flex items-center justify-end gap-2.5 shrink-0">
+          <button type="button" data-close-modal="modal-masuk" class="sp-btn sp-btn-glass">
             Batal
           </button>
-          <button type="submit" id="btn-submit-masuk" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-emerald-600 dark:focus-visible:ring-offset-slate-900">
+          <button type="submit" id="btn-submit-masuk" class="sp-btn sp-btn-cta">
             Simpan
           </button>
         </footer>
@@ -551,118 +550,113 @@
   <!-- ======================================================================= -->
   <!-- MODAL 3: BARANG KELUAR (OUT) DENGAN CHECKBOX KONDISI & RADIO ALASAN     -->
   <!-- ======================================================================= -->
-  <div id="modal-keluar" role="dialog" aria-modal="true" aria-labelledby="modal-keluar-title" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="sp-modal-panel bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-      <header class="px-6 py-4 bg-red-800 dark:bg-red-950 text-white border-b border-red-700 dark:border-red-800 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-lg bg-white/15 inline-flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 text-red-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 19V5M5 12l7-7 7 7"></path>
-            </svg>
-          </span>
-          <h2 id="modal-keluar-title" class="font-display text-lg font-bold">Catat Barang Keluar</h2>
-        </div>
-        <button type="button" data-close-modal="modal-keluar" aria-label="Tutup modal barang keluar" class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-red-100 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300">
+  <div id="modal-keluar" role="dialog" aria-modal="true" aria-labelledby="modal-keluar-title" class="hidden fixed inset-0 z-50 sp-sheet-overlay flex justify-end">
+    <div class="sp-sheet">
+      <header class="px-6 py-4 bg-sp-well border-b border-sp-line-2 flex items-center justify-between gap-3 shrink-0">
+        <h2 id="modal-keluar-title" class="font-display text-[22px] font-bold text-sp-text">Catat Barang Keluar</h2>
+        <button type="button" data-close-modal="modal-keluar" aria-label="Tutup modal barang keluar" class="sp-iconbtn w-9 h-9 text-sp-muted hover:text-sp-text hover:bg-sp-well">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
       </header>
 
-      <form id="form-keluar" class="p-6 space-y-4 text-sm max-h-[85vh] overflow-y-auto">
-        <input type="hidden" id="keluar-barang-id">
+      <form id="form-keluar" class="flex-1 flex flex-col min-h-0 text-sm">
+        <div class="flex-1 overflow-y-auto p-6 space-y-4">
+          <input type="hidden" id="keluar-barang-id">
 
-        <p id="keluar-error" role="alert" class="hidden p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/70 text-red-700 dark:text-red-300 text-xs font-medium"></p>
+          <p id="keluar-error" role="alert" class="hidden p-3 rounded-field bg-sp-down-soft text-sp-down text-xs font-medium"></p>
 
-        <div class="pb-3 border-b border-slate-200 dark:border-slate-800 space-y-1">
-          <p id="keluar-barang-nama" class="font-bold text-slate-900 dark:text-white">-</p>
-          <p id="keluar-barang-info" class="text-xs text-slate-600 dark:text-slate-400 kpi-num">-</p>
-        </div>
-
-        <!-- Checkbox Pemilihan Kondisi & Jumlah Unit per Kondisi -->
-        <div>
-          <div class="flex items-center justify-between mb-2 gap-2">
-            <span class="font-semibold text-slate-700 dark:text-slate-200">Pilih Kondisi &amp; Jumlah Unit Keluar <span class="text-red-600 dark:text-red-400">*</span></span>
-            <span id="keluar-total-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 kpi-num">
-              Total Keluar: 0
-            </span>
+          <div class="rounded-field bg-sp-well border border-sp-line-2 px-4 py-3 space-y-1">
+            <p id="keluar-barang-nama" class="font-bold text-sp-text">-</p>
+            <p id="keluar-barang-info" class="text-xs sp-muted kpi-num">-</p>
           </div>
 
-          <fieldset class="space-y-2 py-2.5 border-y border-slate-200 dark:border-slate-800">
-            <!-- Checkbox Rusak -->
-            <div class="flex items-center justify-between gap-3">
-              <label class="flex items-center gap-2.5 text-slate-800 dark:text-slate-200">
-                <input type="checkbox" id="chk-keluar-rusak" class="chk-keluar-kondisi rounded border-slate-300 dark:border-slate-600 text-red-700 focus:ring-red-600" data-target="qty-keluar-rusak">
-                <span><strong class="text-red-700 dark:text-red-400">Rusak</strong> <span id="avail-keluar-rusak" class="text-xs text-slate-600 dark:text-slate-400">(0 unit)</span></span>
-              </label>
-              <input type="number" id="qty-keluar-rusak" min="1" value="0" disabled class="qty-keluar-input w-24 px-2.5 py-1.5 text-right text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-red-600">
+          <!-- Checkbox Pemilihan Kondisi & Jumlah Unit per Kondisi -->
+          <div>
+            <div class="flex items-center justify-between mb-2 gap-2">
+              <span class="text-[12.5px] font-semibold text-sp-text">Pilih Kondisi &amp; Jumlah Unit Keluar <span class="text-sp-down">*</span></span>
+              <span id="keluar-total-pill" class="sp-badge sp-badge-neutral kpi-num">
+                Total Keluar: 0
+              </span>
             </div>
 
-            <!-- Checkbox Cukup -->
-            <div class="flex items-center justify-between gap-3">
-              <label class="flex items-center gap-2.5 text-slate-800 dark:text-slate-200">
-                <input type="checkbox" id="chk-keluar-cukup" class="chk-keluar-kondisi rounded border-slate-300 dark:border-slate-600 text-red-700 focus:ring-red-600" data-target="qty-keluar-cukup">
-                <span><strong class="text-amber-700 dark:text-amber-400">Cukup</strong> <span id="avail-keluar-cukup" class="text-xs text-slate-600 dark:text-slate-400">(0 unit)</span></span>
+            <fieldset class="divide-y divide-sp-line border-y border-sp-line-2">
+              <!-- Checkbox Rusak -->
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <label class="flex items-center gap-2.5 text-sp-text">
+                  <input type="checkbox" id="chk-keluar-rusak" class="chk-keluar-kondisi accent-[var(--sp-primary)]" data-target="qty-keluar-rusak">
+                  <span><strong class="text-sp-down">Rusak</strong> <span id="avail-keluar-rusak" class="text-xs sp-muted">(0 unit)</span></span>
+                </label>
+                <input type="number" id="qty-keluar-rusak" min="1" value="0" disabled class="qty-keluar-input sp-field w-24 text-right disabled:opacity-50">
+              </div>
+
+              <!-- Checkbox Cukup -->
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <label class="flex items-center gap-2.5 text-sp-text">
+                  <input type="checkbox" id="chk-keluar-cukup" class="chk-keluar-kondisi accent-[var(--sp-primary)]" data-target="qty-keluar-cukup">
+                  <span><strong class="text-sp-warn">Cukup</strong> <span id="avail-keluar-cukup" class="text-xs sp-muted">(0 unit)</span></span>
+                </label>
+                <input type="number" id="qty-keluar-cukup" min="1" value="0" disabled class="qty-keluar-input sp-field w-24 text-right disabled:opacity-50">
+              </div>
+
+              <!-- Checkbox Baik -->
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <label class="flex items-center gap-2.5 text-sp-text">
+                  <input type="checkbox" id="chk-keluar-baik" class="chk-keluar-kondisi accent-[var(--sp-primary)]" data-target="qty-keluar-baik">
+                  <span><strong class="text-sp-text">Baik</strong> <span id="avail-keluar-baik" class="text-xs sp-muted">(0 unit)</span></span>
+                </label>
+                <input type="number" id="qty-keluar-baik" min="1" value="0" disabled class="qty-keluar-input sp-field w-24 text-right disabled:opacity-50">
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Radio Button Alasan Template + Opsi Lainnya -->
+          <div>
+            <span class="block text-[12.5px] font-semibold text-sp-text mb-2">Alasan Pengurangan Stok <span class="text-sp-down">*</span></span>
+            <fieldset class="space-y-2 py-1">
+              <label class="flex items-center gap-2.5 text-sp-text">
+                <input type="radio" name="alasan_template" value="Rusak berat / tidak layak pakai" required class="accent-[var(--sp-primary)]">
+                <span>Rusak berat / tidak layak pakai</span>
               </label>
-              <input type="number" id="qty-keluar-cukup" min="1" value="0" disabled class="qty-keluar-input w-24 px-2.5 py-1.5 text-right text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-red-600">
-            </div>
-
-            <!-- Checkbox Baik -->
-            <div class="flex items-center justify-between gap-3">
-              <label class="flex items-center gap-2.5 text-slate-800 dark:text-slate-200">
-                <input type="checkbox" id="chk-keluar-baik" class="chk-keluar-kondisi rounded border-slate-300 dark:border-slate-600 text-red-700 focus:ring-red-600" data-target="qty-keluar-baik">
-                <span><strong class="text-emerald-700 dark:text-emerald-400">Baik</strong> <span id="avail-keluar-baik" class="text-xs text-slate-600 dark:text-slate-400">(0 unit)</span></span>
+              <label class="flex items-center gap-2.5 text-sp-text">
+                <input type="radio" name="alasan_template" value="Hilang saat kegiatan" class="accent-[var(--sp-primary)]">
+                <span>Hilang saat kegiatan</span>
               </label>
-              <input type="number" id="qty-keluar-baik" min="1" value="0" disabled class="qty-keluar-input w-24 px-2.5 py-1.5 text-right text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-red-600">
-            </div>
-          </fieldset>
+              <label class="flex items-center gap-2.5 text-sp-text">
+                <input type="radio" name="alasan_template" value="Habis pakai (consumable)" class="accent-[var(--sp-primary)]">
+                <span>Habis pakai (consumable)</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-sp-text">
+                <input type="radio" name="alasan_template" value="Dihibahkan / dipindahtangankan" class="accent-[var(--sp-primary)]">
+                <span>Dihibahkan / dipindahtangankan</span>
+              </label>
+              <label class="flex items-center gap-2.5 font-semibold text-sp-text pt-1.5 border-t border-sp-line">
+                <input type="radio" name="alasan_template" value="Lainnya" class="accent-[var(--sp-primary)]">
+                <span>Lainnya</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <!-- Textbox Wajib Saat Opsi "Lainnya" Dipilih -->
+          <div id="wrapper-alasan-lainnya" class="hidden">
+            <label for="keluar-alasan-lainnya" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">
+              Alasan <span class="text-sp-down">*</span>
+            </label>
+            <textarea
+              id="keluar-alasan-lainnya"
+              rows="2"
+              placeholder="Jelaskan alasan pengurangan stok"
+              class="sp-field"
+            ></textarea>
+          </div>
         </div>
 
-        <!-- Radio Button Alasan Template + Opsi Lainnya -->
-        <div>
-          <span class="block font-semibold text-slate-700 dark:text-slate-200 mb-2">Alasan Pengurangan Stok <span class="text-red-600 dark:text-red-400">*</span></span>
-          <fieldset class="space-y-2 py-1">
-            <label class="flex items-center gap-2.5 text-slate-800 dark:text-slate-200">
-              <input type="radio" name="alasan_template" value="Rusak berat / tidak layak pakai" required class="text-red-700 focus:ring-red-600">
-              <span>Rusak berat / tidak layak pakai</span>
-            </label>
-            <label class="flex items-center gap-2.5 text-slate-800 dark:text-slate-200">
-              <input type="radio" name="alasan_template" value="Hilang saat kegiatan" class="text-red-700 focus:ring-red-600">
-              <span>Hilang saat kegiatan</span>
-            </label>
-            <label class="flex items-center gap-2.5 text-slate-800 dark:text-slate-200">
-              <input type="radio" name="alasan_template" value="Habis pakai (consumable)" class="text-red-700 focus:ring-red-600">
-              <span>Habis pakai (consumable)</span>
-            </label>
-            <label class="flex items-center gap-2.5 text-slate-800 dark:text-slate-200">
-              <input type="radio" name="alasan_template" value="Dihibahkan / dipindahtangankan" class="text-red-700 focus:ring-red-600">
-              <span>Dihibahkan / dipindahtangankan</span>
-            </label>
-            <label class="flex items-center gap-2.5 font-semibold text-slate-900 dark:text-white pt-1.5 border-t border-slate-200 dark:border-slate-700">
-              <input type="radio" name="alasan_template" value="Lainnya" class="text-red-700 focus:ring-red-600">
-              <span>Lainnya</span>
-            </label>
-          </fieldset>
-        </div>
-
-        <!-- Textbox Wajib Saat Opsi "Lainnya" Dipilih -->
-        <div id="wrapper-alasan-lainnya" class="hidden">
-          <label for="keluar-alasan-lainnya" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-            Alasan <span class="text-red-600 dark:text-red-400">*</span>
-          </label>
-          <textarea
-            id="keluar-alasan-lainnya"
-            rows="2"
-            placeholder="Jelaskan alasan pengurangan stok"
-            class="sp-input placeholder:text-slate-500 dark:placeholder:text-slate-400"
-          ></textarea>
-        </div>
-
-        <footer class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2.5">
-          <button type="button" data-close-modal="modal-keluar" class="sp-btn-secondary py-2 px-4 text-sm">
+        <footer class="px-6 py-4 bg-sp-well border-t border-sp-line-2 flex items-center justify-end gap-2.5 shrink-0">
+          <button type="button" data-close-modal="modal-keluar" class="sp-btn sp-btn-glass">
             Batal
           </button>
-          <button type="submit" id="btn-submit-keluar" class="px-5 py-2 rounded-xl bg-red-700 hover:bg-red-800 active:bg-red-900 text-white font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-600 dark:focus-visible:ring-offset-slate-900">
+          <button type="submit" id="btn-submit-keluar" class="sp-btn sp-btn-cta">
             Simpan
           </button>
         </footer>
@@ -673,73 +667,66 @@
   <!-- ======================================================================= -->
   <!-- MODAL 4: SIRKULASI PEMINJAMAN & PENGEMBALIAN PER SESI                   -->
   <!-- ======================================================================= -->
-  <div id="modal-pinjam" role="dialog" aria-modal="true" aria-labelledby="modal-pinjam-title" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="sp-modal-panel bg-white dark:bg-slate-900 w-full max-w-xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[90vh]">
-      <header class="px-6 py-4 bg-amber-700 dark:bg-amber-950 text-white border-b border-amber-600 dark:border-amber-800 flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-lg bg-white/15 inline-flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 text-amber-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path>
-            </svg>
-          </span>
-          <h2 id="modal-pinjam-title" class="font-display text-lg font-bold">Peminjaman &amp; Pengembalian Barang</h2>
-        </div>
-        <button type="button" data-close-modal="modal-pinjam" aria-label="Tutup modal peminjaman" class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-amber-100 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+  <div id="modal-pinjam" role="dialog" aria-modal="true" aria-labelledby="modal-pinjam-title" class="hidden fixed inset-0 z-50 sp-sheet-overlay flex justify-end">
+    <div class="sp-sheet">
+      <header class="px-6 py-4 bg-sp-well border-b border-sp-line-2 flex items-center justify-between gap-3 shrink-0">
+        <h2 id="modal-pinjam-title" class="font-display text-[22px] font-bold text-sp-text">Peminjaman &amp; Pengembalian Barang</h2>
+        <button type="button" data-close-modal="modal-pinjam" aria-label="Tutup modal peminjaman" class="sp-iconbtn w-9 h-9 text-sp-muted hover:text-sp-text hover:bg-sp-well">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
       </header>
 
-      <div class="p-6 space-y-5 text-sm overflow-y-auto">
-        <p id="pinjam-error" role="alert" class="hidden p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/70 text-red-700 dark:text-red-300 text-xs font-medium"></p>
+      <div class="flex-1 overflow-y-auto p-6 space-y-5 text-sm">
+        <p id="pinjam-error" role="alert" class="hidden p-3 rounded-field bg-sp-down-soft text-sp-down text-xs font-medium"></p>
 
-        <div class="pb-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="rounded-field bg-sp-well border border-sp-line-2 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <p id="pinjam-barang-nama" class="font-bold text-slate-900 dark:text-white">-</p>
-            <p id="pinjam-barang-info" class="text-xs text-slate-600 dark:text-slate-300 kpi-num">-</p>
+            <p id="pinjam-barang-nama" class="font-bold text-sp-text">-</p>
+            <p id="pinjam-barang-info" class="text-xs sp-muted kpi-num">-</p>
           </div>
-          <span id="pinjam-stok-badge" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 kpi-num">
+          <span id="pinjam-stok-badge" class="self-start sm:self-center sp-badge sp-badge-neutral kpi-num">
             0 Tersedia
           </span>
         </div>
 
-        <form id="form-pinjam" class="space-y-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <form id="form-pinjam" class="space-y-3">
           <input type="hidden" id="pinjam-barang-id">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Catat Peminjaman Baru</p>
+          <h3 class="font-display text-[17px] font-bold text-sp-text tracking-tight">Catat Peminjaman Baru</h3>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-2">
-              <label for="pinjam-peminjam" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Nama Peminjam / Kelas <span class="text-red-600 dark:text-red-400">*</span></label>
-              <input type="text" id="pinjam-peminjam" required placeholder="Contoh: Kelas X IPA 1 (Pak Budi)" class="sp-input placeholder:text-slate-500 dark:placeholder:text-slate-400">
+              <label for="pinjam-peminjam" class="block text-xs font-semibold text-sp-text mb-1">Nama Peminjam / Kelas <span class="text-sp-down">*</span></label>
+              <input type="text" id="pinjam-peminjam" required placeholder="Contoh: Kelas X IPA 1 (Pak Budi)" class="sp-field">
             </div>
             <div>
-              <label for="pinjam-jumlah" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Jumlah Unit <span class="text-red-600 dark:text-red-400">*</span></label>
-              <input type="number" id="pinjam-jumlah" min="1" step="1" required placeholder="1" class="sp-input placeholder:text-slate-500 dark:placeholder:text-slate-400">
+              <label for="pinjam-jumlah" class="block text-xs font-semibold text-sp-text mb-1">Jumlah Unit <span class="text-sp-down">*</span></label>
+              <input type="number" id="pinjam-jumlah" min="1" step="1" required placeholder="1" class="sp-field">
             </div>
           </div>
 
           <div class="flex flex-col sm:flex-row gap-2">
-            <input type="text" id="pinjam-keterangan" aria-label="Kegiatan atau catatan pinjam" placeholder="Kegiatan / catatan pinjam (opsional)" class="sp-input flex-1 placeholder:text-slate-500 dark:placeholder:text-slate-400">
-            <button type="submit" id="btn-submit-pinjam" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white text-xs font-semibold shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-amber-600 dark:focus-visible:ring-offset-slate-900">
+            <input type="text" id="pinjam-keterangan" aria-label="Kegiatan atau catatan pinjam" placeholder="Kegiatan / catatan pinjam (opsional)" class="sp-field flex-1">
+            <button type="submit" id="btn-submit-pinjam" class="sp-btn sp-btn-cta shrink-0">
               Catat
             </button>
           </div>
         </form>
 
-        <div class="space-y-2.5">
+        <div class="-mx-6 px-6 pt-5 border-t border-sp-line-2 space-y-2">
           <div class="flex items-center justify-between">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Peminjaman Aktif</p>
+            <h3 class="font-display text-[17px] font-bold text-sp-text tracking-tight">Peminjaman Aktif</h3>
           </div>
 
-          <div id="active-pinjam-list" class="divide-y divide-slate-200 dark:divide-slate-800">
-            <p class="text-xs text-slate-600 dark:text-slate-400 py-4 text-center">Memuat daftar peminjam...</p>
+          <div id="active-pinjam-list" class="divide-y divide-sp-line">
+            <p class="text-xs sp-muted py-4 text-center">Memuat daftar peminjam...</p>
           </div>
         </div>
       </div>
 
-      <footer class="px-6 py-3 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-800 flex justify-end shrink-0">
-        <button type="button" data-close-modal="modal-pinjam" class="sp-btn-secondary py-2 px-4 text-xs">
+      <footer class="px-6 py-4 bg-sp-well border-t border-sp-line-2 flex justify-end shrink-0">
+        <button type="button" data-close-modal="modal-pinjam" class="sp-btn sp-btn-glass sp-btn-sm">
           Tutup
         </button>
       </footer>
@@ -749,80 +736,75 @@
   <!-- ======================================================================= -->
   <!-- MODAL 5: ATUR KONDISI FISIK PER UNIT (BATCH)                            -->
   <!-- ======================================================================= -->
-  <div id="modal-kondisi" role="dialog" aria-modal="true" aria-labelledby="modal-kondisi-title" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="sp-modal-panel bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-      <header class="px-6 py-4 bg-brand-900 dark:bg-slate-800 text-white border-b border-brand-800 dark:border-slate-700 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-lg bg-white/15 inline-flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 text-brand-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
-            </svg>
-          </span>
-          <h2 id="modal-kondisi-title" class="font-display text-lg font-bold">Ubah Kondisi Fisik Barang</h2>
-        </div>
-        <button type="button" data-close-modal="modal-kondisi" aria-label="Tutup modal ubah kondisi" class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-brand-100 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300">
+  <div id="modal-kondisi" role="dialog" aria-modal="true" aria-labelledby="modal-kondisi-title" class="hidden fixed inset-0 z-50 sp-sheet-overlay flex justify-end">
+    <div class="sp-sheet">
+      <header class="px-6 py-4 bg-sp-well border-b border-sp-line-2 flex items-center justify-between gap-3 shrink-0">
+        <h2 id="modal-kondisi-title" class="font-display text-[22px] font-bold text-sp-text">Ubah Kondisi Fisik Barang</h2>
+        <button type="button" data-close-modal="modal-kondisi" aria-label="Tutup modal ubah kondisi" class="sp-iconbtn w-9 h-9 text-sp-muted hover:text-sp-text hover:bg-sp-well">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
       </header>
 
-      <form id="form-kondisi" class="p-6 space-y-4 text-sm">
-        <input type="hidden" id="kondisi-barang-id">
+      <form id="form-kondisi" class="flex-1 flex flex-col min-h-0 text-sm">
+        <div class="flex-1 overflow-y-auto p-6 space-y-4">
+          <input type="hidden" id="kondisi-barang-id">
 
-        <p id="kondisi-error" role="alert" class="hidden p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800/70 text-red-700 dark:text-red-300 text-xs font-medium"></p>
+          <p id="kondisi-error" role="alert" class="hidden p-3 rounded-field bg-sp-down-soft text-sp-down text-xs font-medium"></p>
 
-        <div class="pb-3.5 border-b border-slate-200 dark:border-slate-800 space-y-2">
-          <p id="kondisi-barang-nama" class="font-bold text-slate-900 dark:text-white">-</p>
-          <div id="kondisi-barang-badges" class="flex flex-wrap gap-1.5 text-xs"></div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="kondisi-dari" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Kondisi Awal <span class="text-red-600 dark:text-red-400">*</span></label>
-            <select id="kondisi-dari" required class="sp-select">
-              <option value="Baik">Baik</option>
-              <option value="Cukup">Cukup</option>
-              <option value="Rusak">Rusak</option>
-            </select>
+          <div class="rounded-field bg-sp-well border border-sp-line-2 px-4 py-3 space-y-2">
+            <p id="kondisi-barang-nama" class="font-bold text-sp-text">-</p>
+            <div id="kondisi-barang-badges" class="flex flex-wrap gap-1.5 text-xs"></div>
           </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="kondisi-dari" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">Kondisi Awal <span class="text-sp-down">*</span></label>
+              <select id="kondisi-dari" required class="sp-field">
+                <option value="Baik">Baik</option>
+                <option value="Cukup">Cukup</option>
+                <option value="Rusak">Rusak</option>
+              </select>
+            </div>
+            <div>
+              <label for="kondisi-ke" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">Kondisi Baru <span class="text-sp-down">*</span></label>
+              <select id="kondisi-ke" required class="sp-field">
+                <option value="Cukup">Cukup</option>
+                <option value="Rusak">Rusak</option>
+                <option value="Baik">Baik</option>
+              </select>
+            </div>
+          </div>
+
           <div>
-            <label for="kondisi-ke" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Kondisi Baru <span class="text-red-600 dark:text-red-400">*</span></label>
-            <select id="kondisi-ke" required class="sp-select">
-              <option value="Cukup">Cukup</option>
-              <option value="Rusak">Rusak</option>
-              <option value="Baik">Baik</option>
-            </select>
+            <label for="kondisi-jumlah" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">
+              Jumlah Unit <span class="text-sp-down">*</span>
+            </label>
+            <input type="number" id="kondisi-jumlah" min="1" step="1" value="1" required class="sp-field">
+            <p id="kondisi-max-hint" class="text-[11px] sp-faint mt-1">Maksimal sesuai jumlah unit pada kondisi awal.</p>
+          </div>
+
+          <!-- Keterangan Wajib untuk Cukup & Rusak; Tersembunyi jika Baik -->
+          <div id="wrapper-kondisi-keterangan">
+            <label for="kondisi-keterangan" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">
+              Keterangan <span class="text-sp-down">*</span>
+            </label>
+            <textarea
+              id="kondisi-keterangan"
+              rows="2"
+              required
+              placeholder="Contoh: Jahitan bola mulai terkelupas"
+              class="sp-field"
+            ></textarea>
           </div>
         </div>
 
-        <div>
-          <label for="kondisi-jumlah" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-            Jumlah Unit <span class="text-red-600 dark:text-red-400">*</span>
-          </label>
-          <input type="number" id="kondisi-jumlah" min="1" step="1" value="1" required class="sp-input">
-          <p id="kondisi-max-hint" class="text-[11px] text-slate-600 dark:text-slate-400 mt-1">Maksimal sesuai jumlah unit pada kondisi awal.</p>
-        </div>
-
-        <!-- Keterangan Wajib untuk Cukup & Rusak; Tersembunyi jika Baik -->
-        <div id="wrapper-kondisi-keterangan">
-          <label for="kondisi-keterangan" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-            Keterangan <span class="text-red-600 dark:text-red-400">*</span>
-          </label>
-          <textarea
-            id="kondisi-keterangan"
-            rows="2"
-            required
-            placeholder="Contoh: Jahitan bola mulai terkelupas"
-            class="sp-input placeholder:text-slate-500 dark:placeholder:text-slate-400"
-          ></textarea>
-        </div>
-
-        <footer class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2.5">
-          <button type="button" data-close-modal="modal-kondisi" class="sp-btn-secondary py-2 px-4 text-sm">
+        <footer class="px-6 py-4 bg-sp-well border-t border-sp-line-2 flex items-center justify-end gap-2.5 shrink-0">
+          <button type="button" data-close-modal="modal-kondisi" class="sp-btn sp-btn-glass">
             Batal
           </button>
-          <button type="submit" id="btn-submit-kondisi" class="sp-btn-primary py-2 px-5 text-sm">
+          <button type="submit" id="btn-submit-kondisi" class="sp-btn sp-btn-cta">
             Simpan
           </button>
         </footer>

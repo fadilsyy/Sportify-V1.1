@@ -121,18 +121,59 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Handler tombol logout (dapat dipakai di seluruh halaman internal)
+  // Handler tombol logout dengan dialog konfirmasi
+  async function performLogout() {
+    window.dispatchEvent(new CustomEvent('sp:logout'));
+    try {
+      await ApiClient.request('/api/auth/logout', { method: 'POST' });
+    } catch (err) {
+      // Abaikan error network saat logout, tetap bersihkan sesi lokal
+    } finally {
+      ApiClient.clearSession();
+      window.location.href = '/login';
+    }
+  }
+
+  let logoutDialog = null;
+  function getLogoutDialog() {
+    if (logoutDialog) return logoutDialog;
+    const dialog = document.createElement('dialog');
+    dialog.id = 'modal-logout-confirm';
+    dialog.setAttribute('aria-labelledby', 'logout-confirm-title');
+    dialog.className = 'sp-dialog sp-float rounded-[22px] p-0 w-[min(380px,calc(100vw-32px))] text-sp-text border-0 m-auto';
+    dialog.innerHTML = `
+      <div class="p-6 space-y-4">
+        <h2 id="logout-confirm-title" class="font-display text-[22px] font-bold text-sp-text">Keluar dari Sportify?</h2>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" data-logout-cancel class="sp-btn sp-btn-glass">Batal</button>
+          <button type="button" data-logout-confirm class="sp-btn sp-btn-cta">Ya, Keluar</button>
+        </div>
+      </div>
+    `;
+    dialog.querySelector('[data-logout-cancel]').addEventListener('click', () => {
+      dialog.close();
+    });
+    dialog.querySelector('[data-logout-confirm]').addEventListener('click', () => {
+      dialog.close();
+      performLogout();
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    document.body.appendChild(dialog);
+    logoutDialog = dialog;
+    return dialog;
+  }
+
   const logoutBtns = document.querySelectorAll('#btn-logout, #btn-logout-test');
   logoutBtns.forEach((btn) => {
-    btn.addEventListener('click', async (e) => {
+    btn.addEventListener('click', (e) => {
       e.preventDefault();
-      try {
-        await ApiClient.request('/api/auth/logout', { method: 'POST' });
-      } catch (err) {
-        // Abaikan error network saat logout, tetap bersihkan sesi lokal
-      } finally {
-        ApiClient.clearSession();
-        window.location.href = '/login';
+      const dialog = getLogoutDialog();
+      if (typeof dialog.showModal === 'function') {
+        if (!dialog.open) dialog.showModal();
+      } else {
+        performLogout();
       }
     });
   });

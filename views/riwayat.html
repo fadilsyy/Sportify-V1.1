@@ -47,10 +47,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="/css/output.css" rel="stylesheet">
 </head>
-<body id="page-riwayat" class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body id="page-riwayat" class="sp-canvas text-sp-text min-h-screen flex flex-col">
 
   <!-- Top Navigation Bar -->
-  <header class="bg-brand-950 dark:bg-slate-900 text-white border-b border-brand-900/70 dark:border-slate-800 border-t-2 border-t-accent-500 sticky top-0 z-30 shadow-sm">
+  <header class="sp-shell border-b border-[var(--sp-shell-line)] border-t-2 border-t-[var(--sp-shell-bar)] sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <button
@@ -59,7 +59,7 @@
           aria-controls="app-sidebar"
           aria-expanded="false"
           aria-label="Buka menu navigasi"
-          class="md:hidden inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-xl bg-white/10 hover:bg-white/20 text-brand-100 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 shrink-0"
+          class="md:hidden sp-iconbtn bg-white/10 hover:bg-[var(--sp-shell-hover)] text-sp-on-shell-muted hover:text-sp-on-shell shrink-0"
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="4" y1="6" x2="20" y2="6"></line>
@@ -68,13 +68,13 @@
           </svg>
         </button>
 
-        <a href="/dashboard" class="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 rounded-lg">
+        <a href="/dashboard" class="flex items-center gap-2.5 shrink-0 rounded-lg">
           <span class="inline-flex items-center justify-center h-9 w-[54px] shrink-0 rounded-lg bg-[#050A14] ring-1 ring-white/15 overflow-hidden p-0.5">
             <img src="/images/logo.png" alt="Logo Sportify" width="54" height="36" fetchpriority="high" class="h-full w-full object-contain">
           </span>
           <span class="flex flex-col">
-            <span class="font-display text-xl font-extrabold tracking-wide leading-none text-white">Sportify</span>
-            <span class="text-[11px] font-medium text-brand-200 leading-tight hidden sm:block">Inventaris Olahraga Sekolah</span>
+            <span class="font-display text-xl font-extrabold tracking-wide leading-none text-sp-on-shell">Sportify</span>
+            <span class="text-[11px] font-medium text-sp-on-shell-muted leading-tight hidden sm:block">Inventaris Olahraga Sekolah</span>
           </span>
         </a>
       </div>
@@ -85,7 +85,7 @@
           id="btn-theme-toggle"
           aria-label="Aktifkan mode gelap"
           aria-pressed="false"
-          class="inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-xl bg-white/10 hover:bg-white/20 text-brand-100 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+          class="sp-iconbtn bg-white/10 hover:bg-[var(--sp-shell-hover)] text-sp-on-shell-muted hover:text-sp-on-shell"
         >
           <svg data-theme-icon="sun" class="hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -96,15 +96,15 @@
           </svg>
         </button>
 
-        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-medium text-brand-100">
-          <svg class="w-3.5 h-3.5 text-brand-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="hidden sm:flex items-center gap-2 h-11 px-3.5 rounded-full bg-white/5 border border-[var(--sp-shell-line)] text-xs font-medium text-sp-on-shell">
+          <svg class="w-3.5 h-3.5 text-sp-on-shell-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
           <span id="nav-user-name" class="truncate max-w-[140px]">Petugas Gudang</span>
         </div>
 
-        <button id="btn-logout" type="button" class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-xs font-semibold text-white transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400">
+        <button id="btn-logout" type="button" class="sp-btn sp-btn-sm min-h-[40px] px-3.5 rounded-full bg-transparent text-sp-on-shell-muted hover:bg-sp-down hover:text-white focus-visible:bg-sp-down focus-visible:text-white">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
             <polyline points="16 17 21 12 16 7"></polyline>
@@ -119,11 +119,11 @@
   <!-- Sidebar Navigasi -->
   <aside
     id="app-sidebar"
-    style="top: calc(4rem + 3px);"
-    class="fixed left-0 bottom-0 z-[35] w-64 overflow-y-auto bg-brand-950 dark:bg-slate-900 text-white border-r border-brand-900/70 dark:border-slate-800 shadow-lg transform -translate-x-full transition-transform duration-200 ease-out"
+    style="top: calc(4rem + 2px);"
+    class="fixed left-0 bottom-0 z-[35] w-64 overflow-y-auto sp-shell border-r border-[var(--sp-shell-line)] shadow-lg transform -translate-x-full transition-transform duration-200 ease-out"
   >
     <nav aria-label="Navigasi utama" class="p-3 space-y-1 text-sm">
-      <a href="/dashboard" class="flex items-center gap-3 min-h-[40px] px-3.5 py-2.5 rounded-xl text-brand-200 hover:bg-white/10 hover:text-white font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+      <a href="/dashboard" class="sp-nav-item">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
           <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
@@ -132,14 +132,14 @@
         </svg>
         <span>Dashboard</span>
       </a>
-      <a href="/inventaris" class="flex items-center gap-3 min-h-[40px] px-3.5 py-2.5 rounded-xl text-brand-200 hover:bg-white/10 hover:text-white font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+      <a href="/inventaris" class="sp-nav-item">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
           <path d="m3.3 7 8.7 5 8.7-5M12 22V12"></path>
         </svg>
         <span>Data Inventaris</span>
       </a>
-      <a href="/riwayat" aria-current="page" class="flex items-center gap-3 min-h-[40px] px-3.5 py-2.5 rounded-xl bg-brand-600 text-white font-semibold shadow-sm transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+      <a href="/riwayat" aria-current="page" class="sp-nav-item sp-nav-item-active">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
           <path d="M3 3v5h5"></path>
@@ -147,7 +147,7 @@
         </svg>
         <span>Riwayat Stok</span>
       </a>
-      <a href="/pengaturan" class="flex items-center gap-3 min-h-[40px] px-3.5 py-2.5 rounded-xl text-brand-200 hover:bg-white/10 hover:text-white font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400">
+      <a href="/pengaturan" class="sp-nav-item">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
@@ -157,17 +157,17 @@
     </nav>
   </aside>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-    <section class="sp-fade-up flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 space-y-6">
+    <section class="sp-fade-up flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-sp-line-2">
       <div>
-        <h1 class="font-display text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+        <h1 class="font-display font-extrabold text-[clamp(30px,2.6vw,40px)] leading-[1.05] text-sp-text tracking-tight">
           Riwayat Aktivitas &amp; Audit Stok
         </h1>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+        <p class="text-sm sp-muted mt-1">
           Rekam jejak menyeluruh mutasi stok, sirkulasi peminjaman, penambahan item, dan perubahan data inventaris.
         </p>
       </div>
-      <a href="/inventaris" class="sp-btn-primary min-h-[44px] shrink-0">
+      <a href="/inventaris" class="sp-btn sp-btn-cta min-h-[44px] shrink-0">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
           <path d="m3.3 7 8.7 5 8.7-5M12 22V12"></path>
@@ -176,119 +176,204 @@
       </a>
     </section>
 
-    <!-- 4 Kartu Ringkasan Audit -->
-    <section aria-label="Statistik Audit Stok" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <article class="sp-card sp-kpi-card p-4" style="animation-delay: 0ms;">
-        <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Total Log Aktivitas</p>
-        <p id="stat-total-trx" class="kpi-num font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">0</p>
-      </article>
-      <article class="sp-card sp-kpi-card p-4" style="animation-delay: 50ms;">
-        <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Total Unit Masuk (IN)</p>
-        <p id="stat-total-in" class="kpi-num font-display text-2xl sm:text-3xl font-extrabold text-emerald-700 dark:text-emerald-400 mt-1.5">+0</p>
-      </article>
-      <article class="sp-card sp-kpi-card p-4" style="animation-delay: 100ms;">
-        <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Total Unit Keluar (OUT)</p>
-        <p id="stat-total-out" class="kpi-num font-display text-2xl sm:text-3xl font-extrabold text-red-700 dark:text-red-400 mt-1.5">-0</p>
-      </article>
-      <article class="sp-card sp-kpi-card p-4" style="animation-delay: 150ms;">
-        <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">Total Unit Dipinjam</p>
-        <p id="stat-total-pinjam" class="kpi-num font-display text-2xl sm:text-3xl font-extrabold text-amber-700 dark:text-amber-400 mt-1.5">0</p>
-      </article>
-    </section>
-
-    <!-- Filter Audit Log -->
-    <section aria-label="Filter Riwayat" class="sp-card sp-fade-up p-4" style="animation-delay: 150ms;">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <div class="lg:col-span-2">
-          <label for="riwayat-search" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Cari Barang / Alasan / Peminjam / Petugas</label>
-          <div class="relative">
-            <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </svg>
-            <input
-              type="text"
-              id="riwayat-search"
-              placeholder="Ketik nama barang, kode, alasan, atau petugas..."
-              class="sp-input pl-9 min-h-[40px] placeholder:text-slate-500 dark:placeholder:text-slate-400"
-            >
-          </div>
+    <!-- Satu sp-pane Ringkasan Aktivitas (4 angka dalam satu baris bergaris pemisah penuh) -->
+    <section aria-label="Statistik Audit Stok" class="sp-pane sp-fade-up overflow-hidden" style="animation-delay: 60ms;">
+      <header class="sp-pane-head px-5 py-3.5 max-sm:px-4">
+        <h2 class="font-display text-[18px] font-bold text-sp-text tracking-tight">Ringkasan Aktivitas</h2>
+      </header>
+      <div class="grid grid-cols-2 lg:grid-cols-4">
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5">
+          <p class="text-xs font-semibold sp-muted">Total Aktivitas</p>
+          <p id="stat-total-trx" class="kpi-num font-display text-[28px] max-sm:text-[24px] font-extrabold leading-none text-sp-text mt-1.5">0</p>
         </div>
-
-        <div>
-          <label for="riwayat-tipe" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Jenis Aktivitas</label>
-          <select id="riwayat-tipe" class="sp-select min-h-[40px]">
-            <option value="">Semua Aktivitas</option>
-            <option value="IN">Barang Masuk (IN)</option>
-            <option value="OUT">Barang Keluar (OUT)</option>
-            <option value="PINJAM">Peminjaman (PINJAM)</option>
-            <option value="KEMBALI">Pengembalian (KEMBALI)</option>
-            <option value="CREATE">Barang Baru (CREATE)</option>
-            <option value="UPDATE">Edit / Koreksi Data (UPDATE)</option>
-            <option value="STATUS">Ubah Kondisi (STATUS)</option>
-          </select>
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5 border-l border-sp-line">
+          <p class="text-xs font-semibold sp-muted">Total Unit Masuk</p>
+          <p id="stat-total-in" class="kpi-num font-display text-[28px] max-sm:text-[24px] font-extrabold leading-none text-sp-text mt-1.5">+0</p>
         </div>
-
-        <div>
-          <label for="riwayat-start" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Dari Tanggal</label>
-          <input type="date" id="riwayat-start" class="sp-input min-h-[40px]">
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5 border-t border-sp-line lg:border-t-0 lg:border-l">
+          <p class="text-xs font-semibold sp-muted">Total Unit Keluar</p>
+          <p id="stat-total-out" class="kpi-num font-display text-[28px] max-sm:text-[24px] font-extrabold leading-none text-sp-text mt-1.5">-0</p>
         </div>
-
-        <div>
-          <label for="riwayat-end" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Sampai Tanggal</label>
-          <div class="flex gap-2">
-            <input type="date" id="riwayat-end" class="sp-input min-h-[40px]">
-            <button
-              type="button"
-              id="btn-reset-riwayat"
-              class="sp-btn-secondary px-3 py-2 text-xs min-h-[40px] shrink-0"
-            >
-              Reset
-            </button>
-          </div>
+        <div class="px-5 py-4 max-sm:px-4 max-sm:py-3.5 border-t border-l border-sp-line lg:border-t-0">
+          <p class="text-xs font-semibold sp-muted">Total Unit Dipinjam</p>
+          <p id="stat-total-pinjam" class="kpi-num font-display text-[28px] max-sm:text-[24px] font-extrabold leading-none text-sp-text mt-1.5">0</p>
         </div>
       </div>
     </section>
 
-    <!-- Tabel Audit Log -->
-    <section class="sp-card sp-fade-up overflow-hidden" style="animation-delay: 220ms;">
-      <header class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white tracking-tight">Log Mutasi &amp; Sirkulasi Stok</h2>
+    <!-- Tabel Audit Log + Integrated Search/Filter/Sort Header -->
+    <section aria-label="Daftar Aktivitas" class="sp-pane sp-fade-up" style="animation-delay: 140ms;">
+      <header class="sp-pane-head relative z-20 px-5 py-4 max-sm:px-4 space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="font-display text-[18px] font-bold text-sp-text tracking-tight">Daftar Aktivitas</h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <div class="flex-1 min-w-0">
+            <label for="riwayat-search" class="sr-only">Cari Barang / Alasan / Peminjam / Petugas</label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-sp-faint absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="text"
+                id="riwayat-search"
+                placeholder="Ketik nama barang, kode, alasan, atau petugas..."
+                class="sp-field rounded-full pl-10"
+              >
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div id="filter-menu-container" class="relative shrink-0">
+              <button
+                type="button"
+                id="btn-filter"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="filter-type-popup"
+                class="sp-btn sp-btn-glass"
+              >
+                <svg class="w-4 h-4 shrink-0 text-sp-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+                <span>Filter</span>
+              </button>
+
+              <div
+                id="filter-type-popup"
+                role="menu"
+                aria-label="Pilih Jenis Filter"
+                class="hidden sp-menu absolute left-0 sm:left-auto sm:right-0 top-full mt-1.5 z-30 w-56 text-sm"
+              >
+                <button type="button" role="menuitem" data-filter-type="tipe" class="filter-type-option sp-menu-item">
+                  <span>Jenis Aktivitas</span>
+                  <span data-active-indicator class="hidden text-xs font-semibold text-sp-primary-ink">Aktif</span>
+                </button>
+                <button type="button" role="menuitem" data-filter-type="tanggal" class="filter-type-option sp-menu-item">
+                  <span>Rentang Tanggal</span>
+                  <span data-active-indicator class="hidden text-xs font-semibold text-sp-primary-ink">Aktif</span>
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="btn-sort-direction"
+              aria-label="Urutan Waktu turun (terbaru dulu). Klik untuk mengubah arah urutan"
+              class="sp-btn sp-btn-glass shrink-0"
+            >
+              <svg id="icon-sort-direction" class="w-4 h-4 shrink-0 transition-transform duration-150 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m18 15-6-6-6 6"></path>
+              </svg>
+              <span id="label-sort-direction">Turun</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="active-filters-row" class="hidden flex-wrap items-center gap-2 pt-2.5 border-t border-sp-line">
+          <div id="active-filter-chips" class="flex flex-wrap items-center gap-2">
+            <!-- Chip Jenis Aktivitas -->
+            <div data-chip-type="tipe" class="hidden sp-chip flex-wrap py-1">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-sp-text">
+                <span>Jenis Aktivitas</span>
+                <select id="riwayat-tipe" class="sp-field w-auto min-h-[32px] px-2 py-1 text-xs font-medium">
+                  <option value="">Semua Aktivitas</option>
+                  <option value="IN">Barang Masuk</option>
+                  <option value="OUT">Barang Keluar</option>
+                  <option value="PINJAM">Dipinjam</option>
+                  <option value="KEMBALI">Dikembalikan</option>
+                  <option value="CREATE">Barang Baru</option>
+                  <option value="UPDATE">Data Diubah</option>
+                  <option value="STATUS">Kondisi Diubah</option>
+                </select>
+              </label>
+              <button
+                type="button"
+                data-remove-chip="tipe"
+                aria-label="Hapus filter Jenis Aktivitas"
+                class="sp-btn sp-btn-ghost sp-btn-sm min-h-[32px] min-w-[32px] px-1.5 text-sp-muted hover:text-sp-down"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Chip Rentang Tanggal -->
+            <div id="chip-riwayat-tanggal" data-chip-type="tanggal" class="hidden sp-chip flex-wrap py-1">
+              <div class="inline-flex flex-wrap items-center gap-1.5 text-xs text-sp-text">
+                <span class="font-semibold">Rentang Tanggal:</span>
+                <label class="inline-flex items-center gap-1">
+                  <span class="text-[11px] text-sp-muted">Dari</span>
+                  <input type="date" id="riwayat-start" aria-label="Dari tanggal" class="sp-field w-auto min-h-[32px] px-2 py-1 text-xs">
+                </label>
+                <label class="inline-flex items-center gap-1">
+                  <span class="text-[11px] text-sp-muted">Sampai</span>
+                  <input type="date" id="riwayat-end" aria-label="Sampai tanggal" class="sp-field w-auto min-h-[32px] px-2 py-1 text-xs">
+                </label>
+                <span id="riwayat-date-error" role="alert" class="hidden text-[11px] font-medium text-sp-down"></span>
+              </div>
+              <button
+                type="button"
+                data-remove-chip="tanggal"
+                aria-label="Hapus filter Rentang Tanggal"
+                class="sp-btn sp-btn-ghost sp-btn-sm min-h-[32px] min-w-[32px] px-1.5 text-sp-muted hover:text-sp-down"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="btn-clear-all-filters"
+            class="sp-link min-h-[36px] px-2.5 text-xs font-semibold"
+          >
+            Hapus semua filter
+          </button>
+        </div>
       </header>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+
+      <div class="overflow-hidden rounded-b-[21px]">
+        <div class="overflow-x-auto">
+          <table class="sp-table min-w-[880px]">
           <thead>
-            <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-              <th scope="col" class="py-3.5 px-4">Waktu</th>
-              <th scope="col" class="py-3.5 px-4">Aktivitas</th>
-              <th scope="col" class="py-3.5 px-4">Kode &amp; Nama Barang</th>
-              <th scope="col" class="py-3.5 px-4 text-right">Kuantitas</th>
-              <th scope="col" class="py-3.5 px-4 text-right">Stok Sebelum &rarr; Sesudah</th>
-              <th scope="col" class="py-3.5 px-4">Rincian / Alasan</th>
-              <th scope="col" class="py-3.5 px-4">Petugas</th>
+            <tr>
+              <th scope="col">Waktu</th>
+              <th scope="col">Aktivitas</th>
+              <th scope="col">Kode &amp; Nama Barang</th>
+              <th scope="col" class="text-right">Kuantitas</th>
+              <th scope="col" class="text-right">Stok Sebelum &rarr; Sesudah</th>
+              <th scope="col">Rincian / Alasan</th>
+              <th scope="col">Petugas</th>
             </tr>
           </thead>
-          <tbody id="riwayat-table-body" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+          <tbody id="riwayat-table-body">
             <tr>
-              <td class="py-4 px-4"><span class="block h-4 w-28 sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-5 w-16 rounded-full sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-36 sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-14 ml-auto sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-20 ml-auto sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-44 sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-20 sp-skeleton"></span></td>
+              <td><span class="block h-4 w-28 sp-skeleton"></span></td>
+              <td><span class="block h-5 w-16 rounded-full sp-skeleton"></span></td>
+              <td><span class="block h-4 w-36 sp-skeleton"></span></td>
+              <td><span class="block h-4 w-14 ml-auto sp-skeleton"></span></td>
+              <td><span class="block h-4 w-20 ml-auto sp-skeleton"></span></td>
+              <td><span class="block h-4 w-44 sp-skeleton"></span></td>
+              <td><span class="block h-4 w-20 sp-skeleton"></span></td>
             </tr>
             <tr>
-              <td class="py-4 px-4"><span class="block h-4 w-28 sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-5 w-16 rounded-full sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-32 sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-14 ml-auto sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-20 ml-auto sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-40 sp-skeleton"></span></td>
-              <td class="py-4 px-4"><span class="block h-4 w-20 sp-skeleton"></span></td>
+              <td><span class="block h-4 w-28 sp-skeleton"></span></td>
+              <td><span class="block h-5 w-16 rounded-full sp-skeleton"></span></td>
+              <td><span class="block h-4 w-32 sp-skeleton"></span></td>
+              <td><span class="block h-4 w-14 ml-auto sp-skeleton"></span></td>
+              <td><span class="block h-4 w-20 ml-auto sp-skeleton"></span></td>
+              <td><span class="block h-4 w-40 sp-skeleton"></span></td>
+              <td><span class="block h-4 w-20 sp-skeleton"></span></td>
             </tr>
           </tbody>
-        </table>
+          </table>
+        </div>
       </div>
     </section>
   </main>

@@ -22,121 +22,220 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="/css/output.css" rel="stylesheet">
 </head>
-<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col justify-between p-4 sm:p-6 transition-colors duration-200">
-  <!-- Top Utility Bar -->
-  <header class="w-full max-w-4xl mx-auto flex items-center justify-between py-1">
-    <div class="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400">
-      <span class="inline-block w-2 h-2 rounded-full bg-brand-600 dark:bg-brand-400" aria-hidden="true"></span>
-      <span>Portal Petugas Gudang</span>
-    </div>
-  </header>
+<body class="sp-canvas text-sp-text min-h-[100dvh] w-full flex flex-col md:flex-row overflow-x-hidden">
+  <!-- Kolom Form -->
+  <main class="flex-1 relative grid place-items-center p-6 sm:p-8">
+    <button
+      type="button"
+      id="btn-theme-toggle"
+      aria-label="Aktifkan mode gelap"
+      aria-pressed="false"
+      class="sp-iconbtn absolute top-4 right-4 sm:top-6 sm:right-6 bg-sp-glass-2 hover:bg-sp-glass-3 text-sp-muted hover:text-sp-text ring-1 ring-sp-line"
+    >
+      <svg data-theme-icon="sun" class="hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+      </svg>
+      <svg data-theme-icon="moon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+      </svg>
+    </button>
 
-  <main class="flex-1 flex items-center justify-center py-6">
-    <div class="w-full max-w-4xl bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 overflow-hidden grid grid-cols-1 md:grid-cols-12">
-      <!-- Brand Identity Banner (Tanpa Logo Besar) -->
-      <section class="md:col-span-5 bg-brand-950 text-white p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-500 via-brand-400 to-accent-500" aria-hidden="true"></div>
-        <div>
-          <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-wide text-white leading-none">
-            Sportify
-          </h1>
-          <p class="text-sm font-medium text-brand-200 mt-2">
-            Sistem Inventaris Olahraga Sekolah
-          </p>
-          <p class="text-xs sm:text-sm text-slate-300 mt-5 leading-relaxed">
-            Catat ketersediaan perlengkapan olahraga di rak, pantau tiket peminjaman kelas, dan lacak kondisi fisik unit secara teraudit.
-          </p>
+    <div class="w-full max-w-md py-8">
+      <!-- Identitas Brand Mobile (<md) -->
+      <div class="md:hidden flex items-center gap-2.5 mb-6 sp-enter" style="--d:50ms">
+        <span class="inline-flex items-center justify-center h-9 w-[54px] shrink-0 rounded-lg bg-[#050A14] ring-1 ring-white/15 overflow-hidden p-0.5">
+          <img src="/images/logo.png" alt="Logo Sportify" width="54" height="36" fetchpriority="high" class="h-full w-full object-contain">
+        </span>
+        <span class="font-display text-2xl font-extrabold tracking-wide leading-none text-sp-text">Sportify</span>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-semibold sp-muted mb-3 sp-enter" style="--d:100ms">
+        <span class="inline-block w-2 h-2 rounded-full bg-sp-primary" aria-hidden="true"></span>
+        <span>Portal Petugas Gudang</span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.05] text-sp-text sp-enter" style="--d:200ms">
+        Masuk Akun Petugas
+      </h1>
+      <p class="text-sm sp-muted mt-2 sp-enter" style="--d:300ms">
+        Masukkan email dan password petugas gudang yang terdaftar.
+      </p>
+
+      <div id="login-alert" role="alert" class="hidden mt-5 px-4 py-3 rounded-field text-xs font-medium border"></div>
+
+      <form id="form-login" class="mt-6 space-y-4 text-sm">
+        <div class="sp-enter" style="--d:400ms">
+          <label for="email" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">Email Petugas</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="petugas@sekolah.sch.id"
+            class="sp-field min-h-[48px]"
+          >
         </div>
 
-        <ul class="mt-8 pt-6 border-t border-white/10 space-y-3 text-xs text-slate-200">
-          <li class="flex items-start gap-2.5">
-            <svg class="w-4 h-4 text-accent-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 6 9 17l-5-5"></path>
-            </svg>
-            <span>Pemisahan stok tersedia di rak dan unit yang sedang dipinjam</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <svg class="w-4 h-4 text-accent-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 6 9 17l-5-5"></path>
-            </svg>
-            <span>Pelacakan kondisi fisik unit: Baik, Cukup, dan Rusak</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <svg class="w-4 h-4 text-accent-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 6 9 17l-5-5"></path>
-            </svg>
-            <span>Audit log mutasi stok dan asisten pengecekan stok live</span>
-          </li>
-        </ul>
-      </section>
-
-      <!-- Login Form -->
-      <section class="md:col-span-7 p-7 sm:p-9 flex flex-col justify-center">
-        <div class="mb-6">
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Masuk Akun Petugas
-          </h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Masukkan email dan password petugas gudang yang terdaftar.
-          </p>
-        </div>
-
-        <div id="login-alert" role="alert" class="hidden mb-5 px-4 py-3 rounded-xl text-xs font-medium border"></div>
-
-        <form id="form-login" class="space-y-4 text-sm">
-          <div>
-            <label for="email" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Email Petugas</label>
+        <div class="sp-enter" style="--d:500ms">
+          <label for="password" class="block text-[12.5px] font-semibold text-sp-text mb-1.5">Password</label>
+          <div class="relative">
             <input
-              type="email"
-              id="email"
-              name="email"
+              type="password"
+              id="password"
+              name="password"
               required
-              autocomplete="email"
-              placeholder="petugas@sekolah.sch.id"
-              class="sp-input min-h-[44px] placeholder:text-slate-500 dark:placeholder:text-slate-400"
+              autocomplete="current-password"
+              placeholder="Masukkan password"
+              class="sp-field min-h-[48px] pr-24"
             >
-          </div>
-
-          <div>
-            <label for="password" class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Password</label>
-            <div class="relative">
-              <input
-                type="password"
-                id="password"
-                name="password"
-                required
-                autocomplete="current-password"
-                placeholder="Masukkan password"
-                class="sp-input min-h-[44px] pr-24 placeholder:text-slate-500 dark:placeholder:text-slate-400"
-              >
-              <button
-                type="button"
-                id="toggle-password"
-                aria-pressed="false"
-                class="absolute inset-y-1 right-1 px-3 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-              >
-                Lihat
-              </button>
-            </div>
-          </div>
-
-          <div class="pt-2">
             <button
-              type="submit"
-              id="btn-submit-login"
-              class="sp-btn-primary w-full min-h-[44px] text-sm"
+              type="button"
+              id="toggle-password"
+              aria-pressed="false"
+              class="sp-btn sp-btn-ghost sp-btn-sm absolute inset-y-1.5 right-1.5 text-xs"
             >
-              Masuk ke Sistem
+              Lihat
             </button>
           </div>
-        </form>
-      </section>
+        </div>
+
+        <div class="pt-2 sp-enter" style="--d:600ms">
+          <button
+            type="submit"
+            id="btn-submit-login"
+            class="sp-btn sp-btn-cta w-full min-h-[48px] text-sm"
+          >
+            Masuk ke Sistem
+          </button>
+        </div>
+      </form>
+
+      <p class="mt-8 text-xs sp-faint sp-enter" style="--d:700ms">
+        Sportify - Manajemen Inventaris Olahraga Sekolah
+      </p>
     </div>
   </main>
 
-  <footer class="w-full max-w-4xl mx-auto text-center py-2 text-xs text-slate-600 dark:text-slate-400">
-    Sportify - Manajemen Inventaris Olahraga Sekolah
-  </footer>
+  <!-- Kolom Hero (≥md) -->
+  <aside class="hidden md:block flex-1 relative p-4" aria-hidden="true">
+    <div class="absolute inset-4 rounded-[28px] sp-hero sp-enter-right overflow-hidden p-8 lg:p-10 flex flex-col justify-between text-white" style="--d:300ms">
+      <!-- Ilustrasi Garis Lapangan & Lintasan Abstrak Statis -->
+      <svg
+        class="absolute inset-0 w-full h-full pointer-events-none select-none"
+        viewBox="0 0 600 800"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <!-- Garis lengkung lintasan -->
+        <path d="M-80 180 C 120 120, 320 260, 680 140" stroke="white" stroke-opacity="0.10" stroke-width="1.5" />
+        <path d="M-60 225 C 140 165, 340 305, 680 190" stroke="white" stroke-opacity="0.07" stroke-width="1.25" stroke-dasharray="6 8" />
+        <path d="M-80 620 C 160 520, 390 660, 680 510" stroke="white" stroke-opacity="0.11" stroke-width="1.5" />
+        <path d="M-40 675 C 200 585, 420 710, 680 570" stroke="white" stroke-opacity="0.06" stroke-width="1.25" />
+
+        <!-- Lingkaran tengah lapangan & busur 3-poin -->
+        <circle cx="470" cy="390" r="175" stroke="white" stroke-opacity="0.09" stroke-width="1.5" />
+        <circle cx="470" cy="390" r="118" stroke="white" stroke-opacity="0.07" stroke-width="1.25" stroke-dasharray="5 7" />
+        <circle cx="470" cy="390" r="34" stroke="white" stroke-opacity="0.12" stroke-width="1.5" />
+        <line x1="295" y1="390" x2="645" y2="390" stroke="white" stroke-opacity="0.08" stroke-width="1.25" />
+
+        <!-- Garis diagonal halus & aksen titik -->
+        <line x1="40" y1="760" x2="540" y2="80" stroke="white" stroke-opacity="0.05" stroke-width="1.25" />
+        <circle cx="110" cy="335" r="3" fill="white" fill-opacity="0.22" />
+        <circle cx="520" cy="195" r="3.5" fill="white" fill-opacity="0.20" />
+        <circle cx="385" cy="595" r="3" fill="white" fill-opacity="0.18" />
+        <circle cx="240" cy="485" r="2.5" fill="white" fill-opacity="0.16" />
+      </svg>
+
+      <div class="relative z-10">
+        <div class="font-display text-4xl lg:text-5xl font-extrabold tracking-wide leading-none text-white">
+          Sportify
+        </div>
+        <p class="text-sm font-medium text-white/80 mt-2">
+          Sistem Inventaris Olahraga Sekolah
+        </p>
+        <p class="text-sm text-white/75 mt-4 max-w-md leading-relaxed">
+          Catat ketersediaan perlengkapan olahraga di rak, pantau tiket peminjaman kelas, dan lacak kondisi fisik unit secara teraudit.
+        </p>
+      </div>
+
+      <!-- Komposisi Ikon Alat Olahraga Pengisi Ruang Tengah -->
+      <div class="relative z-10 my-auto py-4 [@media(max-height:700px)]:hidden">
+        <div class="grid grid-cols-3 gap-3.5 max-w-[272px] ml-auto lg:mr-4">
+          <!-- Bola Basket -->
+          <div class="h-16 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-sm flex items-center justify-center text-white/85">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3v18M3 12h18" />
+              <path d="M5.6 5.6c3.2 2.4 3.2 10.4 0 12.8" />
+              <path d="M18.4 5.6c-3.2 2.4-3.2 10.4 0 12.8" />
+            </svg>
+          </div>
+          <!-- Raket & Kok -->
+          <div class="h-16 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-sm flex items-center justify-center text-white/75 translate-y-3">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="14.5" cy="9.5" rx="5" ry="6.5" transform="rotate(40 14.5 9.5)" />
+              <path d="M10.2 13.8 5 19" />
+              <path d="M4 20l2-2" />
+              <path d="M12 7.5l4.5 4.5M14.5 6.5l3 3" />
+            </svg>
+          </div>
+          <!-- Stopwatch -->
+          <div class="h-16 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-sm flex items-center justify-center text-white/85">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="13" r="7.5" />
+              <path d="M12 13V9.5M9.5 3h5M12 3v2.5M18 6.5l1.5 1.5" />
+            </svg>
+          </div>
+          <!-- Dumbbell / Beban -->
+          <div class="h-16 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-sm flex items-center justify-center text-white/75">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6.5 7.5v9M17.5 7.5v9M4 9.5v5M20 9.5v5M6.5 12h11" />
+            </svg>
+          </div>
+          <!-- Bola Voli / Futsal -->
+          <div class="h-16 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-sm flex items-center justify-center text-white/85 translate-y-3">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 12c2.5-3.8 6-5.2 8.7-4.5" />
+              <path d="M12 12c-4.5-.2-7.4 2.2-8.7 4.5" />
+              <path d="M12 12c.4 4.2 3.2 7.2 5.4 8.2" />
+            </svg>
+          </div>
+          <!-- Cone / Penanda Latihan -->
+          <div class="h-16 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-sm flex items-center justify-center text-white/75">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4 6.5 19h11L12 4Z" />
+              <path d="M4 19h16M8.8 13h6.4M10.1 9.5h3.8" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <ul class="relative z-10 space-y-3 max-w-sm [@media(max-height:639px)]:hidden">
+        <li class="backdrop-blur-xl bg-white/10 border border-white/10 rounded-[24px] p-4 flex items-start gap-3 text-xs text-white/95">
+          <svg class="w-4 h-4 text-white shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+          <span>Pemisahan stok tersedia di rak dan unit yang sedang dipinjam</span>
+        </li>
+        <li class="backdrop-blur-xl bg-white/10 border border-white/10 rounded-[24px] p-4 flex items-start gap-3 text-xs text-white/95">
+          <svg class="w-4 h-4 text-white shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+          <span>Pelacakan kondisi fisik unit: Baik, Cukup, dan Rusak</span>
+        </li>
+        <li class="backdrop-blur-xl bg-white/10 border border-white/10 rounded-[24px] p-4 flex items-start gap-3 text-xs text-white/95">
+          <svg class="w-4 h-4 text-white shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5"></path>
+          </svg>
+          <span>Audit log mutasi stok dan asisten pengecekan stok live</span>
+        </li>
+      </ul>
+    </div>
+  </aside>
 
   <script src="/js/api.js"></script>
   <script src="/js/auth.js"></script>
