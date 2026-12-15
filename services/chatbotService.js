@@ -3,7 +3,6 @@ const peminjamanModel = require('../models/peminjamanModel');
 const AppError = require('../utils/AppError');
 const env = require('../config/env');
 const {
-  LOCAL_MODEL_ID,
   CUSTOM_MODEL_ID,
   CUSTOM_MODEL_SHORT_LABEL,
   DEFAULT_MODEL_ID,
@@ -35,7 +34,7 @@ const ACTIVITY_NOT_AVAILABLE_MESSAGE =
   'Fitur aktivitas stok belum tersedia di asisten. Silakan buka halaman Riwayat Stok.';
 
 const RATE_LIMIT_EXCEEDED_MESSAGE =
-  'Terlalu banyak pertanyaan dalam waktu singkat. Silakan coba lagi sebentar lagi atau gunakan opsi lokal.';
+  'Terlalu banyak pertanyaan dalam waktu singkat. Silakan coba lagi sebentar lagi.';
 const CUSTOM_KEY_UNAVAILABLE_MESSAGE =
   'Key custom belum dapat digunakan. Periksa key di menu Pengaturan atau pilih model lain.';
 
@@ -66,7 +65,6 @@ const LLM_SYSTEM_PROMPT = [
 ].join('\n');
 
 function isProviderConfigured(provider) {
-  if (provider === 'local') return true;
   if (provider === 'gemini') return Boolean(env.geminiApiKey);
   if (provider === 'groq') return Boolean(env.groqApiKey);
   return false;
@@ -111,9 +109,11 @@ async function getPublicChatOptions() {
 
 function resolveModelAndReasoning(options = {}) {
   const requestedModelId =
-    options && options.model !== undefined && options.model !== null && options.model !== ''
-      ? String(options.model).trim()
-      : DEFAULT_MODEL_ID;
+    options && typeof options.model === 'string' ? options.model.trim() : '';
+
+  if (!requestedModelId) {
+    throw new AppError('Silakan pilih model terlebih dahulu.', 400);
+  }
 
   const requestedPreset =
     options && options.reasoning !== undefined && options.reasoning !== null
@@ -682,11 +682,7 @@ async function generateAssistantReply(rawMessage, options = {}) {
   const intent = detectIntent(cleanMessage.toLowerCase(), items);
   const baseReply = buildReply(intent, items, activePinjam);
 
-  // 6. Jalur opsi lokal dan data sensitif peminjam/aktivitas stok
-  if (activeModel.id === LOCAL_MODEL_ID) {
-    return baseReply;
-  }
-
+  // 6. Jalur data sensitif peminjam dan aktivitas stok
   if (containsBorrowerData(intent) || intent.type === 'AKTIVITAS_STOK') {
     return baseReply;
   }

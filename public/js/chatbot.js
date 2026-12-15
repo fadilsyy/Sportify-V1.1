@@ -15,21 +15,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     'Aktivitas stok terakhir'
   ];
 
-  // Konfigurasi bawaan jika gagal memuat GET /api/chatbot/options
-  let availableOptions = [
-    {
-      id: 'local',
-      label: 'Dasar',
-      shortLabel: 'Dasar',
-      supportsReasoning: false
-    }
-  ];
+  const DEFAULT_INPUT_PLACEHOLDER = 'Tanya stok, barang rusak, ringkasan...';
+  const MODEL_REQUIRED_PLACEHOLDER = 'Pilih model terlebih dahulu...';
+
+  // Konfigurasi bawaan sebelum memuat GET /api/chatbot/options
+  let availableOptions = [];
   let availablePresets = [
     { id: 'hemat', label: 'Hemat' },
     { id: 'seimbang', label: 'Seimbang' },
     { id: 'mendalam', label: 'Mendalam' }
   ];
-  let defaultModelId = 'local';
+  let defaultModelId = null;
   let defaultPresetId = 'seimbang';
 
   function escapeHtml(str) {
@@ -94,7 +90,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function saveStoredSelection(key, value) {
     try {
-      sessionStorage.setItem(key, value);
+      if (value) {
+        sessionStorage.setItem(key, value);
+      } else {
+        sessionStorage.removeItem(key);
+      }
     } catch (_) {
       // Abaikan storage error
     }
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <h3 class="text-sm font-bold leading-tight truncate text-sp-on-shell">Asisten Sportify</h3>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="w-2 h-2 rounded-full bg-sp-up shrink-0" aria-hidden="true"></span>
-              <span id="chatbot-header-status" class="text-[11px] text-sp-on-shell-muted truncate">Dasar &bull; Data Live</span>
+              <span id="chatbot-header-status" class="text-[11px] text-sp-on-shell-muted truncate">Pilih model</span>
             </div>
           </div>
         </div>
@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           maxlength="500"
           autocomplete="off"
           aria-label="Pertanyaan untuk Asisten Sportify"
-          placeholder="Tanya stok, barang rusak, ringkasan..."
+          placeholder="Pilih model terlebih dahulu..."
           class="sp-field flex-1 min-w-0 min-h-[40px] px-3 py-2 text-xs sm:text-sm"
         >
         <button
@@ -223,15 +223,49 @@ document.addEventListener('DOMContentLoaded', async () => {
   const sendBtn = document.getElementById('chatbot-send-btn');
 
   function getSelectedModelObject() {
-    return (
-      availableOptions.find((opt) => opt.id === selectedModelId) ||
-      availableOptions[0]
-    );
+    if (!selectedModelId) return null;
+    return availableOptions.find((opt) => opt.id === selectedModelId) || null;
   }
 
-  function syncModelAndReasoningControls() {
-    // Pastikan pilihan tersimpan masih valid
-    if (!availableOptions.some((opt) => opt.id === selectedModelId)) {
+  function isChatLocked() {
+    return isSending || !getSelectedModelObject();
+  }
+
+  function updateInteractiveLockState() {
+    const currentModel = getSelectedModelObject();
+    const chatLocked = isSending || !currentModel;
+
+    input.disabled = chatLocked;
+    sendBtn.disabled = chatLocked;
+    input.placeholder = currentModel ? DEFAULT_INPUT_PLACEHOLDER : MODEL_REQUIRED_PLACEHOLDER;
+
+    clearBtn.disabled = isSending;
+    modelSelect.disabled = isSending || availableOptions.length === 0;
+
+    input.classList.toggle('opacity-60', chatLocked);
+    input.classList.toggle('cursor-not-allowed', chatLocked);
+    sendBtn.classList.toggle('opacity-60', chatLocked);
+    sendBtn.classList.toggle('cursor-not-allowed', chatLocked);
+    clearBtn.classList.toggle('opacity-50', isSending);
+    clearBtn.classList.toggle('cursor-not-allowed', isSending);
+    modelSelect.classList.toggle('opacity-50', modelSelect.disabled);
+    modelSelect.classList.toggle('cursor-not-allowed', modelSelect.disabled);
+
+    const reasoningDisabled = isSending || !currentModel || !currentModel.supportsReasoning;
+    reasoningSelect.disabled = reasoningDisabled;
+    reasoningSelect.classList.toggle('opacity-50', reasoningDisabled);
+    reasoningSelect.classList.toggle('cursor-not-allowed', reasoningDisabled);
+
+    suggestionsBox.querySelectorAll('.chatbot-chip').forEach((chip) => {
+      chip.disabled = chatLocked;
+      chip.classList.toggle('opacity-50', chatLocked);
+      chip.classList.toggle('cursor-not-allowed', chatLocked);
+    });
+  }
+
+  function syncModelAndReasoningControls(validateModel = false) {
+    // Pastikan pilihan tersimpan masih valid tanpa memilih model otomatis
+    if (validateModel && selectedModelId && !availableOptions.some((opt) => opt.id === selectedModelId)) {
       selectedModelId = defaultModelId;
       saveStoredSelection(MODEL_STORAGE_KEY, selectedModelId);
     }
@@ -241,12 +275,18 @@ document.addEventListener('DOMContentLoaded', async () => {
       saveStoredSelection(REASONING_STORAGE_KEY, selectedPresetId);
     }
 
-    modelSelect.innerHTML = availableOptions
-      .map(
-        (opt) =>
-          `<option value="${escapeHtml(opt.id)}" ${opt.id === selectedModelId ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`
-      )
-      .join('');
+    const placeholderLabel =
+      availableOptions.length > 0 ? 'Pilih model terlebih dahulu...' : 'Belum ada model tersedia';
+    const placeholderOption = `<option value="" ${!selectedModelId ? 'selected' : ''}>${placeholderLabel}</option>`;
+
+    modelSelect.innerHTML =
+      placeholderOption +
+      availableOptions
+        .map(
+          (opt) =>
+            `<option value="${escapeHtml(opt.id)}" ${opt.id === selectedModelId ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`
+        )
+        .join('');
 
     reasoningSelect.innerHTML = availablePresets
       .map(
@@ -256,49 +296,27 @@ document.addEventListener('DOMContentLoaded', async () => {
       .join('');
 
     const currentModel = getSelectedModelObject();
-    headerStatus.innerHTML = `${escapeHtml(currentModel.label)} &bull; Data Live`;
-    if (fabBadge) fabBadge.textContent = currentModel.shortLabel;
+    headerStatus.innerHTML = currentModel
+      ? `${escapeHtml(currentModel.label)}`
+      : 'Pilih model';
+    if (fabBadge) {
+      fabBadge.textContent = currentModel ? currentModel.shortLabel : 'Pilih Model';
+    }
 
-    const reasoningDisabled = isSending || !currentModel.supportsReasoning;
-    reasoningSelect.disabled = reasoningDisabled;
-    reasoningSelect.classList.toggle('opacity-50', reasoningDisabled);
-    reasoningSelect.classList.toggle('cursor-not-allowed', reasoningDisabled);
+    updateInteractiveLockState();
   }
 
   // Mengunci atau membuka input, tombol kirim, dropdown model/penalaran, chip saran, dan tombol Reset
   function setSendingState(status) {
     isSending = Boolean(status);
-    input.disabled = isSending;
-    sendBtn.disabled = isSending;
-    clearBtn.disabled = isSending;
-    modelSelect.disabled = isSending;
-
-    input.classList.toggle('opacity-60', isSending);
-    input.classList.toggle('cursor-not-allowed', isSending);
-    sendBtn.classList.toggle('opacity-60', isSending);
-    sendBtn.classList.toggle('cursor-not-allowed', isSending);
-    clearBtn.classList.toggle('opacity-50', isSending);
-    clearBtn.classList.toggle('cursor-not-allowed', isSending);
-    modelSelect.classList.toggle('opacity-50', isSending);
-    modelSelect.classList.toggle('cursor-not-allowed', isSending);
-
-    const currentModel = getSelectedModelObject();
-    const reasoningDisabled = isSending || !currentModel.supportsReasoning;
-    reasoningSelect.disabled = reasoningDisabled;
-    reasoningSelect.classList.toggle('opacity-50', reasoningDisabled);
-    reasoningSelect.classList.toggle('cursor-not-allowed', reasoningDisabled);
-
-    suggestionsBox.querySelectorAll('.chatbot-chip').forEach((chip) => {
-      chip.disabled = isSending;
-      chip.classList.toggle('opacity-50', isSending);
-      chip.classList.toggle('cursor-not-allowed', isSending);
-    });
+    updateInteractiveLockState();
   }
 
   function renderSuggestions(chips) {
     const activeChips = Array.isArray(chips) && chips.length > 0 ? chips : DEFAULT_CHIPS;
-    const disabledAttr = isSending ? 'disabled' : '';
-    const stateClass = isSending ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer';
+    const chatLocked = isChatLocked();
+    const disabledAttr = chatLocked ? 'disabled' : '';
+    const stateClass = chatLocked ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer';
 
     suggestionsBox.innerHTML = activeChips
       .map(
@@ -362,28 +380,26 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
 
       if (res && res.data) {
-        if (Array.isArray(res.data.options) && res.data.options.length > 0) {
+        if (Array.isArray(res.data.options)) {
           availableOptions = res.data.options;
         }
         if (Array.isArray(res.data.presets) && res.data.presets.length > 0) {
           availablePresets = res.data.presets;
         }
-        if (res.data.defaultModel) {
-          defaultModelId = res.data.defaultModel;
-        }
+        defaultModelId = res.data.defaultModel || null;
         if (res.data.defaultPreset) {
           defaultPresetId = res.data.defaultPreset;
         }
       }
     } catch (_) {
-      // Tetap gunakan opsi lokal bawaan tanpa menampilkan error
+      // Tetap kosongkan daftar opsi tanpa memilih model otomatis
     } finally {
-      syncModelAndReasoningControls();
+      syncModelAndReasoningControls(true);
     }
   }
 
   async function sendMessage(text) {
-    if (isSending) return;
+    if (isChatLocked()) return;
 
     const cleanText = typeof text === 'string' ? text.trim() : '';
     if (!cleanText) return;
@@ -430,7 +446,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       setSendingState(false);
       saveHistory(messages);
       renderMessages();
-      if (isOpen) {
+      if (isOpen && !isChatLocked()) {
         input.focus();
       }
     }
@@ -442,7 +458,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     toggleBtn.setAttribute('aria-expanded', String(isOpen));
     if (isOpen) {
       renderMessages();
-      if (!isSending) {
+      if (!isChatLocked()) {
         input.focus();
       }
     }
@@ -450,9 +466,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   modelSelect.addEventListener('change', () => {
     if (isSending) return;
-    selectedModelId = modelSelect.value;
+    selectedModelId = modelSelect.value || null;
     saveStoredSelection(MODEL_STORAGE_KEY, selectedModelId);
-    syncModelAndReasoningControls();
+    syncModelAndReasoningControls(true);
   });
 
   reasoningSelect.addEventListener('change', () => {
@@ -485,7 +501,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   suggestionsBox.addEventListener('click', (e) => {
-    if (isSending) return;
+    if (isChatLocked()) return;
     const chipBtn = e.target.closest('.chatbot-chip');
     if (!chipBtn) return;
     const promptText = chipBtn.getAttribute('data-chip');
@@ -494,7 +510,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (isSending) return;
+    if (isChatLocked()) return;
     sendMessage(input.value);
   });
 

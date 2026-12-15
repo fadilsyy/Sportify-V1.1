@@ -22,7 +22,7 @@ const GEMINI_FLASH_MODEL_ID = 'gemini-3.8-flash';
 const GROQ_SMALL_MODEL_ID = 'openai/gpt-oss-20b';
 const GROQ_LARGE_MODEL_ID = 'openai/gpt-oss-120b';
 
-const DEFAULT_MODEL_ID = LOCAL_MODEL_ID;
+const DEFAULT_MODEL_ID = null;
 const DEFAULT_PRESET = 'seimbang';
 
 // Daftar preset tingkat penalaran (id internal tetap, label dapat diubah)
@@ -34,17 +34,6 @@ const REASONING_PRESETS = [
 
 // Daftar opsi model yang tersedia di sistem
 const CHATBOT_MODELS = [
-  {
-    id: LOCAL_MODEL_ID,
-    label: LOCAL_MODEL_LABEL,
-    shortLabel: LOCAL_MODEL_SHORT_LABEL,
-    provider: 'local',
-    providerModelId: null,
-    reasoning: {
-      type: 'none',
-      levels: null
-    }
-  },
   {
     id: 'gemini-flash-lite',
     label: 'Gemini Flash-Lite',
