@@ -1,4 +1,5 @@
 const { getDbClient } = require('../config/db');
+const { assertAllowedTable, CHATBOT_MAX_QUERY_ROWS } = require('../config/chatbotTables');
 
 const BARANG_SELECT_FIELDS =
   'id, kode_barang, nama_barang, kategori, satuan, stok_sistem, stok_dipinjam, stok_baik, stok_cukup, stok_rusak';
@@ -127,9 +128,59 @@ async function findAllMovements({ tipe = '', barang_id = '', startDate = '', end
   return data || [];
 }
 
+async function findMovementsForAnalytics({
+  tipe = '',
+  startDateIso = '',
+  endDateIso = '',
+  limit = CHATBOT_MAX_QUERY_ROWS
+} = {}) {
+  const table = assertAllowedTable('stock_movements');
+  const safeLimit = Math.max(1, Number(limit) || CHATBOT_MAX_QUERY_ROWS);
+  const supabase = getDbClient();
+
+  // Hanya baca kolom analitik; tanpa keterangan dan tanpa relasi petugas/users/email
+  let query = supabase
+    .from(table)
+    .select(`
+      id,
+      barang_id,
+      tipe,
+      jumlah,
+      stok_sebelum,
+      stok_sesudah,
+      created_at,
+      barang:barang_id (id, kode_barang, nama_barang, kategori, satuan)
+    `)
+    .order('created_at', { ascending: false })
+    .limit(safeLimit + 1);
+
+  if (tipe) {
+    query = query.eq('tipe', tipe);
+  }
+  if (startDateIso) {
+    query = query.gte('created_at', startDateIso);
+  }
+  if (endDateIso) {
+    query = query.lte('created_at', endDateIso);
+  }
+
+  const { data, error } = await query;
+  if (error) throw error;
+
+  const list = data || [];
+  const isTruncated = list.length > safeLimit;
+
+  return {
+    rows: isTruncated ? list.slice(0, safeLimit) : list,
+    isTruncated,
+    limit: safeLimit
+  };
+}
+
 module.exports = {
   updateBarangStockOptimistic,
   updateBarangDipinjamOptimistic,
   createMovement,
-  findAllMovements
+  findAllMovements,
+  findMovementsForAnalytics
 };

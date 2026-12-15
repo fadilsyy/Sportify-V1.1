@@ -39,10 +39,24 @@ function classifyHttpError(status, rawBodyText) {
   return createProviderError('other', status);
 }
 
-function buildGeminiPayload({ option, preset, systemPrompt, userContent }) {
+function buildGeminiPayload({
+  option,
+  preset,
+  systemPrompt,
+  userContent,
+  temperatureOverride,
+  maxOutputTokensOverride
+}) {
+  const temperature =
+    typeof temperatureOverride === 'number' ? temperatureOverride : LLM_TEMPERATURE;
+  const maxOutputTokens =
+    typeof maxOutputTokensOverride === 'number' && maxOutputTokensOverride > 0
+      ? maxOutputTokensOverride
+      : LLM_MAX_OUTPUT_TOKENS;
+
   const generationConfig = {
-    temperature: LLM_TEMPERATURE,
-    maxOutputTokens: LLM_MAX_OUTPUT_TOKENS
+    temperature,
+    maxOutputTokens
   };
 
   if (option.reasoning && option.reasoning.levels) {
@@ -72,15 +86,29 @@ function buildGeminiPayload({ option, preset, systemPrompt, userContent }) {
   };
 }
 
-function buildGroqPayload({ option, preset, systemPrompt, userContent }) {
+function buildGroqPayload({
+  option,
+  preset,
+  systemPrompt,
+  userContent,
+  temperatureOverride,
+  maxOutputTokensOverride
+}) {
+  const temperature =
+    typeof temperatureOverride === 'number' ? temperatureOverride : LLM_TEMPERATURE;
+  const maxCompletionTokens =
+    typeof maxOutputTokensOverride === 'number' && maxOutputTokensOverride > 0
+      ? maxOutputTokensOverride
+      : LLM_MAX_OUTPUT_TOKENS;
+
   const payload = {
     model: option.providerModelId,
     messages: [
       { role: 'system', content: systemPrompt },
       { role: 'user', content: userContent }
     ],
-    temperature: LLM_TEMPERATURE,
-    max_completion_tokens: LLM_MAX_OUTPUT_TOKENS
+    temperature,
+    max_completion_tokens: maxCompletionTokens
   };
 
   if (
@@ -110,11 +138,24 @@ function extractGroqText(data) {
   return typeof content === 'string' ? content.trim() : '';
 }
 
-async function generateText({ option, preset, systemPrompt, userContent, apiKeyOverride = null }) {
+async function generateText({
+  option,
+  preset,
+  systemPrompt,
+  userContent,
+  apiKeyOverride = null,
+  temperatureOverride = undefined,
+  maxOutputTokensOverride = undefined,
+  timeoutMsOverride = undefined
+}) {
   const startTime = Date.now();
   const provider = option.provider;
+  const effectiveTimeoutMs =
+    typeof timeoutMsOverride === 'number' && timeoutMsOverride > 0
+      ? Math.min(LLM_TIMEOUT_MS, timeoutMsOverride)
+      : LLM_TIMEOUT_MS;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), LLM_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), effectiveTimeoutMs);
 
   let url = '';
   let headers = { 'Content-Type': 'application/json' };
@@ -128,7 +169,16 @@ async function generateText({ option, preset, systemPrompt, userContent, apiKeyO
     }
     url = `${GEMINI_API_BASE_URL}/${encodeURIComponent(option.providerModelId)}:generateContent`;
     headers['x-goog-api-key'] = activeApiKey;
-    body = JSON.stringify(buildGeminiPayload({ option, preset, systemPrompt, userContent }));
+    body = JSON.stringify(
+      buildGeminiPayload({
+        option,
+        preset,
+        systemPrompt,
+        userContent,
+        temperatureOverride,
+        maxOutputTokensOverride
+      })
+    );
   } else if (provider === 'groq') {
     const activeApiKey = apiKeyOverride || env.groqApiKey;
     if (!activeApiKey) {
@@ -137,7 +187,16 @@ async function generateText({ option, preset, systemPrompt, userContent, apiKeyO
     }
     url = GROQ_CHAT_COMPLETIONS_URL;
     headers['Authorization'] = `Bearer ${activeApiKey}`;
-    body = JSON.stringify(buildGroqPayload({ option, preset, systemPrompt, userContent }));
+    body = JSON.stringify(
+      buildGroqPayload({
+        option,
+        preset,
+        systemPrompt,
+        userContent,
+        temperatureOverride,
+        maxOutputTokensOverride
+      })
+    );
   } else {
     clearTimeout(timer);
     throw createProviderError('other', 0);

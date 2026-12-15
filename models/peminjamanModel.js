@@ -1,4 +1,5 @@
 const { getDbClient } = require('../config/db');
+const { assertAllowedTable, CHATBOT_MAX_QUERY_ROWS } = require('../config/chatbotTables');
 
 const SELECT_PEMINJAMAN = `
   id,
@@ -80,8 +81,58 @@ async function markReturnedOptimistic(id) {
   return data;
 }
 
+async function findHistoryForAnalytics({
+  startDateIso = '',
+  endDateIso = '',
+  status = '',
+  limit = CHATBOT_MAX_QUERY_ROWS
+} = {}) {
+  const table = assertAllowedTable('peminjaman');
+  const safeLimit = Math.max(1, Number(limit) || CHATBOT_MAX_QUERY_ROWS);
+  const supabase = getDbClient();
+
+  // Hanya baca kolom yang diperlukan untuk analitik; tanpa keterangan dan tanpa relasi tabel users
+  let query = supabase
+    .from(table)
+    .select(`
+      id,
+      barang_id,
+      peminjam,
+      jumlah,
+      status,
+      borrowed_at,
+      returned_at,
+      barang:barang_id (id, kode_barang, nama_barang, kategori, satuan)
+    `)
+    .order('borrowed_at', { ascending: false })
+    .limit(safeLimit + 1);
+
+  if (status) {
+    query = query.eq('status', status);
+  }
+  if (startDateIso) {
+    query = query.gte('borrowed_at', startDateIso);
+  }
+  if (endDateIso) {
+    query = query.lte('borrowed_at', endDateIso);
+  }
+
+  const { data, error } = await query;
+  if (error) throw error;
+
+  const list = data || [];
+  const isTruncated = list.length > safeLimit;
+
+  return {
+    rows: isTruncated ? list.slice(0, safeLimit) : list,
+    isTruncated,
+    limit: safeLimit
+  };
+}
+
 module.exports = {
   findActive,
+  findHistoryForAnalytics,
   findById,
   create,
   markReturnedOptimistic

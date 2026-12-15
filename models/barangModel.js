@@ -1,4 +1,5 @@
 const { getDbClient } = require('../config/db');
+const { assertAllowedTable, CHATBOT_MAX_QUERY_ROWS } = require('../config/chatbotTables');
 
 const SELECT_COLUMNS =
   'id, kode_barang, nama_barang, kategori, deskripsi, satuan, stok_sistem, stok_dipinjam, stok_baik, stok_cukup, stok_rusak, is_archived, created_at, updated_at';
@@ -198,8 +199,33 @@ async function updateKondisiCounts(id, { stok_baik, stok_cukup, stok_rusak }) {
   return enrichBarang(data);
 }
 
+async function findAllForAnalytics({ limit = CHATBOT_MAX_QUERY_ROWS } = {}) {
+  const table = assertAllowedTable('barang');
+  const safeLimit = Math.max(1, Number(limit) || CHATBOT_MAX_QUERY_ROWS);
+  const supabase = getDbClient();
+
+  const { data, error } = await supabase
+    .from(table)
+    .select(SELECT_COLUMNS)
+    .eq('is_archived', false)
+    .order('created_at', { ascending: false })
+    .limit(safeLimit + 1);
+
+  if (error) throw error;
+
+  const list = (data || []).map(enrichBarang);
+  const isTruncated = list.length > safeLimit;
+
+  return {
+    rows: isTruncated ? list.slice(0, safeLimit) : list,
+    isTruncated,
+    limit: safeLimit
+  };
+}
+
 module.exports = {
   findAll,
+  findAllForAnalytics,
   findById,
   findByKode,
   create,
